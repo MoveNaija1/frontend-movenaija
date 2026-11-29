@@ -1,0 +1,412 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f8f8;
+  color: #263238;
+}
+
+/* NAVBAR */
+.navbar {
+  height: 64px;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e7ebeb;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 40px;
+  gap: 36px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  color: #087e87;
+  line-height: 1;
+}
+
+.brand-icon {
+  font-size: 20px;
+}
+
+.brand-name {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #354447;
+  font-size: 12px;
+}
+
+.nav-links a:hover {
+  color: #07858d;
+}
+
+.account {
+  margin-left: auto;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  font-size: 12px;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+
+  background: #d9eeee;
+  color: #087e87;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* MAIN SCREEN */
+
+.screen {
+  display: grid;
+  grid-template-columns: 55% 45%;
+
+  min-height: calc(100vh - 64px);
+}
+
+/* MAP */
+
+.map-section {
+  position: relative;
+  min-height: calc(100vh - 64px);
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  min-height: calc(100vh - 64px);
+}
+
+/* MESSAGE ON MAP */
+
+.drag-message {
+  position: absolute;
+
+  top: 24px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 1000;
+
+  background: #ffffff;
+  padding: 10px 16px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  color: #526063;
+
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* BUS STOP PANEL */
+
+.bus-panel {
+  background: #ffffff;
+
+  padding: 42px 40px;
+
+  overflow-y: auto;
+}
+
+.back-link {
+  text-decoration: none;
+  color: #07858d;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.bus-panel h1 {
+  margin-top: 28px;
+
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.intro {
+  margin-top: 10px;
+
+  color: #697678;
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+.nearby-label {
+  margin-top: 28px;
+  margin-bottom: 12px;
+
+  font-size: 10px;
+  font-weight: bold;
+
+  color: #697678;
+  letter-spacing: 0.5px;
+}
+
+/* BUS STOP CARDS */
+
+.bus-stop {
+  width: 100%;
+
+  min-height: 78px;
+
+  border: 1px solid #e4eaea;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  padding: 14px;
+
+  margin-bottom: 10px;
+
+  display: flex;
+  align-items: center;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.bus-stop:hover {
+  border-color: #07858d;
+}
+
+.bus-stop.selected {
+  border: 2px solid #07858d;
+  background: #f3fbfb;
+}
+
+.stop-icon {
+  width: 30px;
+  height: 30px;
+
+  border-radius: 50%;
+
+  background: #e1f3f3;
+
+  color: #07858d;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-right: 12px;
+
+  font-size: 10px;
+}
+
+.stop-info {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+}
+
+.stop-info strong {
+  font-size: 13px;
+  color: #263238;
+}
+
+.stop-info small {
+  margin-top: 5px;
+
+  font-size: 11px;
+  color: #7a8587;
+}
+
+.stop-distance {
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-end;
+}
+
+.stop-distance strong {
+  font-size: 12px;
+  color: #263238;
+}
+
+.stop-distance small {
+  margin-top: 5px;
+
+  font-size: 10px;
+  color: #7a8587;
+}
+
+/* ACTION BUTTON */
+
+.use-stop {
+  width: 100%;
+
+  margin-top: 18px;
+
+  border: none;
+  border-radius: 8px;
+
+  min-height: 42px;
+
+  background: #07858d;
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.use-stop:hover {
+  background: #066f77;
+}
+
+.move-pin {
+  width: 100%;
+
+  margin-top: 10px;
+
+  min-height: 42px;
+
+  border: 1px solid #dce5e5;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #07858d;
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+.move-pin:hover {
+  background: #f2f8f8;
+}
+
+/* LEAFLET */
+
+.leaflet-control-zoom {
+  border: none !important;
+}
+
+.leaflet-control-zoom a {
+  color: #263238 !important;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+  .navbar {
+    height: auto;
+    min-height: 60px;
+
+    padding: 12px 16px;
+
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .account {
+    margin-left: auto;
+  }
+
+  .screen {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .map-section {
+    min-height: 360px;
+  }
+
+  #map {
+    min-height: 360px;
+  }
+
+  .bus-panel {
+    padding: 28px 20px;
+  }
+
+  .bus-panel h1 {
+    font-size: 23px;
+  }
+
+  .drag-message {
+    top: 16px;
+  }
+}
+
+/* SMALL PHONE */
+
+@media (max-width: 500px) {
+
+  .navbar {
+    padding: 10px 14px;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .account {
+    display: none;
+  }
+
+  .map-section {
+    min-height: 300px;
+  }
+
+  #map {
+    min-height: 300px;
+  }
+
+  .bus-panel {
+    padding: 24px 16px;
+  }
+
+  .bus-panel h1 {
+    font-size: 21px;
+  }
+
+  .bus-stop {
+    padding: 12px 10px;
+  }
+}

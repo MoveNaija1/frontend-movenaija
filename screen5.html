@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Move Naija - Where Are You Going?</title>
+
+    <link rel="stylesheet" href="screen5.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">◉</span>
+
+            <span class="logo-text">
+                Move<br>Naija
+            </span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#">Find a route</a>
+            <a href="#">Add a route</a>
+            <a href="#">Saved routes</a>
+        </div>
+
+        <div class="account">
+            <span class="account-icon">C</span>
+            <span>My account</span>
+        </div>
+
+    </nav>
+
+
+    <!-- Main content -->
+    <main class="route-container">
+
+        <section class="route-section">
+
+            <h1>Where are you going?</h1>
+
+            <p class="subtitle">
+                Find a public transport route to your destination.
+            </p>
+
+
+            <!-- Route search -->
+            <div class="route-search">
+
+                <!-- From -->
+                <div class="route-field">
+
+                    <span class="field-label">
+                        From
+                    </span>
+
+                    <strong id="fromLocation">
+                        Ikorodu Garage
+                    </strong>
+
+                </div>
+
+
+                <!-- Swap button -->
+                <button
+                    class="swap-button"
+                    id="swapRoute"
+                    aria-label="Swap route"
+                >
+                    ⇄
+                </button>
+
+
+                <!-- To -->
+                <button
+                    class="route-field destination-field"
+                    id="toLocation"
+                >
+
+                    <span class="field-label">
+                        To
+                    </span>
+
+                    <strong id="toDestination">
+                        Choose destination
+                    </strong>
+
+                </button>
+
+
+                <!-- Search Routes -->
+                <button
+                    class="search-routes-button"
+                    id="searchRoutes"
+                >
+                    Search Routes
+                </button>
+
+            </div>
+
+
+            <!-- Recent searches -->
+            <div class="recent-searches">
+
+                <div class="recent-header">
+                    <strong>Recent searches</strong>
+
+                    <button id="clearRecent">
+                        Clear
+                    </button>
+                </div>
+
+
+                <!-- Recent route 1 -->
+                <button
+                    class="recent-route"
+                    data-from="Ikorodu Garage"
+                    data-to="Lekki Phase 1"
+                >
+
+                    <span class="recent-icon">⌖</span>
+
+                    <span class="recent-details">
+
+                        <strong>
+                            Ikorodu Garage → Lekki Phase 1
+                        </strong>
+
+                        <small>
+                            Searched yesterday
+                        </small>
+
+                    </span>
+
+                    <span class="arrow">›</span>
+
+                </button>
+
+
+                <!-- Recent route 2 -->
+                <button
+                    class="recent-route"
+                    data-from="Ojota"
+                    data-to="Obalende"
+                >
+
+                    <span class="recent-icon">⌖</span>
+
+                    <span class="recent-details">
+
+                        <strong>
+                            Ojota → Obalende
+                        </strong>
+
+                        <small>
+                            Searched 3 days ago
+                        </small>
+
+                    </span>
+
+                    <span class="arrow">›</span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="screen5.js"></script>
+
+</body>
+
+</html>

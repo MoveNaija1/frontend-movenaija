@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Move Naija - Choose Starting Point</title>
+
+    <link rel="stylesheet" href="screen4.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">◉</span>
+
+            <span class="logo-text">
+                Move<br>Naija
+            </span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#">Find a route</a>
+            <a href="#">Add a route</a>
+            <a href="#">Saved routes</a>
+        </div>
+
+        <div class="account">
+            <span class="account-icon">C</span>
+            <span>My account</span>
+        </div>
+
+    </nav>
+
+
+    <!-- Main content -->
+    <main class="starting-point-container">
+
+        <section class="starting-point-card">
+
+            <h1>Choose starting point</h1>
+
+
+            <!-- Search -->
+            <div class="search-box">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="startingPointSearch"
+                    placeholder="Search bus stop, terminal or landmark"
+                >
+
+            </div>
+
+
+            <!-- Current location -->
+            <button class="location-option" id="currentLocation">
+
+                <span class="location-icon">⌖</span>
+
+                <span class="option-text">
+
+                    <strong>Use my current location</strong>
+
+                    <small>
+                        Drop a pin on map to show where you are
+                    </small>
+
+                </span>
+
+            </button>
+
+
+            <!-- Recent -->
+            <div class="section-title">
+                RECENT
+            </div>
+
+
+            <button
+                class="starting-option"
+                data-location="Ikorodu Garage"
+            >
+
+                <span class="place-icon">⌖</span>
+
+                <span class="option-text">
+
+                    <strong>Ikorodu Garage</strong>
+
+                    <small>Ikorodu, Lagos</small>
+
+                </span>
+
+            </button>
+
+
+            <button
+                class="starting-option"
+                data-location="Mile 12 Interchange"
+            >
+
+                <span class="place-icon">⌖</span>
+
+                <span class="option-text">
+
+                    <strong>Mile 12 Interchange</strong>
+
+                    <small>Kosofe, Lagos</small>
+
+                </span>
+
+            </button>
+
+
+            <!-- Popular terminals -->
+            <div class="section-title popular-title">
+                POPULAR TERMINALS
+            </div>
+
+
+            <button
+                class="starting-option"
+                data-location="Obalende Bus Terminal"
+            >
+
+                <span class="place-icon">⌖</span>
+
+                <span class="option-text">
+
+                    <strong>Obalende Bus Terminal</strong>
+
+                    <small>Lagos Island</small>
+
+                </span>
+
+            </button>
+
+
+            <button
+                class="starting-option"
+                data-location="Oshodi Terminal"
+            >
+
+                <span class="place-icon">⌖</span>
+
+                <span class="option-text">
+
+                    <strong>Oshodi Terminal</strong>
+
+                    <small>Oshodi-Isolo</small>
+
+                </span>
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <script src="screen4.js"></script>
+
+</body>
+
+</html>

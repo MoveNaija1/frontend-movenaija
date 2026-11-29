@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Move Naija - Choose Destination</title>
+
+    <link rel="stylesheet" href="screen3.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">◉</span>
+            <span>Move<br>Naija</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Find a route</a>
+            <a href="screen2.html">Add a route</a>
+            <a href="#">Saved routes</a>
+        </div>
+
+        <div class="account">
+            <span class="account-icon">C</span>
+            <span>My account</span>
+        </div>
+
+    </nav>
+
+
+    <!-- Main Content -->
+    <main class="destination-container">
+
+        <section class="destination-card">
+
+            <h1>Choose destination</h1>
+
+            <!-- Search -->
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="destinationSearch"
+                    placeholder="Search destination"
+                >
+            </div>
+
+
+            <!-- Current Location -->
+            <button class="location-option" id="currentLocation">
+
+                <span class="location-icon">⌖</span>
+
+                <span class="option-text">
+                    <strong>Use my current location</strong>
+                    <small>Use your GPS location to search nearby</small>
+                </span>
+
+            </button>
+
+
+            <!-- Recent -->
+            <div class="section-title">
+                RECENT
+            </div>
+
+            <button class="destination-option" data-destination="Lekki Phase 1 Gate">
+
+                <span class="place-icon">⌖</span>
+
+                <span>
+                    <strong>Lekki Phase 1 Gate</strong>
+                    <small>Lekki, Lagos</small>
+                </span>
+
+            </button>
+
+
+            <button class="destination-option" data-destination="Obalende">
+
+                <span class="place-icon">⌖</span>
+
+                <span>
+                    <strong>Obalende</strong>
+                    <small>Lagos Island</small>
+                </span>
+
+            </button>
+
+
+            <!-- Popular -->
+            <div class="section-title popular-title">
+                POPULAR
+            </div>
+
+            <button class="destination-option" data-destination="Ikeja City Mall">
+
+                <span class="place-icon">⌖</span>
+
+                <span>
+                    <strong>Ikeja City Mall</strong>
+                    <small>Ikeja, Lagos</small>
+                </span>
+
+            </button>
+
+
+            <button class="destination-option" data-destination="Victoria Island">
+
+                <span class="place-icon">⌖</span>
+
+                <span>
+                    <strong>Victoria Island</strong>
+                    <small>Lagos</small>
+                </span>
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <script src="screen3.js"></script>
+
+</body>
+</html>
