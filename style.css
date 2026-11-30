@@ -14,32 +14,67 @@ body {
 
 /* Navigation bar */
 .navbar {
-  width: 100%;
-  height: 64px;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e7ebeb;
+  position: relative;
+    height: 64px;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e9e8;
 
-  display: flex;
-  align-items: center;
-  padding: 0 40px;
-  gap: 36px;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 0 32px;
+    white-space: nowrap;
 }
 
-/* Logo area */
 .brand {
-  display: flex;
-  align-items: center;
-  color: #087e87;
-  line-height: 1;
+    display: flex !important;
+    align-items: center;
+    flex-shrink: 0;
 }
 
-.brand-icon {
-  font-size: 20px;
+.brand-logo {
+    width: 85px;
+    height: 42px;
+    object-fit: contain;
+    display: block;
 }
 
-.brand-name {
-  font-size: 13px;
-  font-weight: bold;
+.nav-links {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+
+    gap: 32px;
+    margin-left: 35px;
+    margin-right: auto;
+
+    flex-shrink: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #606867;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.account {
+  position: absolute;
+  right: 32px;
+  top: 16px;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+
+    gap: 7px;
+    color: #555e5c;
+    font-size: 12px;
+
+
+    margin-left: auto;
 }
 
 /* Navigation links */
@@ -279,4 +314,15 @@ button {
   .account {
     margin-left: 0;
   }
+}
+.brand-logo {
+  width: 85px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
 }
