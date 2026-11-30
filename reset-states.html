@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Reset Status - MoveNaija</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="logo-link" aria-label="MoveNaija">
+        <img src="assets/movenaija.png" alt="MoveNaija Logo" class="logo">
+      </a>
+      <nav class="nav-links">
+        <a href="#">Find a route</a>
+        <a href="#">Add a route</a>
+        <a href="#">Saved routes</a>
+      </nav>
+    </div>
+
+    <div class="nav-actions">
+      <a href="login.html" class="btn-outline">Log in</a>
+      <a href="signup.html" class="btn-solid">Sign up</a>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <div class="cards-grid">
+      <!-- State 1: Link expired -->
+      <article class="status-card">
+        <div class="icon-badge error" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </div>
+        <h2>Link expired</h2>
+        <p>This reset link is invalid or has expired. Request a new one to continue.</p>
+        <a href="forgot-password.html" class="card-btn">Request New Link</a>
+      </article>
+
+      <!-- State 2: Reset unsuccessful -->
+      <article class="status-card">
+        <div class="icon-badge error" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </div>
+        <h2>Reset unsuccessful</h2>
+        <p>We could not update your password. Check your connection and try again.</p>
+        <a href="reset-password.html" class="card-btn">Try Again</a>
+      </article>
+
+      <!-- State 3: Password changed -->
+      <article class="status-card">
+        <div class="icon-badge success" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2>Password changed</h2>
+        <p>Your password has been updated. You can now log in.</p>
+        <a href="login.html" class="card-btn">Log In</a>
+      </article>
+    </div>
+  </main>
+
+</body>
+</html>

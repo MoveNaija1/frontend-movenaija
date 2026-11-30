@@ -1,0 +1,409 @@
+/* Top Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 0.95rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    /* White logo on #086874 dark teal panels */
+.brand-logo-white {
+  display: block;
+  height: 76px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Exact #086874 teal logo on white/light surfaces */
+.brand-logo-teal {
+  display: inline-block;
+  width: 118px;
+  height: 36px;
+  background-color: #086874;
+  -webkit-mask: url("assets/movenaija.png") left center / contain no-repeat;
+  mask: url("assets/movenaija.png") left center / contain no-repeat;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #ffffff;
+  color: #1f2328;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 76px;
+  padding: 0 64px;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 36px;
+  width: auto;
+  display: block;
+  /* Turns the white logo into the exact teal (#007f80) from the design */
+  filter: brightness(0) saturate(100%) invert(31%) sepia(93%) saturate(1038%) hue-rotate(152deg) brightness(93%) contrast(101%);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #4b5563;
+  font-size: 15px;
+  font-weight: 400;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: #111827;
+}
+
+/* Account Trigger & Dropdown */
+.nav-right {
+  position: relative;
+}
+
+.account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #cde9e8;
+  color: #007f80;
+  font-weight: 600;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.account-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.caret {
+  font-size: 10px;
+  color: #374151;
+}
+
+.account-menu {
+  position: absolute;
+  top: calc(100% + 26px);
+  right: 0;
+  width: 270px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  z-index: 10;
+}
+
+.user-info {
+  margin-bottom: 22px;
+}
+
+.user-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 2px;
+}
+
+.user-email {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.menu-item {
+  display: block;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: #111827;
+  padding: 4px 0;
+}
+
+.menu-item:hover {
+  opacity: 0.75;
+}
+
+.menu-divider {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 14px 0;
+}
+
+.menu-item.logout {
+  color: #dc2626;
+}
+
+/* Main Content */
+.main-content {
+  padding: 68px 64px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  font-weight: 700;
+  color: #1f2328;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 16px;
+  color: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f8f9fa;
+  color: #111827;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 76px;
+  padding: 0 64px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  height: 36px;
+  width: auto;
+  display: block;
+  /* Turns the white logo asset into teal (#007f80) on the light navbar */
+  filter: brightness(0) saturate(100%) invert(31%) sepia(93%) saturate(1038%) hue-rotate(152deg) brightness(93%) contrast(101%);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #4b5563;
+  font-size: 15px;
+  font-weight: 400;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: #111827;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-outline,
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  color: #007f80;
+  border: 1px solid #d1d5db;
+}
+
+.btn-outline:hover {
+  border-color: #007f80;
+  background-color: #f0f9f9;
+}
+
+.btn-solid {
+  background-color: #007f80;
+  color: #ffffff;
+  border: 1px solid #007f80;
+}
+
+.btn-solid:hover {
+  background-color: #006667;
+  border-color: #006667;
+}
+
+/* Main Feedback Cards Layout */
+.page-wrapper {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 64px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  width: 100%;
+  max-width: 1312px;
+}
+
+.status-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 44px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.icon-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.icon-badge svg {
+  width: 22px;
+  height: 22px;
+}
+
+.icon-badge.error {
+  background-color: #fdecec;
+  color: #e03131;
+}
+
+.icon-badge.success {
+  background-color: #e6f7ed;
+  color: #16a34a;
+}
+
+.status-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.015em;
+  margin-bottom: 12px;
+}
+
+.status-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #6b7280;
+  max-width: 300px;
+  margin-bottom: 28px;
+}
+
+.card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  background-color: #007f80;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.card-btn:hover {
+  background-color: #006667;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 0 24px;
+  }
+
+  .page-wrapper {
+    padding: 36px 24px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+}

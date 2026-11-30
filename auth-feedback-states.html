@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoveNaija — Authentication Feedback States</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,800;1,900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & CSS VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-page: #F7F8F9;
+      --bg-surface: #FFFFFF;
+      --border-nav: #EAECEF;
+      --border-card: #E6EAEE;
+      --border-input: #E2E7EC;
+      --border-btn-secondary: #D5DCE2;
+
+      --brand-teal: #0A7885;
+      --brand-teal-hover: #08636E;
+
+      --text-primary: #2C3A47;
+      --text-muted: #6C7A89;
+      --text-placeholder: #9AA5B1;
+
+      --error-bg: #FDF2F2;
+      --error-border: #F5D6D6;
+      --error-text: #A94442;
+      --error-field: #B54B4B;
+
+      --success-bg: #EAF7EE;
+      --success-border: #CBEBD4;
+      --success-text: #246A3B;
+
+      --radius-card: 16px;
+      --radius-control: 8px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL RESET & BASE STYLES
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ==========================================================================
+       3. TOP NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      height: 68px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-nav);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .navbar.is-scrolled {
+      box-shadow: 0 2px 10px rgba(44, 58, 71, 0.06);
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo svg {
+      height: 36px;
+      width: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Optional local PNG filter if swapping SVG for movenaija.png:
+    .brand-logo img {
+      height: 36px;
+      width: auto;
+      filter: brightness(0) saturate(100%) invert(31%) sepia(83%) saturate(853%) hue-rotate(152deg) brightness(93%) contrast(92%);
+    }
+    */
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-left: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-teal);
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-nav-login {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-btn-secondary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-control);
+      padding: 8px 18px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-nav-login:hover {
+      background-color: #F8FAFC;
+      border-color: #BFC9D2;
+    }
+
+    .btn-nav-signup {
+      background-color: var(--brand-teal);
+      border: 1px solid var(--brand-teal);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-control);
+      padding: 8px 18px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-nav-signup:hover {
+      background-color: var(--brand-teal-hover);
+    }
+
+    /* ==========================================================================
+       4. MAIN LAYOUT & EXACT GRID ARCHITECTURE
+       ========================================================================== */
+    .main-wrapper {
+      width: 100%;
+      padding: 40px;
+    }
+
+    .cards-container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Row 1: 3 Equal Columns */
+    .grid-row-top {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    /* Row 2: 2 Equal Columns */
+    .grid-row-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    /* Card Surface */
+    .state-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       5. FEEDBACK BANNERS, FORM CONTROLS & BUTTONS
+       ========================================================================== */
+    .alert-banner {
+      width: 100%;
+      border-radius: var(--radius-control);
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    .alert-banner--error {
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .alert-banner--success {
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .card-subtext {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .card-subtext--spaced {
+      margin: 0 0 18px 0;
+    }
+
+    .card-subtext--compact {
+      margin-top: 0;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 7px;
+    }
+
+    .form-control {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-control);
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-control::placeholder {
+      color: var(--text-placeholder);
+    }
+
+    .form-control:focus {
+      border-color: var(--brand-teal);
+      box-shadow: 0 0 0 3px rgba(10, 120, 133, 0.1);
+    }
+
+    .form-control--error {
+      border-color: var(--error-field);
+    }
+
+    .form-control--error:focus {
+      border-color: var(--error-field);
+      box-shadow: 0 0 0 3px rgba(181, 75, 75, 0.1);
+    }
+
+    .form-control--valid {
+      border-color: #2E8540;
+    }
+
+    .field-error-msg {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--error-field);
+    }
+
+    .field-error-msg.is-hidden {
+      display: none;
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      background-color: var(--brand-teal);
+      border: none;
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: var(--radius-control);
+      padding: 12px;
+      margin-top: 18px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary-full--no-top {
+      margin-top: 0;
+    }
+
+    .btn-primary-full:hover {
+      background-color: var(--brand-teal-hover);
+    }
+
+    /* ==========================================================================
+       6. RESPONSIVE BREAKPOINTS (PRESERVING PROPORTIONS ON TABLET/MOBILE)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .grid-row-top {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .main-wrapper {
+        padding: 24px 20px;
+      }
+
+      .grid-row-top,
+      .grid-row-bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <!-- Exact MoveNaija Logo SVG matching movenaija.png -->
+      <a href="#" class="brand-logo" aria-label="MoveNaija">
+        <!--
+          To use local PNG file instead of inline SVG, uncomment below and comment out SVG:
+          <img src="movenaija.png" alt="MoveNaija" />
+        -->
+        <svg viewBox="0 0 420 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MoveNaija Logo">
+          <!-- Teardrop Map Pin with Front-Facing Bus & Curved Road Cutout -->
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M64 4C30.8629 4 4 30.8629 4 64C4 92.4 24.5 117.8 41.2 135.4C70.5 107.2 103.5 96.4 123.5 93.8C123.8 92.2 124 90.5 124 88.8V64C124 30.8629 97.1371 4 64 4ZM45.5 29.5C57.5 27.8 70.5 27.8 82.5 29.5C87.8 30.3 91.5 34.7 91.5 40V84.5C91.5 88.3 88.9 91.4 85.4 92.3V96.5C85.4 99.3 83.2 101.5 80.4 101.5H77.6C74.8 101.5 72.6 99.3 72.6 96.5V92.8H55.4V96.5C55.4 99.3 53.2 101.5 50.4 101.5H47.6C44.8 101.5 42.6 99.3 42.6 96.5V92.3C39.1 91.4 36.5 88.3 36.5 84.5V40C36.5 34.7 40.2 30.3 45.5 29.5ZM28.5 47H33.5V62H28.5C27.1 62 26 60.9 26 59.5V49.5C26 48.1 27.1 47 28.5 47ZM94.5 47H99.5C100.9 47 102 48.1 102 49.5V59.5C102 60.9 100.9 62 99.5 62H94.5V47ZM53.5 34.5C52.4 34.5 51.5 35.4 51.5 36.5C51.5 37.6 52.4 38.5 53.5 38.5H74.5C75.6 38.5 76.5 37.6 76.5 36.5C76.5 35.4 75.6 34.5 74.5 34.5H53.5ZM46 43C43.8 43 42 44.8 42 47V66C42 68.2 43.8 70 46 70H82C84.2 70 86 68.2 86 66V47C86 44.8 84.2 43 82 43H46ZM47.5 84.5C50.5376 84.5 53 82.0376 53 79C53 75.9624 50.5376 73.5 47.5 73.5C44.4624 73.5 42 75.9624 42 79C42 82.0376 44.4624 84.5 47.5 84.5ZM80.5 84.5C83.5376 84.5 86 82.0376 86 79C86 75.9624 83.5376 73.5 80.5 73.5C77.4624 73.5 75 75.9624 75 79C75 82.0376 77.4624 84.5 80.5 84.5Z"
+            fill="#0A7885"
+          />
+          <!-- Bottom Pin Point below Road Swoop -->
+          <path
+            d="M47.8 141.6C55.6 148.5 61.8 151.5 64 151.5C67.5 151.5 96.5 129.2 114.2 103.5C94.8 106.8 68.4 117.2 47.8 141.6Z"
+            fill="#0A7885"
+          />
+          <!-- Three Horizontal Speed Bars -->
+          <rect x="148" y="99" width="46" height="9.5" rx="4.75" fill="#0A7885" />
+          <rect x="126" y="116" width="66" height="9.5" rx="4.75" fill="#0A7885" />
+          <rect x="142" y="133" width="46" height="9.5" rx="4.75" fill="#0A7885" />
+          <!-- Bold Geometric Italic Wordmark -->
+          <text
+            x="143"
+            y="76"
+            fill="#0A7885"
+            font-family="'Inter', sans-serif"
+            font-weight="900"
+            font-style="italic"
+            font-size="74"
+            letter-spacing="-2.5"
+          >
+            Move
+          </text>
+          <text
+            x="194"
+            y="142"
+            fill="#0A7885"
+            font-family="'Inter', sans-serif"
+            font-weight="900"
+            font-style="italic"
+            font-size="74"
+            letter-spacing="-2.5"
+          >
+            Naija
+          </text>
+        </svg>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#find-route">Find a route</a></li>
+          <li><a href="#add-route">Add a route</a></li>
+          <li><a href="#saved-routes">Saved routes</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="navbar-right">
+      <button type="button" class="btn-nav-login" id="nav-login-btn">Log in</button>
+      <button type="button" class="btn-nav-signup" id="nav-signup-btn">Sign up</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrapper">
+    <div class="cards-container">
+
+      <!-- ROW 1: 3 Equal Columns -->
+      <section class="grid-row-top" aria-label="Primary Authentication Feedback States">
+
+        <!-- CARD 1: INVALID LOGIN CREDENTIALS -->
+        <article class="state-card" id="card-invalid-login">
+          <h2 class="card-eyebrow">INVALID LOGIN CREDENTIALS</h2>
+
+          <div class="alert-banner alert-banner--error" id="c1-banner" role="alert">
+            Incorrect email or password. Please try again.
+          </div>
+
+          <form id="c1-form" novalidate>
+            <div class="form-group">
+              <label for="c1-email" class="form-label">Email address</label>
+              <input
+                type="email"
+                id="c1-email"
+                class="form-control"
+                placeholder="you@example.com"
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="c1-password" class="form-label">Password</label>
+              <input
+                type="password"
+                id="c1-password"
+                class="form-control form-control--error"
+                value="........."
+                aria-describedby="c1-password-hint"
+              />
+              <span class="field-error-msg" id="c1-password-hint">Check your password</span>
+            </div>
+
+            <button type="submit" class="btn-primary-full">Log In</button>
+          </form>
+        </article>
+
+        <!-- CARD 2: EMAIL ALREADY REGISTERED -->
+        <article class="state-card" id="card-email-exists">
+          <h2 class="card-eyebrow">EMAIL ALREADY REGISTERED</h2>
+
+          <div class="alert-banner alert-banner--error" id="c2-banner" role="alert">
+            An account with this email already exists.
+          </div>
+
+          <form id="c2-form" novalidate>
+            <div class="form-group">
+              <label for="c2-email" class="form-label">Email address</label>
+              <input
+                type="email"
+                id="c2-email"
+                class="form-control form-control--error"
+                value="chinedu@email.com"
+                aria-describedby="c2-email-hint"
+              />
+              <span class="field-error-msg" id="c2-email-hint">Try logging in instead</span>
+            </div>
+
+            <button type="submit" class="btn-primary-full">Log In Instead</button>
+          </form>
+        </article>
+
+        <!-- CARD 3: REGISTRATION SUCCESSFUL -->
+        <article class="state-card" id="card-registration-success">
+          <h2 class="card-eyebrow">REGISTRATION SUCCESSFUL</h2>
+
+          <div class="alert-banner alert-banner--success" role="status">
+            Account created. Welcome to MoveNaija!
+          </div>
+
+          <p class="card-subtext card-subtext--spaced">
+            You are now signed in and ready to find routes.
+          </p>
+
+          <button type="button" class="btn-primary-full btn-primary-full--no-top" id="c3-cta">
+            Find a Route
+          </button>
+        </article>
+
+      </section>
+
+      <!-- ROW 2: 2 Equal Columns -->
+      <section class="grid-row-bottom" aria-label="Secondary Authentication Feedback States">
+
+        <!-- CARD 4: LOGIN SUCCESSFUL -->
+        <article class="state-card" id="card-login-success">
+          <h2 class="card-eyebrow">LOGIN SUCCESSFUL</h2>
+
+          <div class="alert-banner alert-banner--success" role="status">
+            Welcome back! You are now logged in.
+          </div>
+
+          <p class="card-subtext card-subtext--compact">
+            Taking you back to where you left off...
+          </p>
+        </article>
+
+        <!-- CARD 5: FORM VALIDATION ERRORS -->
+        <article class="state-card" id="card-validation-errors">
+          <h2 class="card-eyebrow">FORM VALIDATION ERRORS</h2>
+
+          <form id="c5-form" novalidate>
+            <div class="form-group">
+              <label for="c5-email" class="form-label">Email address</label>
+              <input
+                type="email"
+                id="c5-email"
+                class="form-control form-control--error"
+                value="chinedu@"
+                aria-describedby="c5-email-hint"
+              />
+              <span class="field-error-msg" id="c5-email-hint">Enter a valid email address</span>
+            </div>
+
+            <div class="form-group">
+              <label for="c5-password" class="form-label">Password</label>
+              <input
+                type="text"
+                id="c5-password"
+                class="form-control form-control--error"
+                value="abc"
+                aria-describedby="c5-password-hint"
+              />
+              <span class="field-error-msg" id="c5-password-hint">Use at least 8 characters</span>
+            </div>
+
+            <div class="form-group">
+              <label for="c5-confirm" class="form-label">Confirm password</label>
+              <input
+                type="text"
+                id="c5-confirm"
+                class="form-control form-control--error"
+                value="abcd"
+                aria-describedby="c5-confirm-hint"
+              />
+              <span class="field-error-msg" id="c5-confirm-hint">Passwords do not match</span>
+            </div>
+          </form>
+        </article>
+
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      /* ----------------------------------------------------------------------
+         Card 1: Invalid Login Credentials Interactive Validation
+         ---------------------------------------------------------------------- */
+      const c1Form = document.getElementById('c1-form');
+      const c1Email = document.getElementById('c1-email');
+      const c1Password = document.getElementById('c1-password');
+      const c1PasswordHint = document.getElementById('c1-password-hint');
+      const c1Banner = document.getElementById('c1-banner');
+
+      c1Password.addEventListener('input', function () {
+        if (c1Password.value.length >= 8 && c1Password.value !== '.........') {
+          c1Password.classList.remove('form-control--error');
+          c1Password.classList.add('form-control--valid');
+          c1PasswordHint.classList.add('is-hidden');
+        } else {
+          c1Password.classList.add('form-control--error');
+          c1Password.classList.remove('form-control--valid');
+          c1PasswordHint.classList.remove('is-hidden');
+        }
+      });
+
+      c1Form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const isEmailOk = emailRegex.test(c1Email.value.trim());
+        const isPassOk = c1Password.value.length >= 8 && c1Password.value !== '.........';
+
+        if (isEmailOk && isPassOk) {
+          c1Banner.className = 'alert-banner alert-banner--success';
+          c1Banner.textContent = 'Welcome back! You are now logged in.';
+          c1Password.classList.remove('form-control--error');
+          c1Password.classList.add('form-control--valid');
+          c1PasswordHint.classList.add('is-hidden');
+        } else {
+          c1Banner.className = 'alert-banner alert-banner--error';
+          c1Banner.textContent = 'Incorrect email or password. Please try again.';
+          c1Password.classList.add('form-control--error');
+          c1PasswordHint.classList.remove('is-hidden');
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         Card 2: Email Already Registered Interactive Check
+         ---------------------------------------------------------------------- */
+      const c2Form = document.getElementById('c2-form');
+      const c2Email = document.getElementById('c2-email');
+      const c2EmailHint = document.getElementById('c2-email-hint');
+      const c2Banner = document.getElementById('c2-banner');
+
+      c2Email.addEventListener('input', function () {
+        const value = c2Email.value.trim().toLowerCase();
+        if (value === 'chinedu@email.com') {
+          c2Banner.className = 'alert-banner alert-banner--error';
+          c2Banner.textContent = 'An account with this email already exists.';
+          c2Email.classList.add('form-control--error');
+          c2Email.classList.remove('form-control--valid');
+          c2EmailHint.classList.remove('is-hidden');
+        } else if (emailRegex.test(value)) {
+          c2Banner.className = 'alert-banner alert-banner--success';
+          c2Banner.textContent = 'Email is available for registration.';
+          c2Email.classList.remove('form-control--error');
+          c2Email.classList.add('form-control--valid');
+          c2EmailHint.classList.add('is-hidden');
+        } else {
+          c2Email.classList.add('form-control--error');
+          c2Email.classList.remove('form-control--valid');
+        }
+      });
+
+      c2Form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        c1Email.value = c2Email.value.trim();
+        c1Email.focus();
+      });
+
+      /* ----------------------------------------------------------------------
+         Card 5: Real-Time Form Validation Errors
+         ---------------------------------------------------------------------- */
+      const c5Email = document.getElementById('c5-email');
+      const c5EmailHint = document.getElementById('c5-email-hint');
+      const c5Password = document.getElementById('c5-password');
+      const c5PasswordHint = document.getElementById('c5-password-hint');
+      const c5Confirm = document.getElementById('c5-confirm');
+      const c5ConfirmHint = document.getElementById('c5-confirm-hint');
+
+      function validateCard5Email() {
+        if (emailRegex.test(c5Email.value.trim())) {
+          c5Email.classList.remove('form-control--error');
+          c5Email.classList.add('form-control--valid');
+          c5EmailHint.classList.add('is-hidden');
+        } else {
+          c5Email.classList.add('form-control--error');
+          c5Email.classList.remove('form-control--valid');
+          c5EmailHint.classList.remove('is-hidden');
+        }
+      }
+
+      function validateCard5Passwords() {
+        if (c5Password.value.length >= 8) {
+          c5Password.classList.remove('form-control--error');
+          c5Password.classList.add('form-control--valid');
+          c5PasswordHint.classList.add('is-hidden');
+        } else {
+          c5Password.classList.add('form-control--error');
+          c5Password.classList.remove('form-control--valid');
+          c5PasswordHint.classList.remove('is-hidden');
+        }
+
+        if (c5Confirm.value.length > 0 && c5Confirm.value === c5Password.value) {
+          c5Confirm.classList.remove('form-control--error');
+          c5Confirm.classList.add('form-control--valid');
+          c5ConfirmHint.classList.add('is-hidden');
+        } else {
+          c5Confirm.classList.add('form-control--error');
+          c5Confirm.classList.remove('form-control--valid');
+          c5ConfirmHint.classList.remove('is-hidden');
+        }
+      }
+
+      c5Email.addEventListener('input', validateCard5Email);
+      c5Password.addEventListener('input', validateCard5Passwords);
+      c5Confirm.addEventListener('input', validateCard5Passwords);
+
+      /* ----------------------------------------------------------------------
+         Top Navbar Sticky Scroll Shadow & Button Focus Helpers
+         ---------------------------------------------------------------------- */
+      const navbar = document.querySelector('.navbar');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 4) {
+          navbar.classList.add('is-scrolled');
+        } else {
+          navbar.classList.remove('is-scrolled');
+        }
+      }, { passive: true });
+
+      document.getElementById('nav-login-btn').addEventListener('click', function () {
+        c1Email.focus();
+      });
+
+      document.getElementById('nav-signup-btn').addEventListener('click', function () {
+        c5Email.focus();
+      });
+    })();
+  </script>
+</body>
+</html>

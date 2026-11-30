@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Move Naija — Find your way around Lagos by public transport</title>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              teal: '#0F767E',
+              tealHover: '#0D646B',
+              tint: '#E6F4F4',
+              tintBorder: '#CCE8E8',
+            },
+            surface: {
+              bg: '#F8FAFC',
+              card: '#FFFFFF',
+              input: '#F4F6F8',
+              border: '#E2E8F0',
+            },
+            ink: {
+              heading: '#111827',
+              nav: '#334155',
+              muted: '#64748B',
+              label: '#94A3B8',
+            }
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(15, 23, 42, 0.03), 0 1px 2px rgba(15, 23, 42, 0.02)',
+            search: '0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03)',
+            dropdown: '0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Smooth swap icon rotation */
+    .swap-rotate {
+      transform: rotate(180deg);
+    }
+
+    /* Custom subtle scrollbar for dropdowns */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    /* Fade-in animation for route results and modals */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-surface-bg text-ink-heading selection:bg-brand-tint selection:text-brand-teal">
+
+  <!-- Top Navigation Bar -->
+  <header class="w-full bg-white border-b border-surface-border sticky top-0 z-30">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Left: Exact Move Naija Logo + Primary Navigation -->
+      <div class="flex items-center gap-8 lg:gap-10">
+        <!-- Brand Logo matching movenaija.png in #0F767E -->
+        <a href="#" id="logoHomeBtn" class="flex items-center focus:outline-none group" aria-label="Move Naija Home">
+          <!-- Crisp Vector SVG replicating movenaija.png shape & typography in #0F767E -->
+          <svg class="h-9 w-auto transition-transform duration-150 group-hover:scale-[1.02]" viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Move Naija Logo">
+            <!-- Location Pin Outer Silhouette -->
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M55 6C26.8335 6 4 28.8335 4 57C4 78.6 18.2 98.8 33.4 117.1C34.2 118.1 35.1 119.1 35.9 120.1C52.8 107.6 74.5 99.3 99.6 95.8C103.8 84.3 106 71.1 106 57C106 28.8335 83.1665 6 55 6ZM41.5 126.7C47.7 134 53.2 140.2 55 142.2C58.8 137.9 78.9 115.1 93.8 98.9C72.6 102.7 54.8 111.7 41.5 126.7ZM34 27.5C46.5 25.5 63.5 25.5 76 27.5C80.5 28.2 83.5 31.8 83.5 36.5V82.5C83.5 86.2 81 89.2 77.5 90V94.5C77.5 97 75.5 99 73 99H70C67.5 99 65.5 97 65.5 94.5V90.5H44.5V94.5C44.5 97 42.5 99 40 99H37C34.5 99 32.5 97 32.5 94.5V90C29 89.2 26.5 86.2 26.5 82.5V36.5C26.5 31.8 29.5 28.2 34 27.5ZM44 31.5C42.9 31.5 42 32.4 42 33.5C42 34.6 42.9 35.5 44 35.5H66C67.1 35.5 68 34.6 68 33.5C68 32.4 67.1 31.5 66 31.5H44ZM36.5 39.5C34.3 39.5 32.5 41.3 32.5 43.5V60.5C32.5 62.7 34.3 64.5 36.5 64.5H73.5C75.7 64.5 77.5 62.7 77.5 60.5V43.5C77.5 41.3 75.7 39.5 73.5 39.5H36.5ZM36.5 72.5C33.7 72.5 31.5 74.7 31.5 77.5C31.5 80.3 33.7 82.5 36.5 82.5C39.3 82.5 41.5 80.3 41.5 77.5C41.5 74.7 39.3 72.5 36.5 72.5ZM73.5 72.5C70.7 72.5 68.5 74.7 68.5 77.5C68.5 80.3 70.7 82.5 73.5 82.5C76.3 82.5 78.5 80.3 78.5 77.5C78.5 74.7 76.3 72.5 73.5 72.5Z" fill="#0F767E"/>
+            <!-- Left & Right Bus Side Mirrors -->
+            <rect x="19" y="42" width="5.5" height="12.5" rx="2.2" fill="#0F767E"/>
+            <rect x="85.5" y="42" width="5.5" height="12.5" rx="2.2" fill="#0F767E"/>
+
+            <!-- Three Horizontal Motion / Speed Lines next to "Naija" -->
+            <rect x="128" y="92" width="38" height="7.5" rx="3.75" fill="#0F767E"/>
+            <rect x="107" y="105" width="56" height="7.5" rx="3.75" fill="#0F767E"/>
+            <rect x="122" y="118" width="38" height="7.5" rx="3.75" fill="#0F767E"/>
+
+            <!-- Bold Italic Wordmark: "Move" on top, "Naija" below -->
+            <text x="124" y="73" fill="#0F767E" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="68" letter-spacing="-2.5">Move</text>
+            <text x="166" y="133" fill="#0F767E" font-family="Inter, sans-serif" font-weight="800" font-style="italic" font-size="66" letter-spacing="-2">Naija</text>
+          </svg>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-[14px] font-medium text-ink-nav" aria-label="Main Navigation">
+          <button type="button" data-nav="find" class="nav-link text-ink-heading hover:text-brand-teal transition-colors py-1">
+            Find a route
+          </button>
+          <button type="button" data-nav="add" class="nav-link text-ink-nav hover:text-brand-teal transition-colors py-1">
+            Add a route
+          </button>
+          <button type="button" data-nav="saved" class="nav-link text-ink-nav hover:text-brand-teal transition-colors py-1 flex items-center gap-1.5">
+            <span>Saved routes</span>
+            <span id="savedCountBadge" class="hidden text-[11px] font-semibold bg-brand-tint text-brand-teal px-1.5 py-0.2 rounded-full">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Right: Auth Buttons + Mobile Menu Trigger -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div id="userSessionBar" class="hidden items-center gap-2.5">
+          <span class="text-[13px] font-medium text-ink-nav hidden sm:inline">Hi, <strong id="userDisplayName" class="text-ink-heading font-semibold">Tunde</strong></span>
+          <button type="button" id="logoutBtn" class="px-3.5 py-1.5 text-[13px] font-medium text-ink-nav bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
+            Log out
+          </button>
+        </div>
+
+        <!-- Default Logged Out Buttons matching Home.jpg -->
+        <div id="authButtonsGroup" class="flex items-center gap-2.5">
+          <button type="button" id="openLoginBtn" class="px-4 py-2 text-[13.5px] font-semibold text-brand-teal bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all">
+            Log in
+          </button>
+          <button type="button" id="openSignupBtn" class="px-4 py-2 text-[13.5px] font-semibold text-white bg-brand-teal rounded-lg hover:bg-brand-tealHover transition-all shadow-xs">
+            Sign up
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-ink-nav hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden md:hidden bg-white border-t border-surface-border px-4 py-3 space-y-1">
+      <button type="button" data-nav="find" class="mobile-nav-link block w-full text-left px-3 py-2 rounded-lg text-[14px] font-medium text-ink-heading bg-slate-50">
+        Find a route
+      </button>
+      <button type="button" data-nav="add" class="mobile-nav-link block w-full text-left px-3 py-2 rounded-lg text-[14px] font-medium text-ink-nav hover:bg-slate-50">
+        Add a route
+      </button>
+      <button type="button" data-nav="saved" class="mobile-nav-link block w-full text-left px-3 py-2 rounded-lg text-[14px] font-medium text-ink-nav hover:bg-slate-50">
+        Saved routes
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full px-4 sm:px-6 pt-12 sm:pt-16 pb-20">
+    <section class="max-w-[780px] mx-auto text-center">
+      <div class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-brand-tint border border-brand-tintBorder/60 mb-6">
+        <span class="text-[12px] sm:text-[12.5px] font-semibold text-brand-teal tracking-[-0.01em]">
+          
+        </span>
+      </div>
+
+      <!-- Main H1 Heading -->
+      <h1 class="text-[32px] sm:text-[44px] md:text-[48px] font-bold text-ink-heading leading-[1.15] tracking-[-0.03em] mb-4">
+        Find your way around Lagos by<br class="hidden sm:inline" /> public transport
+      </h1>
+
+      <!-- Hero Subtitle -->
+      <p class="text-[15px] sm:text-[16px] font-normal text-ink-muted max-w-[560px] mx-auto leading-relaxed mb-8 sm:mb-9">
+        Search routes, fares and transfers confirmed by commuters like you.
+      </p>
+    </section>
+
+    <!-- Search Bar Card (Centered, ~760px width matching Home.jpg) -->
+    <section class="max-w-[760px] mx-auto mb-6" aria-label="Route Search">
+      <div class="bg-white border border-surface-border rounded-[14px] p-3.5 sm:p-4 shadow-search">
+        <form id="routeSearchForm" class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5" autocomplete="off">
+          
+          <!-- "From" Input Box -->
+          <div class="relative flex-1">
+            <label for="fromInput" class="block bg-surface-input hover:bg-[#EEF2F6] focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-teal/25 focus-within:border-brand-teal border border-transparent rounded-[10px] px-3.5 py-2.5 cursor-text transition-all">
+              <span class="block text-[11px] font-medium text-ink-label leading-tight mb-0.5">From</span>
+              <input
+                type="text"
+                id="fromInput"
+                placeholder="Choose starting point"
+                class="w-full bg-transparent text-[14px] font-medium text-ink-heading placeholder:text-ink-muted focus:outline-none truncate"
+              />
+            </label>
+            <!-- Autocomplete Dropdown for From -->
+            <div id="fromDropdown" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] bg-white border border-surface-border rounded-xl shadow-dropdown z-20 max-h-60 overflow-y-auto custom-scroll py-1.5">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Center Circular Swap Button -->
+          <div class="flex items-center justify-center -my-1 md:my-0 z-10">
+            <button
+              type="button"
+              id="swapBtn"
+              title="Swap starting point and destination"
+              aria-label="Swap starting point and destination"
+              class="w-8 h-8 rounded-full bg-white border border-surface-border hover:border-brand-teal/40 hover:bg-brand-tint/40 text-brand-teal flex items-center justify-center shadow-2xs transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-teal/30"
+            >
+              <svg id="swapIcon" class="w-3.5 h-3.5 transition-transform duration-300" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h12m0 0l-3-3m3 3l-3 3M16 13H4m0 0l3-3m-3 3l3 3" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- "To" Input Box -->
+          <div class="relative flex-1">
+            <label for="toInput" class="block bg-surface-input hover:bg-[#EEF2F6] focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-teal/25 focus-within:border-brand-teal border border-transparent rounded-[10px] px-3.5 py-2.5 cursor-text transition-all">
+              <span class="block text-[11px] font-medium text-ink-label leading-tight mb-0.5">To</span>
+              <input
+                type="text"
+                id="toInput"
+                placeholder="Choose destination"
+                class="w-full bg-transparent text-[14px] font-medium text-ink-heading placeholder:text-ink-muted focus:outline-none truncate"
+              />
+            </label>
+            <!-- Autocomplete Dropdown for To -->
+            <div id="toDropdown" class="hidden absolute left-0 right-0 top-[calc(100%+6px)] bg-white border border-surface-border rounded-xl shadow-dropdown z-20 max-h-60 overflow-y-auto custom-scroll py-1.5">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- "Search Routes" CTA Button -->
+          <button
+            type="submit"
+            class="bg-brand-teal hover:bg-brand-tealHover active:scale-[0.99] text-white font-semibold text-[14px] px-6 py-3.5 md:py-[17px] rounded-[10px] transition-all whitespace-nowrap shadow-xs cursor-pointer"
+          >
+            Search Routes
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dynamic Route Search Results Container (Appears cleanly when user searches) -->
+    <section id="searchResultsSection" class="hidden max-w-[760px] mx-auto mb-8 animate-fade-up" aria-live="polite">
+      <div class="flex items-center justify-between mb-3 px-1">
+        <div>
+          <h2 id="resultsHeading" class="text-[15px] font-bold text-ink-heading">Confirmed routes</h2>
+          <p id="resultsSubheading" class="text-[12.5px] text-ink-muted">Showing verified commuter steps and fares</p>
+        </div>
+        <button type="button" id="clearResultsBtn" class="text-[12.5px] font-medium text-brand-teal hover:underline">
+          Clear results
+        </button>
+      </div>
+      <div id="routeResultsList" class="space-y-3">
+        <!-- Route cards injected dynamically -->
+      </div>
+    </section>
+
+    <!-- Three Feature Cards Grid (Centered below search bar, max-width 760px, 3 equal columns) -->
+    <section id="featureCardsSection" class="max-w-[760px] mx-auto" aria-label="Key Features">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Card 1 -->
+        <div class="bg-white border border-surface-border rounded-[12px] p-[22px] shadow-card text-left hover:border-slate-300/80 transition-colors">
+          <h3 class="text-[15px] font-bold text-ink-heading tracking-[-0.01em] mb-2">
+            Real routes
+          </h3>
+          <p class="text-[13px] text-ink-muted leading-[1.55]">
+            Danfo, BRT, keke and more, shared by people who ride them daily.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white border border-surface-border rounded-[12px] p-[22px] shadow-card text-left hover:border-slate-300/80 transition-colors">
+          <h3 class="text-[15px] font-bold text-ink-heading tracking-[-0.01em] mb-2">
+            Fares and transfers
+          </h3>
+          <p class="text-[13px] text-ink-muted leading-[1.55]">
+            See estimated fare, journey time and where to change vehicles.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white border border-surface-border rounded-[12px] p-[22px] shadow-card text-left hover:border-slate-300/80 transition-colors">
+          <h3 class="text-[15px] font-bold text-ink-heading tracking-[-0.01em] mb-2">
+            Save your journeys
+          </h3>
+          <p class="text-[13px] text-ink-muted leading-[1.55]">
+            Log in to keep the routes you use most within reach.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification Banner (No alert() ever used) -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-ink-heading text-white text-[13px] font-medium px-4 py-3 rounded-xl shadow-lg animate-fade-up">
+    <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+    <span id="toastMessage">Route saved!</span>
+  </div>
+
+  <!-- MODAL: Add a Route -->
+  <div id="addRouteModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[1px] p-4">
+    <div class="bg-white border border-surface-border rounded-2xl max-w-lg w-full p-6 shadow-xl animate-fade-up">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <span class="inline-block text-[11px] font-semibold text-brand-teal bg-brand-tint px-2.5 py-0.5 rounded-full mb-1">Commuter Contribution</span>
+          <h3 class="text-[18px] font-bold text-ink-heading">Add a Lagos transport route</h3>
+        </div>
+        <button type="button" class="close-modal p-1.5 text-ink-muted hover:text-ink-heading rounded-lg hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="addRouteForm" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[12px] font-medium text-ink-nav mb-1">Starting Bus Stop</label>
+            <input type="text" id="newRouteFrom" required placeholder="e.g. Ikeja Under Bridge" class="w-full bg-surface-input border border-surface-border rounded-lg px-3 py-2 text-[13.5px] focus:outline-none focus:border-brand-teal" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-medium text-ink-nav mb-1">Final Destination</label>
+            <input type="text" id="newRouteTo" required placeholder="e.g. Lekki Phase 1" class="w-full bg-surface-input border border-surface-border rounded-lg px-3 py-2 text-[13.5px] focus:outline-none focus:border-brand-teal" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[12px] font-medium text-ink-nav mb-1">Primary Vehicle</label>
+            <select id="newRouteMode" class="w-full bg-surface-input border border-surface-border rounded-lg px-3 py-2 text-[13.5px] focus:outline-none focus:border-brand-teal">
+              <option value="BRT + Danfo">BRT + Danfo</option>
+              <option value="Danfo">Danfo</option>
+              <option value="BRT">BRT</option>
+              <option value="Keke + Danfo">Keke + Danfo</option>
+              <option value="Korope / Mini-bus">Korope / Mini-bus</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[12px] font-medium text-ink-nav mb-1">Est. Fare (₦)</label>
+            <input type="text" id="newRouteFare" required placeholder="e.g. ₦800 - ₦1,100" class="w-full bg-surface-input border border-surface-border rounded-lg px-3 py-2 text-[13.5px] focus:outline-none focus:border-brand-teal" />
+          </div>
+          <div>
+            <label class="block text-[12px] font-medium text-ink-nav mb-1">Est. Time</label>
+            <input type="text" id="newRouteTime" required placeholder="e.g. 55 mins" class="w-full bg-surface-input border border-surface-border rounded-lg px-3 py-2 text-[13.5px] focus:outline-none focus:border-brand-teal" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[12px] font-medium text-ink-nav mb-1">Step-by-step Directions & Transfers</label>
+          <textarea id="newRouteSteps" rows="3" required placeholder="e.g. Board Oshodi-bound Danfo at Ikeja Under Bridge (₦400), drop at Oshodi Terminal 2, take BRT straight to Lekki/Ajah axis (₦600)." class="w-full bg-surface-input border border-surface-border rounded-lg px-3 py-2 text-[13.5px] focus:outline-none focus:border-brand-teal"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" class="close-modal px-4 py-2 text-[13.5px] font-medium text-ink-nav bg-white border border-surface-border rounded-lg hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="px-5 py-2 text-[13.5px] font-semibold text-white bg-brand-teal rounded-lg hover:bg-brand-tealHover">Publish Route</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Saved Routes -->
+  <div id="savedRoutesModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[1px] p-4">
+    <div class="bg-white border border-surface-border rounded-2xl max-w-lg w-full p-6 shadow-xl animate-fade-up">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-[18px] font-bold text-ink-heading">Your saved journeys</h3>
+          <p class="text-[12.5px] text-ink-muted">Quick access to your everyday Lagos commute routes.</p>
+        </div>
+        <button type="button" class="close-modal p-1.5 text-ink-muted hover:text-ink-heading rounded-lg hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="savedRoutesList" class="space-y-2.5 max-h-80 overflow-y-auto custom-scroll">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Log in / Sign up -->
+  <div id="authModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[1px] p-4">
+    <div class="bg-white border border-surface-border rounded-2xl max-w-sm w-full p-6 shadow-xl animate-fade-up">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="authModalTitle" class="text-[18px] font-bold text-ink-heading">Log in to Move Naija</h3>
+        <button type="button" class="close-modal p-1.5 text-ink-muted hover:text-ink-heading rounded-lg hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="authForm" class="space-y-3.5">
+        <div id="authNameField" class="hidden">
+          <label class="block text-[12px] font-medium text-ink-nav mb-1">First Name</label>
+          <input type="text" id="authNameInput" placeholder="e.g. Chinedu" class="w-full bg-surface-input border border-surface-border rounded-lg px-3 py-2 text-[13.5px] focus:outline-none focus:border-brand-teal" />
+        </div>
+        <div>
+          <label class="block text-[12px] font-medium text-ink-nav mb-1">Email address</label>
+          <input type="email" id="authEmailInput" required placeholder="commuter@movenaija.ng" class="w-full bg-surface-input border border-surface-border rounded-lg px-3 py-2 text-[13.5px] focus:outline-none focus:border-brand-teal" />
+        </div>
+        <div>
+          <label class="block text-[12px] font-medium text-ink-nav mb-1">Password</label>
+          <input type="password" id="authPasswordInput" required placeholder="••••••••" class="w-full bg-surface-input border border-surface-border rounded-lg px-3 py-2 text-[13.5px] focus:outline-none focus:border-brand-teal" />
+        </div>
+        <button type="submit" id="authSubmitBtn" class="w-full py-2.5 text-[14px] font-semibold text-white bg-brand-teal rounded-lg hover:bg-brand-tealHover transition-colors">
+          Log in
+        </button>
+      </form>
+
+      <p class="text-center text-[12.5px] text-ink-muted mt-4">
+        <span id="authSwitchPrompt">Don't have an account?</span>
+        <button type="button" id="authSwitchBtn" class="font-semibold text-brand-teal hover:underline ml-1">Sign up</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // Popular Lagos Bus Stops & Transit Hubs
+    const LAGOS_STOPS = [
+      { name: 'Ojota', area: 'Ikorodu Road / Mainland' },
+      { name: 'Ikeja Under Bridge', area: 'Ikeja Central' },
+      { name: 'Yaba', area: 'Tejuosho / Mainland' },
+      { name: 'CMS', area: 'Lagos Island Marina' },
+      { name: 'Obalende', area: 'Ikoyi / Island Hub' },
+      { name: 'Lekki Phase 1', area: 'Admiralty Way / Lekki-Epe Exp' },
+      { name: 'Oshodi', area: 'Oshodi Transport Interchange' },
+      { name: 'Mile 2', area: 'Apapa-Oshodi Expressway' },
+      { name: 'Berger', area: 'Ojodu Berger / Lagos-Ibadan' },
+      { name: 'Maryland', area: 'Mobolaji Bank Anthony / Ikorodu Rd' },
+      { name: 'Victoria Island', area: 'Law School / Adeola Odeku' },
+      { name: 'Surulere', area: 'Stadium / Ojuelegba Axis' }
+    ];
+
+    // Confirmed Commuter Route Database
+    let ROUTES_DB = [
+      {
+        id: 'rt-1',
+        from: 'Ojota',
+        to: 'CMS',
+        modes: ['BRT'],
+        fare: '₦600',
+        duration: '45 mins',
+        transfers: 'Direct (0 transfers)',
+        confirmations: 142,
+        steps: 'Board the direct blue BRT bus from Ojota New Garage terminal straight to CMS Marina terminal via Ikorodu Road & Third Mainland Bridge.'
+      },
+      {
+        id: 'rt-2',
+        from: 'Ikeja Under Bridge',
+        to: 'Lekki Phase 1',
+        modes: ['Danfo', 'BRT'],
+        fare: '₦1,100 – ₦1,300',
+        duration: '1 hr 15 mins',
+        transfers: '1 transfer at Obalende',
+        confirmations: 98,
+        steps: '1. Take a yellow Danfo from Ikeja Under Bridge to Obalende (₦600). 2. Cross under the bridge at Obalende and board an Ajah/Lekki bus or Korope, drop at Lekki Phase 1 gate (₦500–₦700).'
+      },
+      {
+        id: 'rt-3',
+        from: 'Yaba',
+        to: 'Victoria Island',
+        modes: ['Danfo', 'Keke'],
+        fare: '₦700 – ₦900',
+        duration: '40 mins',
+        transfers: '1 transfer at Obalende',
+        confirmations: 116,
+        steps: '1. Board a bus from Yaba bus park going to Obalende via Third Mainland Bridge (₦500). 2. Take a Keke Napep or mini-bus from Obalende to Victoria Island / Law School (₦200–₦400).'
+      },
+      {
+        id: 'rt-4',
+        from: 'Berger',
+        to: 'Oshodi',
+        modes: ['BRT', 'Danfo'],
+        fare: '₦400 – ₦500',
+        duration: '30 mins',
+        transfers: 'Direct (0 transfers)',
+        confirmations: 204,
+        steps: 'Board an Oshodi-bound BRT from Ojodu Berger terminal or a yellow Danfo along the expressway directly to Oshodi Terminal 2.'
+      },
+      {
+        id: 'rt-5',
+        from: 'Oshodi',
+        to: 'Mile 2',
+        modes: ['Danfo', 'BRT'],
+        fare: '₦500',
+        duration: '35 mins',
+        transfers: 'Direct (0 transfers)',
+        confirmations: 87,
+        steps: 'At Oshodi Heritage Park / Cele axis, board a direct Mile 2 / Apapa express Danfo or BRT bus straight to Mile 2 Oke.'
+      },
+      {
+        id: 'rt-6',
+        from: 'Surulere',
+        to: 'Lekki Phase 1',
+        modes: ['Danfo', 'Korope'],
+        fare: '₦900 – ₦1,100',
+        duration: '55 mins',
+        transfers: '1 transfer at CMS / Obalende',
+        confirmations: 74,
+        steps: '1. From Stadium or Ojuelegba, take a bus to Obalende (₦500). 2. Board an Ajah-bound bus at Obalende and alight at Lekki Phase 1 (₦400–₦600).'
+      }
+    ];
+
+    // State
+    let savedRouteIds = JSON.parse(localStorage.getItem('movenaija_saved') || '[]');
+    let currentUser = JSON.parse(localStorage.getItem('movenaija_user') || 'null');
+    let authMode = 'login'; // 'login' | 'signup'
+
+    // DOM Elements
+    const fromInput = document.getElementById('fromInput');
+    const toInput = document.getElementById('toInput');
+    const fromDropdown = document.getElementById('fromDropdown');
+    const toDropdown = document.getElementById('toDropdown');
+    const swapBtn = document.getElementById('swapBtn');
+    const swapIcon = document.getElementById('swapIcon');
+    const routeSearchForm = document.getElementById('routeSearchForm');
+    const searchResultsSection = document.getElementById('searchResultsSection');
+    const routeResultsList = document.getElementById('routeResultsList');
+    const resultsHeading = document.getElementById('resultsHeading');
+    const resultsSubheading = document.getElementById('resultsSubheading');
+    const clearResultsBtn = document.getElementById('clearResultsBtn');
+    const savedCountBadge = document.getElementById('savedCountBadge');
+
+    // Toast helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Update Saved Badge
+    function updateSavedBadge() {
+      if (savedRouteIds.length > 0) {
+        savedCountBadge.textContent = savedRouteIds.length;
+        savedCountBadge.classList.remove('hidden');
+      } else {
+        savedCountBadge.classList.add('hidden');
+      }
+    }
+
+    // Autocomplete Dropdown Builder
+    function renderStopDropdown(inputEl, dropdownEl, query = '') {
+      const q = query.trim().toLowerCase();
+      const matches = LAGOS_STOPS.filter(
+        s => s.name.toLowerCase().includes(q) || s.area.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        dropdownEl.innerHTML = `<div class="px-3.5 py-2.5 text-[12.5px] text-ink-muted">No matching stop — press Search to check custom stop</div>`;
+      } else {
+        dropdownEl.innerHTML = matches.map(stop => `
+          <button type="button" data-stop="${stop.name}" class="w-full text-left px-3.5 py-2 hover:bg-brand-tint/50 flex items-center justify-between transition-colors">
+            <span class="text-[13.5px] font-medium text-ink-heading">${stop.name}</span>
+            <span class="text-[11px] text-ink-muted">${stop.area}</span>
+          </button>
+        `).join('');
+      }
+
+      dropdownEl.classList.remove('hidden');
+
+      dropdownEl.querySelectorAll('button[data-stop]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          inputEl.value = btn.getAttribute('data-stop');
+          dropdownEl.classList.add('hidden');
+        });
+      });
+    }
+
+    // Wire up From & To inputs
+    [
+      { input: fromInput, dropdown: fromDropdown, other: toDropdown },
+      { input: toInput, dropdown: toDropdown, other: fromDropdown }
+    ].forEach(({ input, dropdown, other }) => {
+      input.addEventListener('focus', () => {
+        other.classList.add('hidden');
+        renderStopDropdown(input, dropdown, input.value);
+      });
+      input.addEventListener('input', () => {
+        renderStopDropdown(input, dropdown, input.value);
+      });
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!fromInput.parentElement.contains(e.target)) fromDropdown.classList.add('hidden');
+      if (!toInput.parentElement.contains(e.target)) toDropdown.classList.add('hidden');
+    });
+
+    // Swap From & To values
+    let swapRotated = false;
+    swapBtn.addEventListener('click', () => {
+      swapRotated = !swapRotated;
+      swapIcon.style.transform = swapRotated ? 'rotate(180deg)' : 'rotate(0deg)';
+      const temp = fromInput.value;
+      fromInput.value = toInput.value;
+      toInput.value = temp;
+    });
+
+    // Build Route Card HTML
+    function createRouteCardHTML(route) {
+      const isSaved = savedRouteIds.includes(route.id);
+      const modeBadges = route.modes.map(m =>
+        `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-brand-tint text-brand-teal">${m}</span>`
+      ).join('');
+
+      return `
+        <div class="bg-white border border-surface-border rounded-[12px] p-5 shadow-card hover:border-slate-300 transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex items-center flex-wrap gap-2">
+              <span class="text-[15px] font-bold text-ink-heading">${route.from}</span>
+              <svg class="w-4 h-4 text-brand-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              <span class="text-[15px] font-bold text-ink-heading">${route.to}</span>
+              <div class="flex items-center gap-1.5 ml-1">${modeBadges}</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-[14px] font-bold text-brand-teal">${route.fare}</span>
+              <span class="text-[12.5px] font-medium text-ink-muted bg-slate-100 px-2.5 py-0.5 rounded-full">${route.duration}</span>
+            </div>
+          </div>
+
+          <p class="text-[13.5px] text-ink-nav leading-relaxed my-3">
+            ${route.steps}
+          </p>
+
+          <div class="flex items-center justify-between pt-1">
+            <div class="flex items-center gap-3 text-[12px] text-ink-muted">
+              <span>${route.transfers}</span>
+              <span>•</span>
+              <span class="text-brand-teal font-medium">✓ Confirmed by ${route.confirmations} commuters</span>
+            </div>
+            <button type="button" data-save-id="${route.id}" class="save-route-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-semibold border transition-colors ${isSaved ? 'bg-brand-tint border-brand-tintBorder text-brand-teal' : 'bg-white border-surface-border text-ink-nav hover:bg-slate-50'}">
+              <svg class="w-3.5 h-3.5" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              <span>${isSaved ? 'Saved' : 'Save route'}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Execute Search
+    routeSearchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fromVal = fromInput.value.trim();
+      const toVal = toInput.value.trim();
+
+      if (!fromVal && !toVal) {
+        fromInput.focus();
+        showToast('Select a starting point or destination to search');
+        return;
+      }
+
+      let results = ROUTES_DB.filter(r => {
+        const matchFrom = !fromVal || r.from.toLowerCase().includes(fromVal.toLowerCase());
+        const matchTo = !toVal || r.to.toLowerCase().includes(toVal.toLowerCase());
+        return matchFrom && matchTo;
+      });
+
+      // Synthesize a realistic commuter transfer route if exact pair isn't in static seed
+      if (results.length === 0 && fromVal && toVal) {
+        results = [{
+          id: `rt-custom-${Date.now()}`,
+          from: fromVal,
+          to: toVal,
+          modes: ['Danfo', 'BRT'],
+          fare: '₦800 – ₦1,200',
+          duration: '50 mins',
+          transfers: '1 transfer at Oshodi / Obalende',
+          confirmations: 34,
+          steps: `1. Board a connecting Danfo from ${fromVal} towards Oshodi or Obalende interchange (₦400–₦600). 2. Transfer to a direct bus or BRT heading to ${toVal} (₦400–₦600).`
+        }];
+      }
+
+      resultsHeading.textContent = fromVal && toVal
+        ? `Routes from ${fromVal} to ${toVal}`
+        : `Confirmed routes ${fromVal ? 'from ' + fromVal : 'to ' + toVal}`;
+      resultsSubheading.textContent = `${results.length} verified commuter option${results.length > 1 ? 's' : ''} found`;
+
+      routeResultsList.innerHTML = results.map(createRouteCardHTML).join('');
+      searchResultsSection.classList.remove('hidden');
+      bindSaveButtons();
+    });
+
+    clearResultsBtn.addEventListener('click', () => {
+      searchResultsSection.classList.add('hidden');
+      fromInput.value = '';
+      toInput.value = '';
+    });
+
+    // Save Route Toggle
+    function bindSaveButtons() {
+      document.querySelectorAll('.save-route-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-save-id');
+          if (savedRouteIds.includes(id)) {
+            savedRouteIds = savedRouteIds.filter(item => item !== id);
+            showToast('Removed from saved routes');
+          } else {
+            savedRouteIds.push(id);
+            showToast('Journey saved to your routes');
+          }
+          localStorage.setItem('movenaija_saved', JSON.stringify(savedRouteIds));
+          updateSavedBadge();
+          // Re-render current search results to reflect saved button state
+          if (!searchResultsSection.classList.contains('hidden')) {
+            routeSearchForm.dispatchEvent(new Event('submit'));
+          }
+        });
+      });
+    }
+
+    // Modal Controls
+    const addRouteModal = document.getElementById('addRouteModal');
+    const savedRoutesModal = document.getElementById('savedRoutesModal');
+    const authModal = document.getElementById('authModal');
+
+    function closeAllModals() {
+      [addRouteModal, savedRoutesModal, authModal].forEach(m => {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+    }
+
+    document.querySelectorAll('.close-modal').forEach(btn => btn.addEventListener('click', closeAllModals));
+    [addRouteModal, savedRoutesModal, authModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeAllModals();
+      });
+    });
+
+    // Navigation Actions
+    function openSavedRoutesModal() {
+      const container = document.getElementById('savedRoutesList');
+      const savedItems = ROUTES_DB.filter(r => savedRouteIds.includes(r.id));
+
+      if (savedItems.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 bg-surface-bg rounded-xl border border-dashed border-surface-border">
+            <p class="text-[14px] font-semibold text-ink-heading mb-1">No saved routes yet</p>
+            <p class="text-[12.5px] text-ink-muted">Search for a Lagos route and click "Save route" to keep it here.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = savedItems.map(r => `
+          <div class="p-3.5 rounded-xl border border-surface-border bg-surface-bg flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[14px] font-bold text-ink-heading">${r.from} → ${r.to}</div>
+              <div class="text-[12px] text-ink-muted mt-0.5">${r.modes.join(' + ')} • ${r.fare} • ${r.duration}</div>
+            </div>
+            <button type="button" data-load-from="${r.from}" data-load-to="${r.to}" class="load-saved-btn px-3 py-1.5 text-[12px] font-semibold bg-brand-teal text-white rounded-lg hover:bg-brand-tealHover">
+              View
+            </button>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.load-saved-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            fromInput.value = btn.getAttribute('data-load-from');
+            toInput.value = btn.getAttribute('data-load-to');
+            closeAllModals();
+            routeSearchForm.dispatchEvent(new Event('submit'));
+          });
+        });
+      }
+
+      savedRoutesModal.classList.remove('hidden');
+      savedRoutesModal.classList.add('flex');
+    }
+
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-nav');
+        document.getElementById('mobileNavDrawer').classList.add('hidden');
+        if (target === 'find') {
+          closeAllModals();
+          fromInput.focus();
+        } else if (target === 'add') {
+          addRouteModal.classList.remove('hidden');
+          addRouteModal.classList.add('flex');
+        } else if (target === 'saved') {
+          openSavedRoutesModal();
+        }
+      });
+    });
+
+    // Mobile Drawer Toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileNavDrawer').classList.toggle('hidden');
+    });
+
+    // Add Route Submission
+    document.getElementById('addRouteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const from = document.getElementById('newRouteFrom').value.trim();
+      const to = document.getElementById('newRouteTo').value.trim();
+      const mode = document.getElementById('newRouteMode').value;
+      const fare = document.getElementById('newRouteFare').value.trim();
+      const duration = document.getElementById('newRouteTime').value.trim();
+      const steps = document.getElementById('newRouteSteps').value.trim();
+
+      const newRoute = {
+        id: `rt-user-${Date.now()}`,
+        from,
+        to,
+        modes: mode.split(' + '),
+        fare: fare.startsWith('₦') ? fare : `₦${fare}`,
+        duration,
+        transfers: 'Commuter submitted',
+        confirmations: 1,
+        steps
+      };
+
+      ROUTES_DB.unshift(newRoute);
+      e.target.reset();
+      closeAllModals();
+      showToast('Thank you! Your route has been published.');
+
+      fromInput.value = from;
+      toInput.value = to;
+      routeSearchForm.dispatchEvent(new Event('submit'));
+    });
+
+    // Auth Modal & Session Handling
+    function openAuthModal(mode) {
+      authMode = mode;
+      const title = document.getElementById('authModalTitle');
+      const nameField = document.getElementById('authNameField');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const prompt = document.getElementById('authSwitchPrompt');
+      const switchBtn = document.getElementById('authSwitchBtn');
+
+      if (mode === 'signup') {
+        title.textContent = 'Create your Move Naija account';
+        nameField.classList.remove('hidden');
+        submitBtn.textContent = 'Sign up';
+        prompt.textContent = 'Already have an account?';
+        switchBtn.textContent = 'Log in';
+      } else {
+        title.textContent = 'Log in to Move Naija';
+        nameField.classList.add('hidden');
+        submitBtn.textContent = 'Log in';
+        prompt.textContent = "Don't have an account?";
+        switchBtn.textContent = 'Sign up';
+      }
+
+      authModal.classList.remove('hidden');
+      authModal.classList.add('flex');
+    }
+
+    document.getElementById('openLoginBtn').addEventListener('click', () => openAuthModal('login'));
+    document.getElementById('openSignupBtn').addEventListener('click', () => openAuthModal('signup'));
+    document.getElementById('authSwitchBtn').addEventListener('click', () => {
+      openAuthModal(authMode === 'login' ? 'signup' : 'login');
+    });
+
+    function syncAuthUI() {
+      const authGroup = document.getElementById('authButtonsGroup');
+      const sessionBar = document.getElementById('userSessionBar');
+      const displayName = document.getElementById('userDisplayName');
+
+      if (currentUser) {
+        authGroup.classList.add('hidden');
+        sessionBar.classList.remove('hidden');
+        sessionBar.classList.add('flex');
+        displayName.textContent = currentUser.name;
+      } else {
+        authGroup.classList.remove('hidden');
+        sessionBar.classList.add('hidden');
+        sessionBar.classList.remove('flex');
+      }
+    }
+
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('authEmailInput').value.trim();
+      const rawName = document.getElementById('authNameInput').value.trim();
+      const name = rawName || email.split('@')[0] || 'Commuter';
+
+      currentUser = { name: name.charAt(0).toUpperCase() + name.slice(1), email };
+      localStorage.setItem('movenaija_user', JSON.stringify(currentUser));
+      syncAuthUI();
+      closeAllModals();
+      showToast(`Welcome back, ${currentUser.name}!`);
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      currentUser = null;
+      localStorage.removeItem('movenaija_user');
+      syncAuthUI();
+      showToast('You have been logged out');
+    });
+
+    // Initialize state on load
+    updateSavedBadge();
+    syncAuthUI();
+  </script>
+</body>
+</html>
