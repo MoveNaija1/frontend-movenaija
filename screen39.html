@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoveNaija | Saved Route Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="screen39.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+
+        <a href="#" class="logo">
+        <img src="assets/New logo teal 1.svg" alt="MoveNaija logo" class="logo">
+        </a>
+
+        <nav class="nav-links">
+            <a href="#">Find a route</a>
+            <a href="#">Add a route</a>
+            <a href="screen38.html">Saved routes</a>
+        </nav>
+
+        <div class="account">
+            <span class="avatar">C</span>
+            <span>My account</span>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+    </header>
+
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-menu" id="mobileMenu">
+
+        <a href="#">Find a route</a>
+        <a href="#">Add a route</a>
+        <a href="screen38.html">Saved routes</a>
+        <a href="#">My account</a>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="page-container">
+
+        <section class="route-details">
+
+            <!-- BACK LINK -->
+            <a href="screen38.html" class="back-link">
+                ← Back to saved routes
+            </a>
+
+
+            <!-- ROUTE TITLE -->
+            <h1>Ikorodu Garage → Lekki Phase 1 Gate</h1>
+
+
+            <!-- JOURNEY SUMMARY -->
+            <div class="journey-summary">
+
+                <div class="summary-item">
+                    <strong>₦1,200</strong>
+                    <span>Estimated fare</span>
+                </div>
+
+                <div class="summary-item">
+                    <strong>1h 45m</strong>
+                    <span>Journey time</span>
+                </div>
+
+                <div class="summary-item">
+                    <strong>1</strong>
+                    <span>Transfer</span>
+                </div>
+
+            </div>
+
+
+            <!-- JOURNEY STEPS -->
+            <div class="journey-container">
+
+                <h2>Journey steps</h2>
+
+
+                <!-- WALK -->
+                <article class="journey-step">
+
+                    <span class="step-marker walk-marker"></span>
+
+                    <div class="step-content">
+
+                        <h3>Walk 4 min</h3>
+
+                        <p>To Ikorodu Garage bus stop</p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- DANFO -->
+                <article class="journey-step">
+
+                    <span class="step-marker danfo-marker"></span>
+
+                    <div class="step-content">
+
+                        <h3>Board Danfo</h3>
+
+                        <p>
+                            Ikorodu Garage → Mile 12 Interchange
+                            · ₦500 · 40 min
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- TRANSFER -->
+                <article class="journey-step">
+
+                    <span class="step-marker transfer-marker"></span>
+
+                    <div class="step-content">
+
+                        <h3>Transfer · walk 3 min</h3>
+
+                        <p>To the BRT stop at Mile 12</p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- BRT -->
+                <article class="journey-step">
+
+                    <span class="step-marker brt-marker"></span>
+
+                    <div class="step-content">
+
+                        <h3>Board BRT</h3>
+
+                        <p>
+                            Mile 12 → Lekki Phase 1 Gate
+                            · ₦700 · 55 min
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- REMOVE FROM SAVED -->
+            <button class="remove-btn" id="removeBtn">
+                Remove from Saved
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <script src="screen39.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoveNaija | Contribution Status</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="screen37.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+
+        <a href="#" class="logo">
+        <img src="assets/New logo teal 1.svg" alt="MoveNaija logo" class="logo">
+        </a>
+
+        <nav class="nav-links">
+            <a href="#">Find a route</a>
+            <a href="#">Add a route</a>
+            <a href="screen38.html">Saved routes</a>
+        </nav>
+
+        <div class="account">
+            <span class="avatar">C</span>
+            <span>My account</span>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+    </header>
+
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-menu" id="mobileMenu">
+
+        <a href="#">Find a route</a>
+        <a href="#">Add a route</a>
+        <a href="screen38.html">Saved routes</a>
+        <a href="#">My account</a>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="page-container">
+
+        <section class="status-container">
+
+
+            <!-- PENDING REVIEW CARD -->
+            <article class="status-card">
+
+                <p class="card-label">PENDING REVIEW</p>
+
+                <span class="status-badge pending">
+                    Pending review
+                </span>
+
+                <div class="status-message pending-message">
+                    Your route is waiting for admin review.
+                    This usually takes a day or two.
+                </div>
+
+            </article>
+
+
+            <!-- PUBLISHED CARD -->
+            <article class="status-card">
+
+                <p class="card-label">PUBLISHED</p>
+
+                <span class="status-badge published">
+                    Published
+                </span>
+
+                <div class="status-message published-message">
+                    Your route is live. Commuters can now find it.
+                </div>
+
+            </article>
+
+
+            <!-- REJECTED CARD -->
+            <article class="status-card">
+
+                <p class="card-label">REJECTED</p>
+
+                <span class="status-badge rejected">
+                    Rejected
+                </span>
+
+                <div class="status-message rejected-message">
+                    Your route was not published.
+                </div>
+
+
+                <!-- REJECTION REASON -->
+                <div class="rejection-reason">
+
+                    <span>Reason for rejection</span>
+
+                    <p>
+                        The fare does not match recent reports.
+                        Please check it and resubmit.
+                    </p>
+
+                </div>
+
+
+                <!-- EDIT BUTTON -->
+                <button class="resubmit-btn" id="resubmitBtn">
+                    Edit and Resubmit
+                </button>
+
+            </article>
+
+
+        </section>
+
+    </main>
+
+
+    <script src="screen37.js"></script>
+
+</body>
+
+</html>

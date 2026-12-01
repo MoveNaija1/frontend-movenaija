@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoveNaija | My Submitted Routes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="screen35.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+
+        <a href="#" class="logo">
+        <img src="assets/New logo teal 1.svg" alt="MoveNaija logo" class="logo">
+        </a>
+
+        <nav class="nav-links">
+            <a href="#">Find a route</a>
+            <a href="#">Add a route</a>
+            <a href="screen38.html">Saved routes</a>
+        </nav>
+
+        <div class="account">
+            <span class="avatar">C</span>
+            <span>My account</span>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation" aria-expanded="false">
+            ☰
+        </button>
+
+    </header>
+
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="mobile-menu" id="mobileMenu">
+
+        <a href="#">Find a route</a>
+        <a href="#">Add a route</a>
+        <a href="screen38.html">Saved routes</a>
+        <a href="#">My account</a>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="page-container">
+
+        <section class="routes-section">
+
+            <h1>My submitted routes</h1>
+
+
+            <!-- ROUTE 1: PENDING REVIEW -->
+            <a href="screen36.html" class="route-card">
+
+                <div class="route-information">
+
+                    <h2>Ikorodu Garage → Lekki Phase 1 Gate</h2>
+
+                    <p>Submitted 12 Nov 2026</p>
+
+                </div>
+
+                <span class="status pending">
+                    Pending review
+                </span>
+
+                <span class="arrow">›</span>
+
+            </a>
+
+
+            <!-- ROUTE 2: PUBLISHED -->
+            <article class="route-card" data-route="published">
+
+                <div class="route-information">
+
+                    <h2>Oshodi → Obalende</h2>
+
+                    <p>Submitted 2 Nov 2026</p>
+
+                </div>
+
+                <span class="status published">
+                    Published
+                </span>
+
+                <span class="arrow">›</span>
+
+            </article>
+
+
+            <!-- ROUTE 3: REJECTED -->
+            <article class="route-card" data-route="rejected">
+
+                <div class="route-information">
+
+                    <h2>Yaba → Ajah</h2>
+
+                    <p>Submitted 28 Oct 2026</p>
+
+                </div>
+
+                <span class="status rejected">
+                    Rejected
+                </span>
+
+                <span class="arrow">›</span>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    
+    <script src="screen35.js"></script>
+
+</body>
+
+</html>
