@@ -3,8 +3,17 @@
 padding: 0;
 box-sizing: border-box;
 }
-body{font-family: Arial, sans-serif;
-    background-color: #f5f8f8;
+ body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        to bottom,
+        #A9DDE3 0%,
+        #D9EFF0 48%,
+        #FFFFFF 100%
+    );
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh; 
 }
 .reset-container{
     width: 100%;
