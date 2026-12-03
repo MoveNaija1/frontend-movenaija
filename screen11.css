@@ -4,7 +4,7 @@ padding: 0;
 box-sizing: border-box;
 }
 
-   body {
+  body {
     font-family: Arial, sans-serif;
     background: linear-gradient(
         to bottom,
@@ -14,7 +14,7 @@ box-sizing: border-box;
     );
     background-repeat: no-repeat;
     background-size: cover;
-    min-height: 100vh;
+    min-height: 100vh; 
 }
 .reset-container{
     width: 100%;
