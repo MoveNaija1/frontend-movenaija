@@ -1,14 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign Up - MoveNaija</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Move Naija — Create your account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,900&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --teal-dark: #075b69;
+      --teal-primary: #0f7687;
+      --teal-hover: #0b6270;
+      --bg-right: #ffffff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border-light: #e5e7eb;
+      --error-red: #dc2626;
+      --success-green: #059669;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -19,8 +30,8 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100vh;
       display: flex;
-      color: #111827;
-      background-color: #ffffff;
+      color: var(--text-main);
+      background-color: var(--bg-right);
     }
 
     /* Split Screen Layout */
@@ -30,10 +41,10 @@
       min-height: 100vh;
     }
 
-    /* Left Panel - Brand Section */
-    .left-panel {
-      flex: 0 0 43.5%;
-      background-color: #086874;
+    /* Left Branding Panel */
+    .brand-panel {
+      width: 44%;
+      background-color: var(--teal-dark);
       color: #ffffff;
       display: flex;
       flex-direction: column;
@@ -42,115 +53,123 @@
     }
 
     .brand-content {
-      max-width: 420px;
+      max-width: 400px;
     }
 
-    /* Logo Styling */
     .logo-wrapper {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 1rem;
-      text-decoration: none;
-      color: #ffffff;
+      gap: 14px;
+      margin-bottom: 2rem;
+    }
+
+    .logo-icon {
+      width: 68px;
+      height: 76px;
+      flex-shrink: 0;
     }
 
     .logo-text {
       display: flex;
       flex-direction: column;
       line-height: 0.92;
-      font-weight: 800;
-      font-size: 2.15rem;
+      font-weight: 900;
+      font-style: italic;
       letter-spacing: -0.03em;
     }
 
-    .logo-bottom-row {
+    .logo-move {
+      font-size: 2.35rem;
+    }
+
+    .logo-naija-row {
       display: flex;
       align-items: center;
       gap: 6px;
+      font-size: 2.35rem;
     }
 
     .speed-lines {
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
       gap: 4px;
+      align-items: flex-end;
     }
 
     .speed-lines span {
       display: block;
-      height: 3.5px;
+      height: 3px;
       background-color: #ffffff;
       border-radius: 2px;
     }
 
-    .tagline {
-      font-size: 1.85rem;
+    .speed-lines span:nth-child(1) { width: 16px; }
+    .speed-lines span:nth-child(2) { width: 22px; }
+    .speed-lines span:nth-child(3) { width: 18px; }
+
+    .brand-headline {
+      font-size: 2rem;
       font-weight: 700;
       line-height: 1.25;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
       letter-spacing: -0.02em;
     }
 
-    .sub-tagline {
-      font-size: 0.925rem;
-      color: #cce3e6;
-      font-weight: 400;
+    .brand-subtext {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.8);
       line-height: 1.5;
     }
 
-    /* Right Panel - Form Section */
-    .right-panel {
-      flex: 1;
-      background-color: #ffffff;
+    /* Right Form Panel */
+    .form-panel {
+      width: 56%;
+      background-color: var(--bg-right);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 3rem 2rem;
     }
 
-    .form-container {
+    .form-wrapper {
       width: 100%;
-      max-width: 390px;
+      max-width: 380px;
     }
 
-    .form-header {
-      margin-bottom: 1.85rem;
-    }
-
-    .form-header h1 {
+    .form-title {
       font-size: 1.65rem;
       font-weight: 700;
-      color: #111827;
+      color: var(--text-main);
       margin-bottom: 0.45rem;
       letter-spacing: -0.02em;
     }
 
-    .form-header p {
+    .form-subtitle {
       font-size: 0.875rem;
-      color: #6b7280;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
     }
 
     .form-group {
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
     .form-group label {
       display: block;
       font-size: 0.78rem;
       font-weight: 600;
-      color: #1f2937;
-      margin-bottom: 0.45rem;
+      color: #374151;
+      margin-bottom: 0.4rem;
     }
 
     .form-group input {
       width: 100%;
-      padding: 0.8rem 1rem;
+      padding: 0.72rem 0.9rem;
       font-size: 0.875rem;
       font-family: inherit;
-      color: #111827;
+      color: var(--text-main);
       background-color: #ffffff;
-      border: 1px solid #e5e7eb;
+      border: 1px solid var(--border-light);
       border-radius: 6px;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -161,15 +180,30 @@
     }
 
     .form-group input:focus {
-      border-color: #0e7c89;
-      box-shadow: 0 0 0 3px rgba(14, 124, 137, 0.1);
+      border-color: var(--teal-primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 135, 0.12);
+    }
+
+    .form-group input.input-error {
+      border-color: var(--error-red);
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 0.75rem;
+      color: var(--error-red);
+      margin-top: 0.35rem;
+    }
+
+    .error-msg.visible {
+      display: block;
     }
 
     .btn-submit {
       width: 100%;
-      padding: 0.85rem;
-      margin-top: 0.35rem;
-      background-color: #0e7c89;
+      padding: 0.78rem 1rem;
+      margin-top: 0.5rem;
+      background-color: var(--teal-primary);
       color: #ffffff;
       font-family: inherit;
       font-size: 0.875rem;
@@ -181,122 +215,169 @@
     }
 
     .btn-submit:hover {
-      background-color: #086874;
+      background-color: var(--teal-hover);
     }
 
     .login-prompt {
-      margin-top: 1.35rem;
       text-align: center;
-      font-size: 0.8rem;
-      color: #6b7280;
+      margin-top: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
 
     .login-prompt a {
-      color: #0e7c89;
+      color: var(--teal-primary);
       font-weight: 600;
       text-decoration: none;
-      margin-left: 3px;
     }
 
     .login-prompt a:hover {
       text-decoration: underline;
     }
 
-    /* Mobile Responsive Adjustment */
+    .status-banner {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      text-align: center;
+      background-color: #ecfdf5;
+      color: var(--success-green);
+      border: 1px solid #a7f3d0;
+    }
+
+    .status-banner.visible {
+      display: block;
+    }
+
+    /* Responsive Design */
     @media (max-width: 860px) {
       .split-container {
         flex-direction: column;
       }
-
-      .left-panel {
-        flex: none;
-        padding: 3rem 2rem;
+      .brand-panel,
+      .form-panel {
+        width: 100%;
       }
-
-      .right-panel {
-        padding: 3rem 1.5rem;
+      .brand-panel {
+        padding: 3rem 2rem;
       }
     }
   </style>
 </head>
 <body>
-
   <div class="split-container">
     <!-- Left Branding Panel -->
-    <section class="left-panel">
+    <aside class="brand-panel">
       <div class="brand-content">
-        <a href="index.html" class="logo-wrapper" aria-label="MoveNaija">
-  <img src="assets/movenaija.png" alt="MoveNaija logo" class="brand-logo-white">
-</a>
-                  <div class="logo-text">
-            <div class="logo-bottom-row">
+        <div class="logo-wrapper">
+          <!-- Custom Pin + Bus SVG Icon -->
+          <svg class="logo-icon" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 4C20.1177 4 4 20.1177 4 40C4 59.8823 40 86 40 86C40 86 76 59.8823 76 40C76 20.1177 59.8823 4 40 4Z" fill="#FFFFFF"/>
+            <!-- Bus Silhouette -->
+            <rect x="24" y="21" width="32" height="33" rx="6" fill="#075B69"/>
+            <rect x="32" y="24" width="16" height="3" rx="1.5" fill="#FFFFFF"/>
+            <rect x="27" y="29" width="26" height="12" rx="2" fill="#FFFFFF"/>
+            <circle cx="30" cy="47" r="2.5" fill="#FFFFFF"/>
+            <circle cx="50" cy="47" r="2.5" fill="#FFFFFF"/>
+            <rect x="27" y="53" width="5" height="4" rx="1.5" fill="#075B69"/>
+            <rect x="48" y="53" width="5" height="4" rx="1.5" fill="#075B69"/>
+          </svg>
+
+          <div class="logo-text">
+            <span class="logo-move">Move</span>
+            <div class="logo-naija-row">
               <div class="speed-lines">
                 <span></span>
                 <span></span>
                 <span></span>
               </div>
+              <span>Naija</span>
             </div>
           </div>
-        </a>
-
-        <h2 class="tagline">Know exactly how to get there.</h2>
-        <p class="sub-tagline">Real routes, fares and transfers for Nigerian commuters.</p>
-      </div>
-    </section>
-
-    <!-- Right Sign Up Form Panel -->
-    <main class="right-panel">
-      <div class="form-container">
-        <div class="form-header">
-          <h1>Create your account</h1>
-          <p>Join commuters improving route accuracy.</p>
         </div>
 
-        <form action="dashboard.html" method="POST">
+        <h1 class="brand-headline">Know exactly how to get there.</h1>
+        <p class="brand-subtext">Real routes, fares and transfers for Nigerian commuters.</p>
+      </div>
+    </aside>
+
+    <!-- Right Sign-Up Form Panel -->
+    <main class="form-panel">
+      <div class="form-wrapper">
+        <h2 class="form-title">Create your account</h2>
+        <p class="form-subtitle">Join commuters improving route accuracy.</p>
+
+        <form id="signupForm" novalidate>
           <div class="form-group">
             <label for="email">Email address</label>
-            <input 
-              type="email" 
-              id="email" 
-              name="email" 
-              placeholder="you@example.com" 
-              required
-            >
+            <input type="email" id="email" placeholder="you@example.com" required />
+            <span class="error-msg" id="emailError">Please enter a valid email address.</span>
           </div>
 
           <div class="form-group">
             <label for="password">Password</label>
-            <input 
-              type="password" 
-              id="password" 
-              name="password" 
-              placeholder="At least 8 characters" 
-              minlength="8"
-              required
-            >
+            <input type="password" id="password" placeholder="At least 8 characters" required />
+            <span class="error-msg" id="passwordError">Password must be at least 8 characters long.</span>
           </div>
 
           <div class="form-group">
-            <label for="confirm-password">Confirm password</label>
-            <input 
-              type="password" 
-              id="confirm-password" 
-              name="confirm_password" 
-              placeholder="Re-enter your password" 
-              minlength="8"
-              required
-            >
+            <label for="confirmPassword">Confirm password</label>
+            <input type="password" id="confirmPassword" placeholder="Re-enter your password" required />
+            <span class="error-msg" id="confirmError">Passwords do not match.</span>
           </div>
 
           <button type="submit" class="btn-submit">Create Account</button>
         </form>
 
+        <div class="status-banner" id="statusBanner"></div>
+
         <p class="login-prompt">
-          Already have an account? <a href="login.html">Log in</a>
+          Already have an account? <a href="#login">Log in</a>
         </p>
       </div>
     </main>
   </div>
 
+  <script>
+    const form = document.getElementById('signupForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('confirmPassword');
+
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const confirmError = document.getElementById('confirmError');
+    const statusBanner = document.getElementById('statusBanner');
+
+    function setError(input, errorEl, show) {
+      input.classList.toggle('input-error', show);
+      errorEl.classList.toggle('visible', show);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      statusBanner.classList.remove('visible');
+
+      const emailVal = emailInput.value.trim();
+      const passVal = passwordInput.value;
+      const confirmVal = confirmInput.value;
+
+      const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+      const isPassValid = passVal.length >= 8;
+      const isConfirmValid = confirmVal === passVal && confirmVal.length > 0;
+
+      setError(emailInput, emailError, !isEmailValid);
+      setError(passwordInput, passwordError, !isPassValid);
+      setError(confirmInput, confirmError, !isConfirmValid);
+
+      if (isEmailValid && isPassValid && isConfirmValid) {
+        statusBanner.textContent = `Account created for ${emailVal}!`;
+        statusBanner.classList.add('visible');
+        form.reset();
+      }
+    });
+  </script>
 </body>
 </html>

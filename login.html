@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     * {
       box-sizing: border-box;
@@ -22,14 +24,12 @@
       background-color: #ffffff;
     }
 
-    /* Split Screen Layout */
     .split-container {
       display: flex;
       width: 100%;
       min-height: 100vh;
     }
 
-    /* Left Panel - Brand Section */
     .left-panel {
       flex: 0 0 43.5%;
       background-color: #086874;
@@ -44,7 +44,6 @@
       max-width: 420px;
     }
 
-    /* Logo Styling */
     .logo-wrapper {
       display: inline-block;
       margin-bottom: 1rem;
@@ -73,7 +72,6 @@
       line-height: 1.5;
     }
 
-    /* Right Panel - Form Section */
     .right-panel {
       flex: 1;
       background-color: #ffffff;
@@ -175,6 +173,27 @@
       background-color: #086874;
     }
 
+    .btn-login:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .message-box {
+      display: none;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.825rem;
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+    }
+
+    .message-box.error {
+      display: block;
+      background-color: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
     .signup-prompt {
       margin-top: 1.35rem;
       text-align: center;
@@ -193,7 +212,6 @@
       text-decoration: underline;
     }
 
-    /* Mobile Responsive Adjustment */
     @media (max-width: 860px) {
       .split-container {
         flex-direction: column;
@@ -210,9 +228,11 @@
     }
   </style>
 </head>
+
 <body>
 
   <div class="split-container">
+
     <!-- Left Branding Panel -->
     <section class="left-panel">
       <div class="brand-content">
@@ -221,54 +241,125 @@
         </a>
 
         <h2 class="tagline">Know exactly how to get there.</h2>
-        <p class="sub-tagline">Real routes, fares and transfers for Nigerian commuters.</p>
+        <p class="sub-tagline">
+          Real routes, fares and transfers for Nigerian commuters.
+        </p>
       </div>
     </section>
 
     <!-- Right Login Form Panel -->
     <main class="right-panel">
       <div class="form-container">
+
         <div class="form-header">
           <h1>Welcome back</h1>
           <p>Log in to save routes and contribute.</p>
         </div>
 
-        <form action="dashboard.html" method="POST">
+        <div id="status-message" class="message-box" role="alert"></div>
+
+        <form id="login-form">
+
           <div class="form-group">
             <label for="email">Email address</label>
-            <input 
-              type="email" 
-              id="email" 
-              name="email" 
-              placeholder="you@example.com" 
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
               required
             >
           </div>
 
           <div class="form-group">
             <label for="password">Password</label>
-            <input 
-              type="password" 
-              id="password" 
-              name="password" 
-              placeholder="Enter your password" 
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
               required
             >
           </div>
 
           <div class="forgot-password-row">
-            <a href="forgot-password.html">Forgot password?</a>
+            <a href="forget-your-password.html">Forgot password?</a>
           </div>
 
-          <button type="submit" class="btn-login">Log In</button>
+          <button type="submit" id="login-btn" class="btn-login">
+            Log In
+          </button>
+
         </form>
 
         <p class="signup-prompt">
-          New to MoveNaija? <a href="signup.html">Sign up</a>
-        </p>
+    New to MoveNaija?
+    <a href="./signup.html">Sign up</a>
+</p>>
+
       </div>
     </main>
+
   </div>
+
+  <script>
+    const loginForm = document.getElementById('login-form');
+    const statusMessage = document.getElementById('status-message');
+    const loginBtn = document.getElementById('login-btn');
+
+    function showMessage(message, type) {
+      statusMessage.textContent = message;
+      statusMessage.className = `message-box ${type}`;
+    }
+
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+
+      try {
+        // Get registered users from localStorage
+        const users = JSON.parse(
+          localStorage.getItem('movenaija_users') || '[]'
+        );
+
+        // Find matching account
+        const user = users.find(
+          user => user.email === email && user.password === password
+        );
+
+        if (!user) {
+          showMessage(
+            'Invalid email or password. Please check your details.',
+            'error'
+          );
+          return;
+        }
+
+        // Save currently logged-in user
+        localStorage.setItem(
+          'movenaija_current_user',
+          JSON.stringify({
+            id: user.id,
+            email: user.email
+          })
+        );
+
+        // Redirect to homepage
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Logging in...';
+
+        window.location.href = 'index.html';
+
+      } catch (error) {
+        showMessage(
+          'Something went wrong. Please try again.',
+          'error'
+        );
+      }
+    });
+  </script>
 
 </body>
 </html>
