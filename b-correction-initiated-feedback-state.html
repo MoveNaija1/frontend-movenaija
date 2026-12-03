@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Move Naija — Problem Reports</title>
+  <style>
+    :root {
+      --teal: #087F8C;
+      --teal-dark: #065f69;
+      --teal-soft: #e6f3f4;
+      --teal-border: #8ec7cc;
+      --bg-app: #f8fafb;
+      --bg-surface: #ffffff;
+      --bg-muted: #f4f6f8;
+      --text-main: #101828;
+      --text-secondary: #475467;
+      --text-muted: #667085;
+      --border: #e4e7ec;
+      --border-strong: #d0d5dd;
+      --status-open-bg: #fff8eb;
+      --status-open-text: #b56a00;
+      --status-open-border: #f3d19e;
+      --status-review-bg: #eef4ff;
+      --status-review-text: #2557c7;
+      --status-review-border: #c5d7fb;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 10px 25px rgba(16, 24, 40, 0.12);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Responsive SVG Icons */
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
+      height: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-sm {
+      width: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+      height: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+    }
+
+    .icon-lg {
+      width: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      height: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    }
+
+    /* Responsive Buttons Base */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: clamp(2.125rem, 2rem + 0.5vw, 2.5rem);
+      padding: clamp(0.375rem, 0.32rem + 0.25vw, 0.55rem) clamp(0.75rem, 0.65rem + 0.45vw, 1.05rem);
+      font-family: inherit;
+      font-size: clamp(0.8125rem, 0.78rem + 0.16vw, 0.875rem);
+      font-weight: 500;
+      line-height: 1;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:focus-visible,
+    .icon-btn:focus-visible,
+    .nav-item:focus-visible,
+    .search-input:focus-visible,
+    .modal-close:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    .btn-pill {
+      border-radius: var(--radius-pill);
+      padding-inline: clamp(0.8rem, 0.7rem + 0.45vw, 1.1rem);
+    }
+
+    .btn-pill.is-active {
+      background-color: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+    }
+
+    .btn-pill:not(.is-active):hover {
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-muted);
+      border-color: #b8c0cc;
+    }
+
+    .btn-primary {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--teal-dark);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: clamp(2.125rem, 2rem + 0.5vw, 2.5rem);
+      min-height: clamp(2.125rem, 2rem + 0.5vw, 2.5rem);
+      padding: 0.35rem;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+    }
+
+    /* App Shell Layout */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 30;
+      transition: transform 0.24s ease;
+    }
+
+    .sidebar-top {
+      padding: 1rem 0.75rem;
+      overflow-y: auto;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.5rem 1.25rem;
+      text-decoration: none;
+      color: var(--teal);
+    }
+
+    .brand-logo-img {
+      width: clamp(118px, 110px + 1.5vw, 136px);
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: brightness(0) saturate(100%) invert(31%) sepia(85%) saturate(650%) hue-rotate(148deg) brightness(92%) contrast(95%);
+    }
+
+    .brand-logo-svg {
+      width: clamp(118px, 110px + 1.5vw, 136px);
+      height: auto;
+      display: none;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      min-height: 2.5rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-md);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .nav-item-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover {
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+    }
+
+    .nav-item.is-active {
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.35rem;
+      height: 1.25rem;
+      padding: 0 0.4rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background-color: #eef2f6;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .nav-item.is-active .nav-badge {
+      background-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .avatar-circle {
+      width: clamp(2rem, 1.9rem + 0.35vw, 2.25rem);
+      height: clamp(2rem, 1.9rem + 0.35vw, 2.25rem);
+      border-radius: var(--radius-pill);
+      background-color: var(--teal-soft);
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .admin-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .admin-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .admin-role {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    /* Main Column */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 3.5rem;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 clamp(1rem, 0.7rem + 1.5vw, 2rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: clamp(0.8rem, 0.76rem + 0.15vw, 0.875rem);
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--teal);
+    }
+
+    /* Content Container */
+    .content-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 1rem + 1.2vw, 2rem) clamp(1rem, 0.7rem + 1.5vw, 2rem) 3rem;
+    }
+
+    .page-header {
+      margin-bottom: 1.15rem;
+    }
+
+    .page-title {
+      font-size: clamp(1.35rem, 1.18rem + 0.75vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .page-subtitle {
+      font-size: clamp(0.85rem, 0.82rem + 0.15vw, 0.9375rem);
+      color: var(--text-muted);
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background-color: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-radius: var(--radius-lg);
+      padding: clamp(0.75rem, 0.68rem + 0.35vw, 1rem) clamp(0.875rem, 0.78rem + 0.4vw, 1.15rem);
+      margin-bottom: 1.25rem;
+      color: var(--teal-dark);
+    }
+
+    .feedback-banner[hidden] {
+      display: none;
+    }
+
+    .feedback-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .feedback-icon {
+      color: var(--teal);
+      margin-top: 0.1rem;
+    }
+
+    .feedback-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 0.15rem;
+    }
+
+    .feedback-desc {
+      font-size: 0.825rem;
+      color: #165b63;
+    }
+
+    /* Filter & Search Controls */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .search-box {
+      position: relative;
+      width: min(100%, 260px);
+      flex: 0 1 260px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.7rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: clamp(2.125rem, 2rem + 0.5vw, 2.45rem);
+      padding: 0.45rem 0.75rem 0.45rem 2.2rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Data Table Card */
+    .table-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 680px;
+    }
+
+    thead th {
+      background-color: var(--bg-muted);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.14s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #fafbfc;
+    }
+
+    tbody td {
+      padding: 0.85rem 1rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+
+    .report-title {
+      font-weight: 600;
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 0.1rem;
+    }
+
+    .report-code {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .status-badge.is-open {
+      background-color: var(--status-open-bg);
+      color: var(--status-open-text);
+      border-color: var(--status-open-border);
+    }
+
+    .status-badge.is-in-review {
+      background-color: var(--status-review-bg);
+      color: var(--status-review-text);
+      border-color: var(--status-review-border);
+    }
+
+    .status-badge.is-dismissed,
+    .status-badge.is-resolved {
+      background-color: var(--bg-muted);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    /* Drawer Backdrop & Modal */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(16, 24, 40, 0.4);
+      z-index: 25;
+    }
+
+    .drawer-backdrop.is-open {
+      display: block;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(16, 24, 40, 0.48);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 1.25rem;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.2rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Breakpoints */
+    @media (max-width: 900px) {
+      .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+        width: min(260px, 82vw);
+      }
+
+      .sidebar.is-open {
+        transform: translateX(0);
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-box {
+        width: 100%;
+        max-width: none;
+        flex: none;
+      }
+
+      table {
+        min-width: 0;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.35rem 0.75rem;
+        padding: 0.9rem 1rem;
+      }
+
+      tbody td {
+        padding: 0;
+        border: none;
+      }
+
+      tbody td[data-label="Report"] {
+        grid-column: 1 / -1;
+      }
+
+      tbody td[data-label="Action"] {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Sidebar">
+      <div class="sidebar-top">
+        <a href="#" class="brand-lockup" aria-label="Move Naija Home">
+          <img
+            src="assets/movenaija.png"
+            alt="Move Naija"
+            class="brand-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg
+            class="brand-logo-svg"
+            viewBox="0 0 260 110"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Move Naija"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M44 4C22.46 4 5 21.46 5 43C5 68.8 36.2 98.4 42.3 103.9C43.27 104.77 44.73 104.77 45.7 103.9C51.8 98.4 83 68.8 83 43C83 21.46 65.54 4 44 4ZM27 24C27 20.69 29.69 18 33 18H55C58.31 18 61 20.69 61 24V52C61 54.21 59.21 56 57 56V60C57 61.66 55.66 63 54 63H51C49.34 63 48 61.66 48 60V56H40V60C40 61.66 38.66 63 37 63H34C32.34 63 31 61.66 31 60V56C28.79 56 27 54.21 27 52V24ZM21 31C21 29.9 21.9 29 23 29H25V39H23C21.9 39 21 38.1 21 37V31ZM63 29H65C66.1 29 67 29.9 67 31V37C67 38.1 66.1 39 65 39H63V29ZM33 27V41H55V27H33ZM34 51C35.93 51 37.5 49.43 37.5 47.5C37.5 45.57 35.93 44 34 44C32.07 44 30.5 45.57 30.5 47.5C30.5 49.43 32.07 51 34 51ZM54 51C55.93 51 57.5 49.43 57.5 47.5C57.5 45.57 55.93 44 54 44C52.07 44 50.5 45.57 50.5 47.5C50.5 49.43 52.07 51 54 51ZM26 78C38 71 54 67 72 67C65 73 46 80 31 85L26 78Z"
+              fill="#087F8C"
+            />
+            <rect x="96" y="62" width="26" height="5.5" rx="2.75" fill="#087F8C" />
+            <rect x="82" y="72.5" width="38" height="5.5" rx="2.75" fill="#087F8C" />
+            <rect x="92" y="83" width="26" height="5.5" rx="2.75" fill="#087F8C" />
+            <text
+              x="98"
+              y="51"
+              fill="#087F8C"
+              font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="43"
+              font-weight="900"
+              font-style="italic"
+              letter-spacing="-1.2"
+            >
+              Move
+            </text>
+            <text
+              x="125"
+              y="91"
+              fill="#087F8C"
+              font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="43"
+              font-weight="900"
+              font-style="italic"
+              letter-spacing="-1.2"
+            >
+              Naija
+            </text>
+          </svg>
+        </a>
+
+        <nav aria-label="Admin sections">
+          <ul class="nav-list" id="navList">
+            <li>
+              <button type="button" class="nav-item" data-nav="review">
+                <span class="nav-item-left">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                  </svg>
+                  <span class="nav-item-label">Review</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-nav="added-routes">
+                <span class="nav-item-left">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="6" cy="6" r="2.5"></circle>
+                    <circle cx="18" cy="18" r="2.5"></circle>
+                    <path d="M8.5 6h5.5a4 4 0 0 1 4 4v5.5"></path>
+                  </svg>
+                  <span class="nav-item-label">Review Added Routes</span>
+                </span>
+                <span class="nav-badge">12</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item is-active" data-nav="problem-reports" aria-current="page">
+                <span class="nav-item-left">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                  <span class="nav-item-label">Problem Reports</span>
+                </span>
+                <span class="nav-badge" id="sidebarReportsBadge">8</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-nav="rider-fares">
+                <span class="nav-item-left">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                  </svg>
+                  <span class="nav-item-label">Recent Rider Fares</span>
+                </span>
+                <span class="nav-badge">4</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-nav="add-stop">
+                <span class="nav-item-left">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21s-6-5.35-6-10a6 6 0 1 1 12 0c0 4.65-6 10-6 10z"></path>
+                    <circle cx="12" cy="11" r="2"></circle>
+                  </svg>
+                  <span class="nav-item-label">Add a Bus Stop</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-nav="analytics">
+                <span class="nav-item-left">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                  </svg>
+                  <span class="nav-item-label">Analytics</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="admin-profile">
+          <span class="avatar-circle" aria-hidden="true">AD</span>
+          <div class="admin-meta">
+            <span class="admin-name">Admin</span>
+            <span class="admin-role">Administrator</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="logoutBtn" aria-label="Sign out">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="breadcrumb" aria-label="Breadcrumb">
+            <span>Review</span>
+            <span aria-hidden="true">&rsaquo;</span>
+            <strong>Problem Reports</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="icon-btn" id="notificationsBtn" aria-label="Notifications">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notif-dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="avatar-circle" id="topAvatarBtn" aria-label="Admin profile" style="border:none; cursor:pointer;">
+            AD
+          </button>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <div class="page-header">
+          <h1 class="page-title">Problem Reports</h1>
+          <p class="page-subtitle">Issues commuters have reported on published routes.</p>
+        </div>
+
+        <!-- Correction Initiated Feedback Banner -->
+        <section class="feedback-banner" id="correctionBanner" role="status" aria-live="polite">
+          <div class="feedback-content">
+            <svg class="icon feedback-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="8.5 12.5 11 15 15.5 9.5"></polyline>
+            </svg>
+            <div>
+              <p class="feedback-title">Correction started</p>
+              <p class="feedback-desc">
+                A corrected route for Yaba to Oshodi was submitted. Report #PR-1042 is marked as resolved.
+              </p>
+            </div>
+          </div>
+          <button type="button" class="icon-btn" id="dismissBannerBtn" aria-label="Dismiss correction notification">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </section>
+
+        <!-- Filter Pills & Search -->
+        <div class="toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter reports by status">
+            <button type="button" class="btn btn-pill is-active" data-filter="open" id="openFilterBtn">
+              Open (<span id="openCount">6</span>)
+            </button>
+            <button type="button" class="btn btn-pill" data-filter="dismissed" id="dismissedFilterBtn">
+              Dismissed
+            </button>
+            <button type="button" class="btn btn-pill" data-filter="resolved" id="resolvedFilterBtn">
+              Resolved
+            </button>
+          </div>
+
+          <div class="search-box">
+            <svg class="icon icon-sm search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              class="search-input"
+              id="searchInput"
+              placeholder="Search reports"
+              aria-label="Search reports"
+            />
+          </div>
+        </div>
+
+        <!-- Reports Table -->
+        <div class="table-card">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Report</th>
+                  <th scope="col">Affected route</th>
+                  <th scope="col">Reported by</th>
+                  <th scope="col">Reported</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Action</span></th>
+                </tr>
+              </thead>
+              <tbody id="reportsTbody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="emptyState" hidden>
+            No matching problem reports found.
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Review Modal -->
+  <div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Review Report</h2>
+        <button type="button" class="icon-btn modal-close" id="closeModalBtn" aria-label="Close modal">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="markResolvedBtn">Mark Resolved</button>
+        <button type="button" class="btn btn-primary" id="doneModalBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REPORTS = [
+      {
+        id: "#PR-1041",
+        title: "Route no longer runs",
+        route: "Ajah to Obalende",
+        reporter: "Commutter #4410",
+        reportedAt: "3 hrs ago",
+        status: "Open",
+        bucket: "open"
+      },
+      {
+        id: "#PR-1039",
+        title: "Wrong stop name",
+        route: "Oshodi to CMS (Marina)",
+        reporter: "Commutter #3085",
+        reportedAt: "5 hrs ago",
+        status: "In review",
+        bucket: "open"
+      },
+      {
+        id: "#PR-1036",
+        title: "Missing stop",
+        route: "Ikorodu to Mile 12",
+        reporter: "Commutter #1977",
+        reportedAt: "Yesterday",
+        status: "Open",
+        bucket: "open"
+      },
+      {
+        id: "#PR-1034",
+        title: "Wrong vehicle type",
+        route: "Surulere to Lekki Phase 1",
+        reporter: "Commutter #4533",
+        reportedAt: "Yesterday",
+        status: "Open",
+        bucket: "open"
+      },
+      {
+        id: "#PR-1031",
+        title: "Other",
+        route: "Maryland to Ojota",
+        reporter: "Commutter #2761",
+        reportedAt: "2 days ago",
+        status: "In review",
+        bucket: "open"
+      },
+      {
+        id: "#PR-1042",
+        title: "Outdated route path",
+        route: "Yaba to Oshodi",
+        reporter: "Commutter #1892",
+        reportedAt: "4 hrs ago",
+        status: "Resolved",
+        bucket: "resolved"
+      }
+    ];
+
+    let activeFilter = "open";
+    let searchQuery = "";
+    let selectedReportId = null;
+
+    const tbody = document.getElementById("reportsTbody");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const pillButtons = document.querySelectorAll(".btn-pill[data-filter]");
+    const banner = document.getElementById("correctionBanner");
+    const dismissBannerBtn = document.getElementById("dismissBannerBtn");
+
+    const sidebar = document.getElementById("sidebar");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+
+    const reviewModal = document.getElementById("reviewModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const doneModalBtn = document.getElementById("doneModalBtn");
+    const markResolvedBtn = document.getElementById("markResolvedBtn");
+
+    function getStatusBadgeClass(status) {
+      if (status === "Open") return "status-badge is-open";
+      if (status === "In review") return "status-badge is-in-review";
+      return "status-badge is-resolved";
+    }
+
+    function renderReports() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = REPORTS.filter((item) => {
+        const matchesBucket = item.bucket === activeFilter;
+        const matchesQuery =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.id.toLowerCase().includes(q) ||
+          item.route.toLowerCase().includes(q) ||
+          item.reporter.toLowerCase().includes(q);
+        return matchesBucket && matchesQuery;
+      });
+
+      tbody.innerHTML = "";
+      emptyState.hidden = filtered.length > 0;
+
+      filtered.forEach((item) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td data-label="Report">
+            <span class="report-title">${item.title}</span>
+            <span class="report-code">${item.id}</span>
+          </td>
+          <td data-label="Affected route">${item.route}</td>
+          <td data-label="Reported by">${item.reporter}</td>
+          <td data-label="Reported">${item.reportedAt}</td>
+          <td data-label="Status">
+            <span class="${getStatusBadgeClass(item.status)}">${item.status}</span>
+          </td>
+          <td data-label="Action">
+            <button type="button" class="btn btn-outline" data-review-id="${item.id}">
+              Review
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function setDrawer(open) {
+      sidebar.classList.toggle("is-open", open);
+      drawerBackdrop.classList.toggle("is-open", open);
+      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    mobileMenuBtn.addEventListener("click", () => {
+      setDrawer(!sidebar.classList.contains("is-open"));
+    });
+
+    drawerBackdrop.addEventListener("click", () => setDrawer(false));
+
+    pillButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        pillButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderReports();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderReports();
+    });
+
+    dismissBannerBtn.addEventListener("click", () => {
+      banner.hidden = true;
+    });
+
+    document.querySelectorAll("#navList .nav-item").forEach((navBtn) => {
+      navBtn.addEventListener("click", () => {
+        document.querySelectorAll("#navList .nav-item").forEach((b) => {
+          b.classList.remove("is-active");
+          b.removeAttribute("aria-current");
+        });
+        navBtn.classList.add("is-active");
+        navBtn.setAttribute("aria-current", "page");
+        if (window.innerWidth <= 900) setDrawer(false);
+      });
+    });
+
+    function openReviewModal(reportId) {
+      const report = REPORTS.find((r) => r.id === reportId);
+      if (!report) return;
+      selectedReportId = report.id;
+      modalTitle.textContent = `${report.title} (${report.id})`;
+      modalBody.innerHTML = `
+        <p><strong>Affected Route:</strong> ${report.route}</p>
+        <p><strong>Reported By:</strong> ${report.reporter}</p>
+        <p><strong>Reported:</strong> ${report.reportedAt}</p>
+        <p><strong>Current Status:</strong> ${report.status}</p>
+      `;
+      markResolvedBtn.style.display = report.bucket === "resolved" ? "none" : "inline-flex";
+      reviewModal.classList.add("is-open");
+    }
+
+    function closeReviewModal() {
+      reviewModal.classList.remove("is-open");
+      selectedReportId = null;
+    }
+
+    tbody.addEventListener("click", (e) => {
+      const reviewBtn = e.target.closest("[data-review-id]");
+      if (reviewBtn) {
+        openReviewModal(reviewBtn.dataset.reviewId);
+      }
+    });
+
+    markResolvedBtn.addEventListener("click", () => {
+      const target = REPORTS.find((r) => r.id === selectedReportId);
+      if (target) {
+        target.status = "Resolved";
+        target.bucket = "resolved";
+        renderReports();
+      }
+      closeReviewModal();
+    });
+
+    closeModalBtn.addEventListener("click", closeReviewModal);
+    doneModalBtn.addEventListener("click", closeReviewModal);
+
+    reviewModal.addEventListener("click", (e) => {
+      if (e.target === reviewModal) closeReviewModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeReviewModal();
+        setDrawer(false);
+      }
+    });
+
+    renderReports();
+  </script>
+</body>
+</html>

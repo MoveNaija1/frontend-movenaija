@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Report - Move Naija</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f7f9fa;
+      --bg-surface: #ffffff;
+      --bg-active-nav: #e3f4f4;
+      --bg-status-pill: #e7f2f6;
+      --bg-status-success: #e3f4f4;
+      --bg-status-dismissed: #fdf2f0;
+      --bg-avatar: #d9f1f1;
+      --bg-badge-neutral: #eef1f4;
+
+      --brand-teal: #0b7a7c;
+      --brand-teal-hover: #086365;
+      --danger-red: #c93b2b;
+      --danger-solid: #d93025;
+      --danger-solid-hover: #b8251b;
+      --danger-border: #efc7c2;
+      --danger-hover-bg: #fdf5f4;
+
+      --warning-bg: #fef7e6;
+      --warning-stroke: #d97706;
+
+      --text-primary: #141b24;
+      --text-secondary: #5a6575;
+      --text-muted: #8a94a3;
+      --text-status: #2b6cb0;
+
+      --border-color: #e6eaef;
+      --radius-card: 16px;
+      --radius-modal: 20px;
+      --radius-pill: 999px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    button:active {
+      transform: scale(0.985);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--brand-teal);
+      outline-offset: 2px;
+    }
+
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 248px;
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 14px 20px;
+      flex-shrink: 0;
+    }
+
+    .logo-container {
+      padding: 0 10px 26px;
+    }
+
+    .brand-logo {
+      width: 124px;
+      height: auto;
+      display: block;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: #f3f6f8;
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background-color: var(--bg-active-nav);
+      color: var(--brand-teal);
+      font-weight: 600;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-label {
+      flex: 1;
+      line-height: 1.3;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .badge-neutral {
+      background-color: var(--bg-badge-neutral);
+      color: var(--text-secondary);
+    }
+
+    .badge-active {
+      background-color: var(--brand-teal);
+      color: #ffffff;
+    }
+
+    /* Sidebar Footer */
+    .sidebar-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 10px 0;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--bg-avatar);
+      color: var(--brand-teal);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .avatar-sm {
+      width: 34px;
+      height: 34px;
+      font-size: 12px;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .user-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .user-role {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      min-width: 36px;
+      min-height: 36px;
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logout-btn:hover {
+      background-color: #f3f6f8;
+      color: var(--text-primary);
+    }
+
+    .logout-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Main Area */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      width: 100%;
+    }
+
+    /* Top Header */
+    .topbar {
+      min-height: 60px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px clamp(16px, 3vw, 32px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      min-width: 0;
+    }
+
+    .breadcrumbs a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .breadcrumbs a:hover {
+      color: var(--text-primary);
+    }
+
+    .breadcrumbs .chevron {
+      color: #b8c1cc;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .breadcrumbs .current {
+      color: var(--text-primary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background-color: #f3f6f8;
+      color: var(--text-primary);
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Content Area */
+    .content {
+      padding: clamp(18px, 3vw, 32px);
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .page-header {
+      margin-bottom: 24px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(20px, 2.5vw, 24px);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .page-header p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Two-Column Grid */
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .left-column,
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: clamp(18px, 2.5vw, 24px);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    /* Checklist */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .custom-checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #cbd3de;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .custom-checkbox svg {
+      width: 12px;
+      height: 12px;
+      color: #ffffff;
+      opacity: 0;
+    }
+
+    .check-item input[type="checkbox"]:checked + .custom-checkbox {
+      background-color: var(--brand-teal);
+      border-color: var(--brand-teal);
+    }
+
+    .check-item input[type="checkbox"]:checked + .custom-checkbox svg {
+      opacity: 1;
+    }
+
+    .check-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .check-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .check-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Notes Card */
+    .notes-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 92px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      resize: vertical;
+      outline: none;
+    }
+
+    .notes-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Report Summary */
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: 115px minmax(0, 1fr);
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .summary-row dt {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .summary-row dd {
+      color: var(--text-primary);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    /* Decision Card */
+    .status-pill {
+      background-color: var(--bg-status-pill);
+      color: var(--text-status);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+    }
+
+    .status-pill.is-approved {
+      background-color: var(--bg-status-success);
+      color: var(--brand-teal);
+    }
+
+    .status-pill.is-dismissed {
+      background-color: var(--bg-status-dismissed);
+      color: var(--danger-red);
+    }
+
+    .decision-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 44px;
+      border-radius: var(--radius-pill);
+      font-size: clamp(13px, 1.5vw, 13.5px);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .btn-icon {
+      font-size: 16px;
+      line-height: 1;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background-color: var(--brand-teal);
+      color: #ffffff;
+      border: 1px solid var(--brand-teal);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-teal-hover);
+      border-color: var(--brand-teal-hover);
+    }
+
+    .btn-danger-outline {
+      background-color: #ffffff;
+      color: var(--danger-red);
+      border: 1px solid var(--danger-border);
+    }
+
+    .btn-danger-outline:hover {
+      background-color: var(--danger-hover-bg);
+    }
+
+    .decision-helper {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Modal Backdrop & Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 32, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--bg-surface);
+      width: 100%;
+      max-width: 448px;
+      border-radius: var(--radius-modal);
+      padding: clamp(20px, 4vw, 28px);
+      box-shadow: 0 20px 40px rgba(15, 23, 32, 0.16);
+      margin: auto;
+    }
+
+    .modal-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--warning-bg);
+      color: var(--warning-stroke);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-icon-badge.is-teal {
+      background-color: var(--bg-active-nav);
+      color: var(--brand-teal);
+    }
+
+    .modal-icon-badge svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .modal-description {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .modal-field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-input,
+    .modal-textarea {
+      width: 100%;
+      border: 1px solid #d5dce4;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      outline: none;
+      margin-bottom: 18px;
+      transition: border-color 0.15s ease;
+    }
+
+    .modal-input {
+      height: 44px;
+    }
+
+    .modal-textarea {
+      min-height: 92px;
+      resize: vertical;
+      margin-bottom: 22px;
+    }
+
+    .modal-input::placeholder,
+    .modal-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .modal-input:focus,
+    .modal-textarea:focus {
+      border-color: var(--brand-teal);
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      min-height: 42px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .modal-btn-cancel {
+      background-color: #ffffff;
+      color: var(--text-secondary);
+      border: 1px solid #d5dce4;
+    }
+
+    .modal-btn-cancel:hover {
+      background-color: #f5f7f9;
+      color: var(--text-primary);
+    }
+
+    .modal-btn-primary {
+      background-color: var(--brand-teal);
+      color: #ffffff;
+      border: 1px solid var(--brand-teal);
+      padding: 10px 22px;
+    }
+
+    .modal-btn-primary:hover {
+      background-color: var(--brand-teal-hover);
+      border-color: var(--brand-teal-hover);
+    }
+
+    .modal-btn-danger {
+      background-color: var(--danger-solid);
+      color: #ffffff;
+      border: 1px solid var(--danger-solid);
+      padding: 10px 22px;
+    }
+
+    .modal-btn-danger:hover {
+      background-color: var(--danger-solid-hover);
+      border-color: var(--danger-solid-hover);
+    }
+
+    /* Toast feedback for header/sidebar buttons */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: 20px;
+      max-width: 340px;
+      margin-left: auto;
+      background-color: var(--text-primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(15, 23, 32, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1100;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tablet & Small Desktop */
+    @media (max-width: 1024px) {
+      .sidebar {
+        width: 216px;
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Side-by-side action buttons on tablet */
+      .decision-actions {
+        flex-direction: row;
+      }
+
+      .decision-actions .btn {
+        flex: 1;
+      }
+    }
+
+    /* Mobile Layout */
+    @media (max-width: 768px) {
+      .app-layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 14px 12px;
+        gap: 12px;
+      }
+
+      .logo-container {
+        padding: 0 4px 10px;
+      }
+
+      .brand-logo {
+        width: 104px;
+      }
+
+      .nav-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+
+      .nav-menu::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-item {
+        padding: 8px 12px;
+        white-space: nowrap;
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      .nav-label {
+        flex: 0 0 auto;
+      }
+
+      .sidebar-footer {
+        display: none;
+      }
+
+      .topbar {
+        padding: 10px 16px;
+      }
+
+      .summary-row {
+        grid-template-columns: 100px minmax(0, 1fr);
+      }
+
+      .decision-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        min-height: 46px;
+      }
+
+      .modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .modal-btn {
+        width: 100%;
+        min-height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="logo-container">
+          <svg class="brand-logo" viewBox="0 0 280 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Move Naija">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M44 4C20.804 4 2 22.804 2 46C2 63.5 14.5 79.8 25.4 91.5C37.5 79.5 55.2 71.8 75.8 70.1C82.4 62.7 86 54.4 86 46C86 22.804 67.196 4 44 4ZM23 27C23 21.5 28.5 19 44 19C59.5 19 65 21.5 65 27V62C65 64.5 63.5 66 61.5 66V70.5C61.5 72.5 60 74 58 74H55C53 74 51.5 72.5 51.5 70.5V66H36.5V70.5C36.5 72.5 35 74 33 74H30C28 74 26.5 72.5 26.5 70.5V66C24.5 66 23 64.5 23 62V27ZM17 34C17 32.3 18.3 31 20 31H21.5V43H20C18.3 43 17 41.7 17 40V34ZM66.5 31H68C69.7 31 71 32.3 71 34V40C71 41.7 69.7 43 68 43H66.5V31ZM35 23.5C34.2 23.5 33.5 24.2 33.5 25C33.5 25.8 34.2 26.5 35 26.5H53C53.8 26.5 54.5 25.8 54.5 25C54.5 24.2 53.8 23.5 53 23.5H35ZM27.5 31.5C27.5 30.1 28.6 29 30 29H58C59.4 29 60.5 30.1 60.5 31.5V46.5C60.5 47.9 59.4 49 58 49H30C28.6 49 27.5 47.9 27.5 46.5V31.5ZM31 61C33.2091 61 35 59.2091 35 57C35 54.7909 33.2091 53 31 53C28.7909 53 27 54.7909 27 57C27 59.2091 28.7909 61 31 61ZM61 57C61 59.2091 59.2091 61 57 61C54.7909 61 53 59.2091 53 57C53 54.7909 54.7909 53 57 53C59.2091 53 61 54.7909 61 57Z" fill="#0B7A7C"/>
+            <path d="M29.5 95.8C36.4 102.9 42.3 108.3 44 109.8C47.7 106.5 62.6 92.6 72.6 76.2C54.6 78.3 39.4 85.4 29.5 95.8Z" fill="#0B7A7C"/>
+            <rect x="98" y="68" width="32" height="6.5" rx="3.25" fill="#0B7A7C"/>
+            <rect x="85" y="79.5" width="43" height="6.5" rx="3.25" fill="#0B7A7C"/>
+            <rect x="95" y="91" width="31" height="6.5" rx="3.25" fill="#0B7A7C"/>
+            <text x="103" y="54" fill="#0B7A7C" font-family="'Inter', sans-serif" font-weight="800" font-style="italic" font-size="45" letter-spacing="-1.5">Move</text>
+            <text x="133" y="98" fill="#0B7A7C" font-family="'Inter', sans-serif" font-weight="800" font-style="italic" font-size="45" letter-spacing="-1.5">Naija</text>
+          </svg>
+        </div>
+
+        <nav class="nav-menu">
+          <a href="#" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="5.5" height="5.5" rx="1"/>
+              <rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/>
+              <rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/>
+              <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/>
+            </svg>
+            <span class="nav-label">Review</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="5.5" cy="5.5" r="2"/>
+              <circle cx="14.5" cy="14.5" r="2"/>
+              <path d="M7.5 5.5H12.5C13.6 5.5 14.5 6.4 14.5 7.5V8.5C14.5 9.6 13.6 10.5 12.5 10.5H7.5C6.4 10.5 5.5 11.4 5.5 12.5V13.5C5.5 14.6 6.4 15.5 7.5 15.5H12.5" stroke-linecap="round"/>
+            </svg>
+            <span class="nav-label">Review Added Routes</span>
+            <span class="badge badge-neutral">12</span>
+          </a>
+
+          <a href="#" class="nav-item active">
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M10 3.2L17.2 15.8H2.8L10 3.2Z" stroke-linejoin="round"/>
+              <path d="M10 8V11.5" stroke-linecap="round"/>
+              <circle cx="10" cy="13.8" r="0.7" fill="currentColor" stroke="none"/>
+            </svg>
+            <span class="nav-label">Problem Reports</span>
+            <span class="badge badge-active">7</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="2.5" y="5" width="15" height="10" rx="1.8"/>
+              <circle cx="10" cy="10" r="2"/>
+              <path d="M5.5 8V12M14.5 8V12" stroke-linecap="round"/>
+            </svg>
+            <span class="nav-label">Recent Rider Fares</span>
+            <span class="badge badge-neutral">4</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M10 17.2C10 17.2 15.5 12.3 15.5 8.2C15.5 5.16 13.04 2.7 10 2.7C6.96 2.7 4.5 5.16 4.5 8.2C4.5 12.3 10 17.2 10 17.2Z"/>
+              <circle cx="10" cy="8.2" r="2"/>
+            </svg>
+            <span class="nav-label">Add a Bus Stop</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3.5 16.5H16.5" stroke-linecap="round"/>
+              <path d="M6 16.5V11" stroke-linecap="round"/>
+              <path d="M10 16.5V6.5" stroke-linecap="round"/>
+              <path d="M14 16.5V9" stroke-linecap="round"/>
+            </svg>
+            <span class="nav-label">Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">AD</div>
+          <div class="user-info">
+            <span class="user-name">Admin</span>
+            <span class="user-role">Administrator</span>
+          </div>
+        </div>
+        <button type="button" class="logout-btn" id="logout-btn" aria-label="Log out">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M8.5 4H5.5C4.67 4 4 4.67 4 5.5V14.5C4 15.33 4.67 16 5.5 16H8.5" stroke-linecap="round"/>
+            <path d="M12.5 7L15.5 10L12.5 13" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15.5 10H8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="#">Review</a>
+          <span class="chevron">&rsaquo;</span>
+          <a href="#">Problem Reports</a>
+          <span class="chevron">&rsaquo;</span>
+          <a href="#">#PR-1042</a>
+          <span class="chevron">&rsaquo;</span>
+          <span class="current">Verify</span>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="notifications-btn" aria-label="Notifications">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M10 3.2C7.35 3.2 5.2 5.35 5.2 8V11.2L3.8 13.2H16.2L14.8 11.2V8C14.8 5.35 12.65 3.2 10 3.2Z" stroke-linejoin="round"/>
+              <path d="M8.3 15.5C8.65 16.3 9.28 16.8 10 16.8C10.72 16.8 11.35 16.3 11.7 15.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="avatar avatar-sm">AD</div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="page-header">
+          <h1>Verify report</h1>
+          <p>Decide whether this report is valid.</p>
+        </div>
+
+        <div class="content-grid">
+          <!-- Left Column -->
+          <div class="left-column">
+            <!-- Checks Card -->
+            <section class="card">
+              <h2 class="card-title">Checks</h2>
+              <div class="checklist">
+                <label class="check-item">
+                  <input type="checkbox" checked>
+                  <span class="custom-checkbox">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2.5 6.2L4.8 8.5L9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <div class="check-text">
+                    <span class="check-label">Issue matches the published route</span>
+                    <span class="check-desc">The route and segment named in the report exist.</span>
+                  </div>
+                </label>
+
+                <label class="check-item">
+                  <input type="checkbox" checked>
+                  <span class="custom-checkbox">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2.5 6.2L4.8 8.5L9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <div class="check-text">
+                    <span class="check-label">Details can be confirmed</span>
+                    <span class="check-desc">The reported fare or stop can be checked.</span>
+                  </div>
+                </label>
+
+                <label class="check-item">
+                  <input type="checkbox" checked>
+                  <span class="custom-checkbox">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2.5 6.2L4.8 8.5L9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <div class="check-text">
+                    <span class="check-label">Others report the same issue</span>
+                    <span class="check-desc">More than one commuter has flagged it.</span>
+                  </div>
+                </label>
+
+                <label class="check-item">
+                  <input type="checkbox">
+                  <span class="custom-checkbox">
+                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2.5 6.2L4.8 8.5L9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <div class="check-text">
+                    <span class="check-label">Not a duplicate report</span>
+                    <span class="check-desc">No earlier report covers the same issue.</span>
+                  </div>
+                </label>
+              </div>
+            </section>
+
+            <!-- Notes Card -->
+            <section class="card">
+              <label for="report-notes" class="notes-label">Notes (optional)</label>
+              <textarea id="report-notes" class="notes-textarea" placeholder="Add a note about this report"></textarea>
+            </section>
+          </div>
+
+          <!-- Right Column -->
+          <div class="right-column">
+            <!-- Report Summary Card -->
+            <section class="card">
+              <h2 class="card-title">Report summary</h2>
+              <dl class="summary-list">
+                <div class="summary-row">
+                  <dt>Report</dt>
+                  <dd>#PR-1042</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Issue</dt>
+                  <dd>Wrong fare listed</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Route</dt>
+                  <dd>Yaba to Oshodi</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Published fare</dt>
+                  <dd id="summary-published-fare">&#8358;350</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Reported fare</dt>
+                  <dd>&#8358;500</dd>
+                </div>
+              </dl>
+            </section>
+
+            <!-- Decision Card -->
+            <section class="card">
+              <h2 class="card-title">Decision</h2>
+              <div class="status-pill" id="decision-status">Ready to decide</div>
+
+              <div class="decision-actions">
+                <button type="button" class="btn btn-primary" id="open-route-modal">
+                  <span class="btn-icon">+</span>
+                  <span>Add corrected route</span>
+                </button>
+                <button type="button" class="btn btn-danger-outline" id="open-dismiss-modal">
+                  <span class="btn-icon">&times;</span>
+                  <span>Dismiss report</span>
+                </button>
+              </div>
+
+              <p class="decision-helper">Dismiss the report if it is incorrect or cannot be confirmed.</p>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Corrected Route Modal -->
+  <div class="modal-backdrop" id="route-modal" role="dialog" aria-modal="true" aria-labelledby="route-modal-title">
+    <div class="modal-card">
+      <div class="modal-icon-badge is-teal" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M10 4V16M4 10H16" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h2 id="route-modal-title" class="modal-title">Update route fare</h2>
+      <p class="modal-description">
+        Confirm the corrected fare for Yaba to Oshodi to resolve report #PR-1042.
+      </p>
+
+      <label for="corrected-fare-input" class="modal-field-label">Corrected fare (&#8358;)</label>
+      <input id="corrected-fare-input" class="modal-input" type="number" value="500" min="0" step="50">
+
+      <div class="modal-footer">
+        <button type="button" class="modal-btn modal-btn-cancel" id="cancel-route-modal">Cancel</button>
+        <button type="button" class="modal-btn modal-btn-primary" id="confirm-route-btn">Save corrected route</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dismiss Report Confirmation Modal -->
+  <div class="modal-backdrop" id="dismiss-modal" role="dialog" aria-modal="true" aria-labelledby="dismiss-modal-title">
+    <div class="modal-card">
+      <div class="modal-icon-badge" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M10 3.3L17.4 16H2.6L10 3.3Z" stroke-linejoin="round"/>
+          <path d="M10 8V11.3" stroke-linecap="round"/>
+          <circle cx="10" cy="13.8" r="0.85" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+
+      <h2 id="dismiss-modal-title" class="modal-title">Dismiss this report?</h2>
+      <p class="modal-description">
+        Report #PR-1042 will be marked as dismissed. Use this when the report is incorrect or cannot be confirmed.
+      </p>
+
+      <label for="dismiss-reason" class="modal-field-label">Reason (optional)</label>
+      <textarea id="dismiss-reason" class="modal-textarea" placeholder="Add a short note"></textarea>
+
+      <div class="modal-footer">
+        <button type="button" class="modal-btn modal-btn-cancel" id="cancel-dismiss-modal">Cancel</button>
+        <button type="button" class="modal-btn modal-btn-danger" id="confirm-dismiss-btn">Dismiss report</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const statusPill = document.getElementById('decision-status');
+    const summaryPublishedFare = document.getElementById('summary-published-fare');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2500);
+    }
+
+    // Dismiss Modal
+    const openDismissBtn = document.getElementById('open-dismiss-modal');
+    const dismissModal = document.getElementById('dismiss-modal');
+    const cancelDismissBtn = document.getElementById('cancel-dismiss-modal');
+    const confirmDismissBtn = document.getElementById('confirm-dismiss-btn');
+    const dismissReason = document.getElementById('dismiss-reason');
+
+    function openDismissModal() {
+      dismissModal.classList.add('is-open');
+      dismissReason.focus();
+    }
+
+    function closeDismissModal() {
+      dismissModal.classList.remove('is-open');
+      openDismissBtn.focus();
+    }
+
+    openDismissBtn.addEventListener('click', openDismissModal);
+    cancelDismissBtn.addEventListener('click', closeDismissModal);
+    confirmDismissBtn.addEventListener('click', () => {
+      statusPill.textContent = 'Dismissed';
+      statusPill.className = 'status-pill is-dismissed';
+      dismissReason.value = '';
+      closeDismissModal();
+      showToast('Report #PR-1042 marked as dismissed.');
+    });
+
+    // Corrected Route Modal
+    const openRouteBtn = document.getElementById('open-route-modal');
+    const routeModal = document.getElementById('route-modal');
+    const cancelRouteBtn = document.getElementById('cancel-route-modal');
+    const confirmRouteBtn = document.getElementById('confirm-route-btn');
+    const correctedFareInput = document.getElementById('corrected-fare-input');
+
+    function openRouteModal() {
+      routeModal.classList.add('is-open');
+      correctedFareInput.focus();
+    }
+
+    function closeRouteModal() {
+      routeModal.classList.remove('is-open');
+      openRouteBtn.focus();
+    }
+
+    openRouteBtn.addEventListener('click', openRouteModal);
+    cancelRouteBtn.addEventListener('click', closeRouteModal);
+    confirmRouteBtn.addEventListener('click', () => {
+      const fare = correctedFareInput.value.trim() || '500';
+      summaryPublishedFare.innerHTML = `&#8358;${fare}`;
+      statusPill.textContent = 'Corrected route added';
+      statusPill.className = 'status-pill is-approved';
+      closeRouteModal();
+      showToast(`Published fare updated to ₦${fare}.`);
+    });
+
+    // Topbar & Sidebar Utility Buttons
+    document.getElementById('notifications-btn').addEventListener('click', () => {
+      showToast('No new notifications.');
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      showToast('Signed out of Admin session.');
+    });
+
+    // Backdrop & Escape Key Closing
+    [dismissModal, routeModal].forEach((modal) => {
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+          modal.classList.remove('is-open');
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        if (dismissModal.classList.contains('is-open')) closeDismissModal();
+        if (routeModal.classList.contains('is-open')) closeRouteModal();
+      }
+    });
+  </script>
+</body>
+</html>

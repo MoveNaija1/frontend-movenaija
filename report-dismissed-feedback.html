@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Move Naija — Problem Reports</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans for clean UI & bold logo typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            brand: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#087E8B',
+              dark: '#066670',
+              light: '#E6F4F6',
+              tint: '#D9EEF2',
+              border: '#B8DFE4',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth custom scrollbars and transitions */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-banner {
+      animation: fadeSlideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#F7F9FA] text-[#0F172A] font-sans antialiased selection:bg-[#E6F4F6] selection:text-[#087E8B]">
+
+  <!-- Mobile Sidebar Backdrop Overlay -->
+  <div id="sidebarOverlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-30 hidden lg:hidden transition-opacity duration-200"></div>
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-[240px] shrink-0 bg-white border-r border-[#E2E8F0] flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      
+      <!-- Top Section: Brand Logo & Primary Navigation -->
+      <div class="flex flex-col flex-1 overflow-y-auto">
+        <!-- Brand Header -->
+        <div class="h-16 px-5 flex items-center justify-between shrink-0">
+          <a href="#problem-reports" onclick="switchSection('Problem Reports'); return false;" class="flex items-center gap-2.5 group focus:outline-none">
+            <!-- Custom SVG matching Move Naija Location Pin + Bus Logo -->
+            <svg class="w-9 h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 64 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Outer Location Pin -->
+              <path d="M32 2C15.9837 2 3 14.9837 3 31C3 49.5 28.4 71.2 30.7 73.1C31.45 73.72 32.55 73.72 33.3 73.1C35.6 71.2 61 49.5 61 31C61 14.9837 48.0163 2 32 2Z" fill="#087E8B"/>
+              <!-- Bus Body Cutout (White) -->
+              <rect x="17" y="15" width="30" height="27" rx="5.5" fill="white"/>
+              <!-- Side Mirrors -->
+              <rect x="12.5" y="21" width="3.5" height="7" rx="1.5" fill="white"/>
+              <rect x="48" y="21" width="3.5" height="7" rx="1.5" fill="white"/>
+              <!-- Bus Wheels -->
+              <path d="M20 42H25V44.5C25 45.6 24.1 46.5 23 46.5H22C20.9 46.5 20 45.6 20 44.5V42Z" fill="white"/>
+              <path d="M39 42H44V44.5C44 45.6 43.1 46.5 42 46.5H41C39.9 46.5 39 45.6 39 44.5V42Z" fill="white"/>
+              <!-- Bus Destination Header Bar (Teal) -->
+              <rect x="25.5" y="17.5" width="13" height="2.2" rx="1.1" fill="#087E8B"/>
+              <!-- Bus Windshield (Teal) -->
+              <rect x="20" y="21.5" width="24" height="12" rx="2.5" fill="#087E8B"/>
+              <!-- Headlights (Teal) -->
+              <circle cx="23.5" cy="37.5" r="2.3" fill="#087E8B"/>
+              <circle cx="40.5" cy="37.5" r="2.3" fill="#087E8B"/>
+              <!-- Sweeping Road Swoosh Across Bottom of Pin -->
+              <path d="M13 54.5C23.5 47.5 38 44.5 53.5 43.5L50.5 47.5C37.5 49 25.5 52.5 16.5 59L13 54.5Z" fill="white"/>
+            </svg>
+
+            <!-- Brand Typography with Speed Lines -->
+            <div class="flex flex-col leading-none select-none">
+              <span class="font-brand italic font-extrabold text-[20px] tracking-tight text-[#087E8B] leading-[0.95]">Move</span>
+              <div class="flex items-center gap-1 mt-0.5">
+                <!-- Three Speed Lines on left of Naija -->
+                <svg class="w-4 h-3.5 shrink-0" viewBox="0 0 22 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="6" y="2" width="15" height="3" rx="1.5" fill="#087E8B"/>
+                  <rect x="1" y="7.5" width="19" height="3" rx="1.5" fill="#087E8B"/>
+                  <rect x="5" y="13" width="14" height="3" rx="1.5" fill="#087E8B"/>
+                </svg>
+                <span class="font-brand italic font-extrabold text-[20px] tracking-tight text-[#087E8B] leading-[0.95]">Naija</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Mobile Drawer Close Button -->
+          <button type="button" onclick="toggleMobileSidebar(false)" aria-label="Close navigation menu" class="lg:hidden p-2 rounded-lg text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav aria-label="Sidebar Navigation" class="px-3 pt-4 space-y-1">
+          <!-- Review -->
+          <button type="button" data-nav="Review" onclick="switchSection('Review')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium text-[#475569] hover:bg-slate-50 hover:text-[#0F172A] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              <span>Review</span>
+            </span>
+          </button>
+
+          <!-- Review Added Routes -->
+          <button type="button" data-nav="Review Added Routes" onclick="switchSection('Review Added Routes')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium text-[#475569] hover:bg-slate-50 hover:text-[#0F172A] transition-colors">
+            <span class="flex items-center gap-3 text-left">
+              <svg class="w-[18px] h-[18px] shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="6" cy="6" r="2.5"/>
+                <circle cx="18" cy="18" r="2.5"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 6H13a3 3 0 013 3v6.5"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 6h.01M6 18h.01"/>
+              </svg>
+              <span class="leading-tight">Review Added<br/>Routes</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[24px] h-5 px-1.5 rounded-full text-[11px] font-semibold bg-[#F1F5F9] text-[#64748B]">12</span>
+          </button>
+
+          <!-- Problem Reports (Default Active State) -->
+          <button type="button" data-nav="Problem Reports" onclick="switchSection('Problem Reports')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-semibold bg-[#E6F4F6] text-[#087E8B] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] shrink-0 text-[#087E8B]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+              </svg>
+              <span>Problem Reports</span>
+            </span>
+            <span id="sidebarOpenCount" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full text-[11px] font-semibold bg-[#087E8B] text-white">6</span>
+          </button>
+
+          <!-- Recent Rider Fares -->
+          <button type="button" data-nav="Recent Rider Fares" onclick="switchSection('Recent Rider Fares')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium text-[#475569] hover:bg-slate-50 hover:text-[#0F172A] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="6" width="18" height="12" rx="2"/>
+                <circle cx="12" cy="12" r="2.2"/>
+                <path stroke-linecap="round" d="M7 10v4M17 10v4"/>
+              </svg>
+              <span>Recent Rider Fares</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 rounded-full text-[11px] font-semibold bg-[#F1F5F9] text-[#64748B]">4</span>
+          </button>
+
+          <!-- Add a Bus Stop -->
+          <button type="button" data-nav="Add a Bus Stop" onclick="switchSection('Add a Bus Stop')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium text-[#475569] hover:bg-slate-50 hover:text-[#0F172A] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.373-6-10a6 6 0 1112 0c0 4.627-6 10-6 10z"/>
+                <circle cx="12" cy="11" r="2.2"/>
+              </svg>
+              <span>Add a Bus Stop</span>
+            </span>
+          </button>
+
+          <!-- Analytics -->
+          <button type="button" data-nav="Analytics" onclick="switchSection('Analytics')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium text-[#475569] hover:bg-slate-50 hover:text-[#0F172A] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16V9m5 7V5m5 11v-4"/>
+              </svg>
+              <span>Analytics</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom User Profile Footer -->
+      <div class="p-4 border-t border-slate-100 flex items-center justify-between gap-2 shrink-0 bg-white">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-[#D9EEF2] text-[#087E8B] font-semibold text-xs flex items-center justify-center shrink-0 select-none">
+            AD
+          </div>
+          <div class="min-w-0">
+            <p class="text-[13.5px] font-semibold text-[#1E293B] truncate leading-tight">Admin</p>
+            <p class="text-[11.5px] text-[#64748B] truncate mt-0.5">Administrator</p>
+          </div>
+        </div>
+        <button type="button" onclick="openLogoutModal()" title="Sign out" aria-label="Sign out of Admin account" class="p-2 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 active:scale-95 transition-all shrink-0">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT MAIN CONTENT AREA ==================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+      
+      <!-- Top Header Bar (64px height) -->
+      <header class="sticky top-0 z-20 h-16 bg-white border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        
+        <!-- Left: Mobile Hamburger + Breadcrumb -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Open navigation menu" class="lg:hidden p-2 -ml-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 active:scale-95 transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[13px] truncate">
+            <button type="button" onclick="switchSection('Review')" class="text-[#64748B] hover:text-[#087E8B] font-medium transition-colors">
+              Review
+            </button>
+            <svg class="w-3.5 h-3.5 text-[#94A3B8] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+            <span id="breadcrumbCurrent" class="font-medium text-[#1E293B] truncate">Problem Reports</span>
+          </nav>
+        </div>
+
+        <!-- Right: Notification Bell & User Profile Pill -->
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 relative">
+          <!-- Notification Bell Button -->
+          <div class="relative">
+            <button id="notifBtn" type="button" onclick="toggleDropdown('notifMenu')" aria-label="Notifications" class="relative w-9 h-9 rounded-full bg-[#F1F5F9] hover:bg-slate-200/80 text-[#475569] flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#087E8B]/30">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
+              </svg>
+              <span id="notifDot" class="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-[#087E8B] ring-2 ring-white"></span>
+            </button>
+
+            <!-- Notifications Dropdown -->
+            <div id="notifMenu" class="hidden absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-xl shadow-lg border border-[#E2E8F0] py-2 z-50">
+              <div class="px-4 py-2 border-b border-slate-100 flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-900">Notifications</span>
+                <button type="button" onclick="markNotificationsRead()" class="text-[11px] font-medium text-[#087E8B] hover:underline">Mark all read</button>
+              </div>
+              <div class="divide-y divide-slate-100 max-h-64 overflow-y-auto">
+                <div class="px-4 py-2.5 hover:bg-slate-50 transition-colors cursor-pointer" onclick="openReviewDrawer('PR-1041'); closeAllDropdowns();">
+                  <p class="text-xs font-medium text-slate-800">New report <span class="text-[#087E8B] font-semibold">#PR-1041</span></p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Route no longer runs • Ajah to Obalende (3 hrs ago)</p>
+                </div>
+                <div class="px-4 py-2.5 hover:bg-slate-50 transition-colors cursor-pointer" onclick="openReviewDrawer('PR-1039'); closeAllDropdowns();">
+                  <p class="text-xs font-medium text-slate-800">Status changed on <span class="text-[#087E8B] font-semibold">#PR-1039</span></p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Wrong stop name • Oshodi to CMS (Marina)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top-right User Avatar Button -->
+          <div class="relative">
+            <button id="profileBtn" type="button" onclick="toggleDropdown('profileMenu')" aria-label="Account menu" class="w-9 h-9 rounded-full bg-[#D9EEF2] hover:bg-[#c5e5eb] text-[#087E8B] font-semibold text-xs flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-[#087E8B]/30">
+              AD
+            </button>
+
+            <!-- Profile Dropdown -->
+            <div id="profileMenu" class="hidden absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-lg border border-[#E2E8F0] py-1.5 z-50">
+              <div class="px-3.5 py-2 border-b border-slate-100">
+                <p class="text-xs font-semibold text-slate-900">Admin</p>
+                <p class="text-[11px] text-slate-500">admin@movenaija.ng</p>
+              </div>
+              <button type="button" onclick="switchSection('Problem Reports'); closeAllDropdowns();" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-slate-50">
+                Problem Reports Queue
+              </button>
+              <button type="button" onclick="resetDemoData(); closeAllDropdowns();" class="w-full text-left px-3.5 py-2 text-xs text-slate-700 hover:bg-slate-50">
+                Reset Demo Reports
+              </button>
+              <div class="border-t border-slate-100 my-1"></div>
+              <button type="button" onclick="openLogoutModal(); closeAllDropdowns();" class="w-full text-left px-3.5 py-2 text-xs text-rose-600 hover:bg-rose-50 font-medium">
+                Sign out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== MAIN WORKSPACE CONTENT ==================== -->
+      <main id="mainWorkspace" class="flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-7 max-w-[1360px] w-full mx-auto">
+        
+        <!-- Primary View: Problem Reports -->
+        <div id="problemReportsView" class="space-y-5">
+          
+          <!-- Page Title & Subtitle -->
+          <div>
+            <h1 class="text-[22px] sm:text-[25px] font-bold tracking-tight text-[#0F172A] leading-snug">
+              Problem Reports
+            </h1>
+            <p class="text-[13.5px] sm:text-[14px] text-[#64748B] mt-1">
+              Issues commuters have reported on published routes.
+            </p>
+          </div>
+
+          <!-- Dismissible Feedback Info Banner (Matches 15a Report Dismissed Feedback State) -->
+          <div id="feedbackBanner" role="status" aria-live="polite" class="animate-banner rounded-[10px] bg-[#EFF6FF] border border-[#BFDBFE] px-4 py-3.5 flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              <!-- Info Circle Icon -->
+              <svg id="bannerIcon" class="w-[18px] h-[18px] text-[#1D4ED8] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9.5"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11.5v4.5m0-7.5h.01"/>
+              </svg>
+              <div class="text-[13px] leading-relaxed min-w-0">
+                <p id="bannerTitle" class="font-semibold text-[#1E3A8A]">Report dismissed</p>
+                <p id="bannerMessage" class="text-[#2563EB] mt-0.5">Report #PR-1042 was dismissed and removed from the open list.</p>
+              </div>
+            </div>
+            <!-- Dismiss Banner (×) Button -->
+            <button type="button" onclick="dismissFeedbackBanner()" aria-label="Dismiss notification banner" class="p-1 -mr-1 -mt-0.5 rounded-md text-[#1D4ED8]/70 hover:text-[#1E3A8A] hover:bg-blue-100/80 transition-colors shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Filter Tabs & Search Controls Row -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 pt-0.5">
+            
+            <!-- Status Pill Tabs -->
+            <div role="tablist" aria-label="Filter reports by status" class="flex items-center flex-wrap gap-2">
+              <button type="button" role="tab" id="tab-open" onclick="setActiveTab('open')" class="tab-pill px-4 py-2 rounded-full text-[13px] font-medium transition-all bg-[#087E8B] text-white shadow-xs">
+                Open (<span id="tabOpenCount">6</span>)
+              </button>
+              <button type="button" role="tab" id="tab-dismissed" onclick="setActiveTab('dismissed')" class="tab-pill px-4 py-2 rounded-full text-[13px] font-medium transition-all bg-white text-[#475569] border border-[#E2E8F0] hover:bg-slate-50 hover:text-[#0F172A]">
+                Dismissed
+              </button>
+              <button type="button" role="tab" id="tab-resolved" onclick="setActiveTab('resolved')" class="tab-pill px-4 py-2 rounded-full text-[13px] font-medium transition-all bg-white text-[#475569] border border-[#E2E8F0] hover:bg-slate-50 hover:text-[#0F172A]">
+                Resolved
+              </button>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative w-full sm:w-[270px]">
+              <svg class="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7.5"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.5 20.5l-4.2-4.2"/>
+              </svg>
+              <input
+                id="searchInput"
+                type="text"
+                oninput="handleSearch(this.value)"
+                placeholder="Search reports"
+                aria-label="Search reports"
+                class="w-full h-9 pl-9 pr-8 bg-white border border-[#E2E8F0] rounded-lg text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#087E8B] focus:ring-2 focus:ring-[#087E8B]/15 transition-all"
+              />
+              <button id="clearSearchBtn" type="button" onclick="clearSearch()" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Reports Data Table Card -->
+          <div class="bg-white border border-[#E2E8F0] rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.03)] overflow-hidden">
+            
+            <!-- Desktop / Tablet Horizontal Scroll Table Wrapper -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[12px] font-medium text-[#64748B]">
+                    <th class="py-3.5 pl-6 pr-4 font-medium w-[27%]">Report</th>
+                    <th class="py-3.5 px-4 font-medium w-[23%]">Affected route</th>
+                    <th class="py-3.5 px-4 font-medium w-[17%]">Reported by</th>
+                    <th class="py-3.5 px-4 font-medium w-[12%]">Reported</th>
+                    <th class="py-3.5 px-4 font-medium w-[11%]">Status</th>
+                    <th class="py-3.5 pl-4 pr-6 font-medium text-right w-[10%]"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="desktopTableBody" class="divide-y divide-[#F1F5F9] text-[13.5px]">
+                  <!-- Rendered dynamically via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Mobile Responsive Card List (Below md breakpoint) -->
+            <div id="mobileCardList" class="md:hidden divide-y divide-[#F1F5F9]">
+              <!-- Rendered dynamically via JavaScript -->
+            </div>
+
+            <!-- Empty State when no reports match filter/search -->
+            <div id="emptyState" class="hidden py-14 px-6 text-center">
+              <div class="w-11 h-11 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+              </div>
+              <p class="text-sm font-semibold text-slate-800">No problem reports found</p>
+              <p id="emptyStateSubtext" class="text-xs text-slate-500 mt-1">There are no reports matching your current filter or search query.</p>
+              <button type="button" onclick="clearSearch(); setActiveTab('open');" class="mt-4 inline-flex items-center px-3.5 py-1.5 rounded-lg border border-[#E2E8F0] text-xs font-medium text-[#087E8B] hover:bg-[#E6F4F6]/50 transition-colors">
+                Reset filters
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Secondary Section Placeholder View (When clicking other sidebar tabs) -->
+        <div id="secondarySectionView" class="hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 id="secondaryTitle" class="text-[23px] font-bold tracking-tight text-[#0F172A]">Section</h1>
+              <p id="secondarySubtitle" class="text-[14px] text-[#64748B] mt-1">Manage Move Naija transit operations.</p>
+            </div>
+            <button type="button" onclick="switchSection('Problem Reports')" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#087E8B] hover:bg-[#066670] text-white text-xs font-medium transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+              </svg>
+              Back to Problem Reports
+            </button>
+          </div>
+
+          <div class="bg-white border border-[#E2E8F0] rounded-xl p-8 text-center max-w-2xl">
+            <div class="w-12 h-12 rounded-xl bg-[#E6F4F6] text-[#087E8B] flex items-center justify-center mx-auto mb-3.5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h2 id="secondaryCardHeading" class="text-base font-semibold text-slate-900">Module Ready</h2>
+            <p id="secondaryCardBody" class="text-sm text-slate-500 mt-1.5 leading-relaxed">
+              This view is linked to your Move Naija admin navigation. Return to Problem Reports to review, dismiss, or resolve active commuter route issues.
+            </p>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER REPORT REVIEW DRAWER ==================== -->
+  <div id="drawerBackdrop" onclick="closeReviewDrawer()" class="fixed inset-0 bg-slate-900/35 backdrop-blur-[1px] z-40 hidden transition-opacity"></div>
+  
+  <aside id="reviewDrawer" aria-labelledby="drawerTitle" role="dialog" aria-modal="true" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white border-l border-[#E2E8F0] shadow-2xl flex flex-col transform translate-x-full transition-transform duration-250 ease-out">
+    <!-- Drawer Header -->
+    <div class="px-6 py-4 border-b border-[#E2E8F0] flex items-center justify-between shrink-0">
+      <div>
+        <div class="flex items-center gap-2">
+          <span id="drawerReportId" class="text-xs font-semibold text-[#087E8B] bg-[#E6F4F6] px-2 py-0.5 rounded">#PR-1041</span>
+          <span id="drawerStatusBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#FEF3C7] text-[#B45309]">Open</span>
+        </div>
+        <h2 id="drawerTitle" class="text-base font-bold text-[#0F172A] mt-1.5">Route no longer runs</h2>
+      </div>
+      <button type="button" onclick="closeReviewDrawer()" aria-label="Close review panel" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="p-6 flex-1 overflow-y-auto space-y-5">
+      <div class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 space-y-3">
+        <div class="flex justify-between text-xs">
+          <span class="text-[#64748B]">Affected route</span>
+          <span id="drawerRoute" class="font-semibold text-[#0F172A]">Ajah to Obalende</span>
+        </div>
+        <div class="flex justify-between text-xs">
+          <span class="text-[#64748B]">Reported by</span>
+          <span id="drawerReporter" class="font-medium text-[#1E293B]">Commuter #4410</span>
+        </div>
+        <div class="flex justify-between text-xs">
+          <span class="text-[#64748B]">Submitted</span>
+          <span id="drawerTime" class="font-medium text-[#1E293B]">3 hrs ago</span>
+        </div>
+        <div class="flex justify-between text-xs">
+          <span class="text-[#64748B]">Corridor / Zone</span>
+          <span id="drawerZone" class="font-medium text-[#1E293B]">Lekki-Epe Expressway</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-2">Commuter Note</h3>
+        <p id="drawerDescription" class="text-[13.5px] text-[#334155] leading-relaxed bg-white border border-[#E2E8F0] rounded-xl p-3.5">
+          Danfo and BRT buses on this direct corridor have been rerouted due to roadworks near the roundabout. Commuters currently have to transfer at CMS.
+        </p>
+      </div>
+
+      <div>
+        <label for="adminNoteInput" class="block text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-2">Admin Review Note (Optional)</label>
+        <textarea id="adminNoteInput" rows="3" placeholder="Add verification note or reason for dismissal/resolution..." class="w-full rounded-xl border border-[#E2E8F0] p-3 text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#087E8B] focus:ring-2 focus:ring-[#087E8B]/15"></textarea>
+      </div>
+    </div>
+
+    <!-- Drawer Footer Actions -->
+    <div id="drawerActions" class="p-4 sm:px-6 border-t border-[#E2E8F0] bg-[#F8FAFC] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 shrink-0">
+      <!-- Populated dynamically based on report bucket -->
+    </div>
+  </aside>
+
+  <!-- ==================== LOGOUT CONFIRMATION MODAL ==================== -->
+  <div id="logoutModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[1px]">
+    <div class="bg-white rounded-2xl border border-[#E2E8F0] shadow-xl max-w-sm w-full p-6 animate-banner">
+      <div class="w-10 h-10 rounded-full bg-[#E6F4F6] text-[#087E8B] flex items-center justify-center mb-3.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/>
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-[#0F172A]">Sign out of Move Naija?</h3>
+      <p class="text-[13px] text-[#64748B] mt-1">You are currently signed in as <span class="font-medium text-slate-800">Admin (Administrator)</span>.</p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeLogoutModal()" class="px-4 py-2 rounded-lg border border-[#E2E8F0] text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmLogout()" class="px-4 py-2 rounded-lg bg-[#087E8B] hover:bg-[#066670] text-xs font-medium text-white transition-colors">
+          Sign out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE APPLICATION LOGIC ==================== -->
+  <script>
+    // Initial dataset matching the screenshot + #PR-1042 in Dismissed so state transitions work seamlessly
+    const initialReportsData = [
+      {
+        id: 'PR-1041',
+        title: 'Route no longer runs',
+        route: 'Ajah to Obalende',
+        reporter: 'Commuter #4410',
+        reportedAt: '3 hrs ago',
+        status: 'Open',       // 'Open' | 'In review'
+        bucket: 'open',       // 'open' | 'dismissed' | 'resolved'
+        zone: 'Lekki–Epe Corridor',
+        description: 'Commuter reported that direct buses from Ajah Underbridge to Obalende terminal have been suspended due to ongoing diversion.'
+      },
+      {
+        id: 'PR-1039',
+        title: 'Wrong stop name',
+        route: 'Oshodi to CMS (Marina)',
+        reporter: 'Commuter #3085',
+        reportedAt: '5 hrs ago',
+        status: 'In review',
+        bucket: 'open',
+        zone: 'Mainland – Island Express',
+        description: 'The stop currently labeled "Fadeyi Junction North" on the published map is locally called "Onipanu Bus Stop" by conductors and riders.'
+      },
+      {
+        id: 'PR-1036',
+        title: 'Missing stop',
+        route: 'Ikorodu to Mile 12',
+        reporter: 'Commuter #1977',
+        reportedAt: 'Yesterday',
+        status: 'Open',
+        bucket: 'open',
+        zone: 'Ikorodu Road BRT',
+        description: 'Agric Bus Stop layby is missing between Benson and Owode Onirin on the published route polyline.'
+      },
+      {
+        id: 'PR-1034',
+        title: 'Wrong vehicle type',
+        route: 'Surulere to Lekki Phase 1',
+        reporter: 'Commuter #4533',
+        reportedAt: 'Yesterday',
+        status: 'Open',
+        bucket: 'open',
+        zone: 'Third Mainland / Admiralty',
+        description: 'Route is tagged as High-Capacity BRT, whereas only Korope mini-buses and yellow Danfo operate this link.'
+      },
+      {
+        id: 'PR-1031',
+        title: 'Other',
+        route: 'Maryland to Ojota',
+        reporter: 'Commuter #2761',
+        reportedAt: '2 days ago',
+        status: 'In review',
+        bucket: 'open',
+        zone: 'Ikorodu Road Axis',
+        description: 'Duplicate route entry appears twice in search results with slightly different fare estimates (₦300 vs ₦400).'
+      },
+      {
+        id: 'PR-1028',
+        title: 'Outdated evening schedule',
+        route: 'Yaba to Ikeja Along',
+        reporter: 'Commuter #3912',
+        reportedAt: '3 days ago',
+        status: 'Open',
+        bucket: 'open',
+        zone: 'Agege Motor Road',
+        description: 'Last bus departure is listed as 11:30 PM, but last commercial buses depart Yaba terminal around 10:00 PM.'
+      },
+      {
+        id: 'PR-1042',
+        title: 'Duplicate stop marker',
+        route: 'Lekki Phase 1 to Victoria Island',
+        reporter: 'Commuter #5120',
+        reportedAt: '4 hrs ago',
+        status: 'Dismissed',
+        bucket: 'dismissed',
+        zone: 'Victoria Island Axis',
+        description: 'Submitted pin matched an already verified stop coordinates within 15 meters; dismissed as duplicate.'
+      },
+      {
+        id: 'PR-1024',
+        title: 'Fare range updated',
+        route: 'Berger to Obalende',
+        reporter: 'Commuter #1408',
+        reportedAt: '4 days ago',
+        status: 'Resolved',
+        bucket: 'resolved',
+        zone: 'Third Mainland Corridor',
+        description: 'Updated published peak fare from ₦700 to ₦900 following field verification.'
+      }
+    ];
+
+    let reports = JSON.parse(JSON.stringify(initialReportsData));
+    let activeTab = 'open';
+    let searchQuery = '';
+    let selectedReportId = null;
+
+    // Initialize UI on load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderReports();
+    });
+
+    // Render Table Rows (Desktop) & Cards (Mobile)
+    function renderReports() {
+      const openCount = reports.filter(r => r.bucket === 'open').length;
+      document.getElementById('tabOpenCount').textContent = openCount;
+      document.getElementById('sidebarOpenCount').textContent = openCount;
+
+      const query = searchQuery.trim().toLowerCase();
+      const filtered = reports.filter(report => {
+        const matchesTab = report.bucket === activeTab;
+        if (!matchesTab) return false;
+        if (!query) return true;
+        return (
+          report.title.toLowerCase().includes(query) ||
+          report.id.toLowerCase().includes(query) ||
+          (`#${report.id}`).toLowerCase().includes(query) ||
+          report.route.toLowerCase().includes(query) ||
+          report.reporter.toLowerCase().includes(query)
+        );
+      });
+
+      const desktopBody = document.getElementById('desktopTableBody');
+      const mobileList = document.getElementById('mobileCardList');
+      const emptyState = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        desktopBody.innerHTML = '';
+        mobileList.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      // Desktop Table Rows
+      desktopBody.innerHTML = filtered.map(report => `
+        <tr class="hover:bg-[#F8FAFC]/80 transition-colors group">
+          <td class="py-4 pl-6 pr-4 align-middle">
+            <div class="font-medium text-[#0F172A] leading-snug">${escapeHtml(report.title)}</div>
+            <div class="text-[12px] text-[#94A3B8] mt-0.5">#${escapeHtml(report.id)}</div>
+          </td>
+          <td class="py-4 px-4 align-middle text-[#334155]">
+            ${escapeHtml(report.route)}
+          </td>
+          <td class="py-4 px-4 align-middle text-[#334155]">
+            ${escapeHtml(report.reporter)}
+          </td>
+          <td class="py-4 px-4 align-middle text-[#475569]">
+            ${escapeHtml(report.reportedAt)}
+          </td>
+          <td class="py-4 px-4 align-middle">
+            ${getStatusBadgeHtml(report.status)}
+          </td>
+          <td class="py-4 pl-4 pr-6 align-middle text-right">
+            <button
+              type="button"
+              onclick="openReviewDrawer('${escapeHtml(report.id)}')"
+              class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg border border-[#B8DFE4] bg-white hover:bg-[#E6F4F6] text-[#087E8B] font-medium text-[12.5px] transition-colors active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#087E8B]/25"
+            >
+              Review
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Mobile Cards
+      mobileList.innerHTML = filtered.map(report => `
+        <div class="p-4 space-y-3 hover:bg-slate-50/70 transition-colors">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="font-semibold text-[14px] text-[#0F172A]">${escapeHtml(report.title)}</div>
+              <div class="text-xs text-[#94A3B8] mt-0.5">#${escapeHtml(report.id)} • ${escapeHtml(report.reportedAt)}</div>
+            </div>
+            ${getStatusBadgeHtml(report.status)}
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs bg-[#F8FAFC] p-2.5 rounded-lg border border-slate-100">
+            <div>
+              <span class="text-[#64748B] block text-[11px]">Affected route</span>
+              <span class="font-medium text-[#1E293B]">${escapeHtml(report.route)}</span>
+            </div>
+            <div>
+              <span class="text-[#64748B] block text-[11px]">Reported by</span>
+              <span class="font-medium text-[#1E293B]">${escapeHtml(report.reporter)}</span>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button
+              type="button"
+              onclick="openReviewDrawer('${escapeHtml(report.id)}')"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-4 py-2 rounded-lg border border-[#B8DFE4] bg-white hover:bg-[#E6F4F6] text-[#087E8B] font-medium text-xs transition-colors"
+            >
+              Review Report
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Status Pill Helper
+    function getStatusBadgeHtml(status) {
+      if (status === 'Open') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-medium bg-[#FEF3C7] text-[#B45309]">Open</span>`;
+      }
+      if (status === 'In review') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-medium bg-[#E0F2FE] text-[#0369A1]">In review</span>`;
+      }
+      if (status === 'Dismissed') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-medium bg-slate-100 text-slate-600">Dismissed</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-medium bg-emerald-50 text-emerald-700">Resolved</span>`;
+    }
+
+    // Tab Switching
+    function setActiveTab(tab) {
+      activeTab = tab;
+      const tabs = ['open', 'dismissed', 'resolved'];
+      tabs.forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          el.className = 'tab-pill px-4 py-2 rounded-full text-[13px] font-medium transition-all bg-[#087E8B] text-white shadow-xs';
+          el.setAttribute('aria-selected', 'true');
+        } else {
+          el.className = 'tab-pill px-4 py-2 rounded-full text-[13px] font-medium transition-all bg-white text-[#475569] border border-[#E2E8F0] hover:bg-slate-50 hover:text-[#0F172A]';
+          el.setAttribute('aria-selected', 'false');
+        }
+      });
+      renderReports();
+    }
+
+    // Search Handling
+    function handleSearch(val) {
+      searchQuery = val;
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (val.trim().length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderReports();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      handleSearch('');
+    }
+
+    // Dismissible Info Banner Controls
+    function dismissFeedbackBanner() {
+      const banner = document.getElementById('feedbackBanner');
+      banner.classList.add('hidden');
+    }
+
+    function showFeedbackBanner(title, message, variant = 'info') {
+      const banner = document.getElementById('feedbackBanner');
+      const titleEl = document.getElementById('bannerTitle');
+      const msgEl = document.getElementById('bannerMessage');
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+
+      if (variant === 'success') {
+        banner.className = 'animate-banner rounded-[10px] bg-emerald-50 border border-emerald-200 px-4 py-3.5 flex items-start justify-between gap-3';
+        titleEl.className = 'font-semibold text-emerald-900';
+        msgEl.className = 'text-emerald-700 mt-0.5';
+        document.getElementById('bannerIcon').setAttribute('class', 'w-[18px] h-[18px] text-emerald-600 shrink-0 mt-0.5');
+      } else {
+        banner.className = 'animate-banner rounded-[10px] bg-[#EFF6FF] border border-[#BFDBFE] px-4 py-3.5 flex items-start justify-between gap-3';
+        titleEl.className = 'font-semibold text-[#1E3A8A]';
+        msgEl.className = 'text-[#2563EB] mt-0.5';
+        document.getElementById('bannerIcon').setAttribute('class', 'w-[18px] h-[18px] text-[#1D4ED8] shrink-0 mt-0.5');
+      }
+
+      banner.classList.remove('hidden');
+    }
+
+    // Slide-over Review Drawer Controls
+    function openReviewDrawer(reportId) {
+      const report = reports.find(r => r.id === reportId);
+      if (!report) return;
+      selectedReportId = reportId;
+
+      document.getElementById('drawerReportId').textContent = `#${report.id}`;
+      document.getElementById('drawerTitle').textContent = report.title;
+      document.getElementById('drawerRoute').textContent = report.route;
+      document.getElementById('drawerReporter').textContent = report.reporter;
+      document.getElementById('drawerTime').textContent = report.reportedAt;
+      document.getElementById('drawerZone').textContent = report.zone;
+      document.getElementById('drawerDescription').textContent = report.description;
+      document.getElementById('adminNoteInput').value = '';
+
+      const badgeContainer = document.getElementById('drawerStatusBadge');
+      badgeContainer.outerHTML = getStatusBadgeHtml(report.status).replace('<span ', '<span id="drawerStatusBadge" ');
+
+      const actionsEl = document.getElementById('drawerActions');
+      if (report.bucket === 'open') {
+        actionsEl.innerHTML = `
+          <button type="button" onclick="dismissReport('${report.id}')" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-medium text-xs transition-colors">
+            Dismiss Report
+          </button>
+          <div class="flex items-center gap-2">
+            ${report.status !== 'In review' ? `
+              <button type="button" onclick="markInReview('${report.id}')" class="px-3.5 py-2 rounded-lg border border-[#B8DFE4] bg-[#E6F4F6]/60 hover:bg-[#E6F4F6] text-[#087E8B] font-medium text-xs transition-colors">
+                In Review
+              </button>
+            ` : ''}
+            <button type="button" onclick="resolveReport('${report.id}')" class="px-4 py-2 rounded-lg bg-[#087E8B] hover:bg-[#066670] text-white font-medium text-xs transition-colors">
+              Mark Resolved
+            </button>
+          </div>
+        `;
+      } else {
+        actionsEl.innerHTML = `
+          <span class="text-xs text-slate-500">Status: <strong>${report.status}</strong></span>
+          <button type="button" onclick="reopenReport('${report.id}')" class="px-4 py-2 rounded-lg bg-[#087E8B] hover:bg-[#066670] text-white font-medium text-xs transition-colors">
+            Restore to Open
+          </button>
+        `;
+      }
+
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      document.getElementById('reviewDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeReviewDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      document.getElementById('reviewDrawer').classList.add('translate-x-full');
+      selectedReportId = null;
+    }
+
+    // Report State Transitions
+    function dismissReport(reportId) {
+      const report = reports.find(r => r.id === reportId);
+      if (!report) return;
+      report.bucket = 'dismissed';
+      report.status = 'Dismissed';
+      closeReviewDrawer();
+      renderReports();
+      showFeedbackBanner(
+        'Report dismissed',
+        `Report #${report.id} was dismissed and removed from the open list.`,
+        'info'
+      );
+    }
+
+    function resolveReport(reportId) {
+      const report = reports.find(r => r.id === reportId);
+      if (!report) return;
+      report.bucket = 'resolved';
+      report.status = 'Resolved';
+      closeReviewDrawer();
+      renderReports();
+      showFeedbackBanner(
+        'Report resolved',
+        `Report #${report.id} (${report.route}) was marked as resolved and moved to Resolved.`,
+        'success'
+      );
+    }
+
+    function markInReview(reportId) {
+      const report = reports.find(r => r.id === reportId);
+      if (!report) return;
+      report.status = 'In review';
+      closeReviewDrawer();
+      renderReports();
+      showFeedbackBanner(
+        'Status updated',
+        `Report #${report.id} is now marked as In review.`,
+        'info'
+      );
+    }
+
+    function reopenReport(reportId) {
+      const report = reports.find(r => r.id === reportId);
+      if (!report) return;
+      report.bucket = 'open';
+      report.status = 'Open';
+      closeReviewDrawer();
+      renderReports();
+      showFeedbackBanner(
+        'Report restored',
+        `Report #${report.id} has been restored to the open list.`,
+        'info'
+      );
+    }
+
+    function resetDemoData() {
+      reports = JSON.parse(JSON.stringify(initialReportsData));
+      setActiveTab('open');
+      clearSearch();
+      showFeedbackBanner(
+        'Report dismissed',
+        'Report #PR-1042 was dismissed and removed from the open list.',
+        'info'
+      );
+    }
+
+    // Sidebar Navigation Switching
+    function switchSection(sectionName) {
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav') === sectionName;
+        const icon = btn.querySelector('svg');
+        if (isTarget) {
+          btn.className = 'nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-semibold bg-[#E6F4F6] text-[#087E8B] transition-colors';
+          if (icon) icon.classList.replace('text-slate-500', 'text-[#087E8B]');
+        } else {
+          btn.className = 'nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium text-[#475569] hover:bg-slate-50 hover:text-[#0F172A] transition-colors';
+          if (icon) icon.classList.replace('text-[#087E8B]', 'text-slate-500');
+        }
+      });
+
+      const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
+      const problemView = document.getElementById('problemReportsView');
+      const secondaryView = document.getElementById('secondarySectionView');
+
+      if (sectionName === 'Problem Reports') {
+        breadcrumbCurrent.textContent = 'Problem Reports';
+        problemView.classList.remove('hidden');
+        secondaryView.classList.add('hidden');
+      } else {
+        breadcrumbCurrent.textContent = sectionName;
+        problemView.classList.add('hidden');
+        secondaryView.classList.remove('hidden');
+        document.getElementById('secondaryTitle').textContent = sectionName;
+        document.getElementById('secondaryCardHeading').textContent = `${sectionName} Workspace`;
+      }
+
+      toggleMobileSidebar(false);
+    }
+
+    // Mobile Drawer Toggle
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    // Top-right Dropdown Menus
+    function toggleDropdown(menuId) {
+      const target = document.getElementById(menuId);
+      const isHidden = target.classList.contains('hidden');
+      closeAllDropdowns();
+      if (isHidden) {
+        target.classList.remove('hidden');
+      }
+    }
+
+    function closeAllDropdowns() {
+      document.getElementById('notifMenu').classList.add('hidden');
+      document.getElementById('profileMenu').classList.add('hidden');
+    }
+
+    function markNotificationsRead() {
+      document.getElementById('notifDot').classList.add('hidden');
+      closeAllDropdowns();
+    }
+
+    // Close dropdowns on outside click or Escape key
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#notifBtn') && !e.target.closest('#notifMenu') &&
+          !e.target.closest('#profileBtn') && !e.target.closest('#profileMenu')) {
+        closeAllDropdowns();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllDropdowns();
+        closeReviewDrawer();
+        closeLogoutModal();
+        toggleMobileSidebar(false);
+      }
+    });
+
+    // Logout Modal Controls
+    function openLogoutModal() {
+      const modal = document.getElementById('logoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLogoutModal() {
+      const modal = document.getElementById('logoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmLogout() {
+      closeLogoutModal();
+      switchSection('Problem Reports');
+      showFeedbackBanner(
+        'Session locked',
+        'Admin session sign-out simulated. Click "Reset Demo Reports" in the top-right AD menu anytime.',
+        'info'
+      );
+    }
+
+    // Safe HTML escaping
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>

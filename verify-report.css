@@ -1,0 +1,96 @@
+:root {
+  --teal-primary: #007970;
+  --teal-hover: #00635b;
+  --teal-light-bg: #e3f2f1;
+  --teal-avatar-bg: #d9ecea;
+  --bg-page: #f8fafa;
+  --bg-surface: #ffffff;
+  --bg-input: #f4f6f6;
+  --border-subtle: #e8eded;
+  --border-input: #dce3e3;
+  --text-primary: #1a2424;
+  --text-secondary: #687676;
+  --text-muted: #8b9898;
+  --danger-text: #c93b3b;
+  --danger-border: #efc7c7;
+  --danger-hover-bg: #fdf5f5;
+  --radius-card: 12px;
+  --radius-btn: 999px;
+  --radius-nav: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* App Shell */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 224px;
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 14px 18px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  margin-bottom: 24px;
+  text-decoration: none;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: var(--radius-nav);
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-item:hover {
+  background-color: #f3f7f7;
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background-color: var(--teal-light-bg);
+  color: var(--teal-primary);
+  font-weight: 600;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
