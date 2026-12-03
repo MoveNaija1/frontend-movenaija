@@ -1,0 +1,85 @@
+   *{ margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+ body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        to bottom,
+        #A9DDE3 0%,
+        #D9EFF0 48%,
+        #FFFFFF 100%
+    );
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh; 
+}
+.reset-container{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    text-align: center;
+}
+.back-button{
+    width: 40px;
+    height: 40px;
+    background-color: #FFFFFF;
+    border: 1px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    align-self: flex-start;
+}
+.reset-content{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+}
+.reset-content h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #191F20;
+    text-align: center;
+}
+.reset-content p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #191F20;
+    text-align: center;
+    
+}
+#resend-button {
+    width: 353px;
+    height: 56px;
+    background-color: #087F8C;
+;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+.login-link{
+    color: #087F8C;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.lolo img {
+    width: 190px;
+    height: 79.95px;
+    display: block;
+
+}
+.logo{
+    margin-top: 12px;
+    margin-bottom: 24px;
+
+}
