@@ -1,0 +1,391 @@
+
+/* GENERAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f6f9f9;
+  color: #333;
+}
+
+/* NAVIGATION BAR */
+
+.navbar {
+  width: 100%;
+  min-height: 65px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 4%;
+  border-bottom: 1px solid #eeeeee;
+  gap: 50px;
+  position: relative;
+}
+
+.logo {
+  width: 90px;
+  height: auto;
+  display: block;
+}
+
+.desktop-nav {
+display: flex;
+gap: 30px;
+flex: 1;
+}
+
+.desktop-nav a {
+text-decoration: none;
+color: #444;
+font-size: 13px;
+}
+
+.desktop-nav a:hover {
+color: #11868b;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #d9eeee;
+  color: #167e83;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.account-btn {
+background: none;
+border: none;
+font-size: 12px;
+cursor: pointer;
+}
+
+.menu-toggle {
+display: none;
+border: none;
+background: none;
+font-size: 24px;
+cursor: pointer;
+} 
+
+.account-dropdown {
+
+  position: absolute;
+  top: calc(100% + 15px);
+  right: 0;
+  width: 230px;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  z-index: 1000;
+}
+
+.user-details {
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+   padding-bottom: 15px;
+   border-bottom: 1px solid #eeeeee;
+   margin-bottom: 12px;
+}
+
+.user-name {
+   font-size: 14px;
+}
+
+.user-email {
+  font-size: 11px;
+  color: #888888;
+}
+
+.account-dropdown a,
+.mobile-account-details a {
+  display: block;
+  text-decoration: none;
+  color: #333333;
+  font-size: 13px;
+  padding: 10px 0;
+}
+
+.logout-btn {
+
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    color: #c34b55;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+/* HAMBURGER */
+
+.menu-toggle {
+
+    display: none;
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    
+    position: absolute;
+    top: 55px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 20px;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+}
+
+.mobile-menu:not([hidden]) {
+    display: flex;
+}
+
+.mobile-menu > a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 14px;
+}
+
+/* MAIN CONTAINER */
+
+.main-container {
+width: 100%;
+min-height: calc(100vh - 70px);
+padding: 35px 3%;
+margin-top: 30px;
+}
+
+.feedback-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 20px;
+}
+
+/* FEEDBACK CARDS */
+
+.feedback-card {
+background-color: #ffffff;
+border: 1px solid #e5eaea;
+border-radius: 16px;
+padding: 20px;
+min-width: 0;
+}
+
+.card-heading {
+font-size: 14px;
+font-weight: 500;
+text-transform: uppercase;
+color: #777;
+margin-bottom: 12px;
+}
+
+/* FORM FIELDS */
+
+.form-group {
+margin-bottom: 12px;
+}
+
+.form-group label {
+display: block;
+font-size: 11px;
+font-weight: 600;
+margin-bottom: 6px;
+}
+
+.form-group input {
+width: 100%;
+height: 38px;
+border: 1px solid #cccccc;
+border-radius: 9px;
+padding: 0 12px;
+font-size: 12px;
+outline: none;
+}
+
+.form-group input:focus {
+border-color: #16868b;
+}
+
+.form-group input::placeholder {
+color: #aaaaaa;
+}
+
+.form-group.error input {
+border-color: #b77c7c;
+}
+
+.error-message {
+display: block;
+color: #a94d4d;
+font-size: 10px;
+margin-top: 5px;
+}
+
+/* NOTIFICATIONS */
+
+.notice {
+background-color: #fff4f4;
+border: 1px solid #f2dddd;
+color: #9c4848;
+border-radius: 9px;
+padding: 10px;
+font-size: 11px;
+line-height: 1.5;
+margin-bottom: 12px;
+}
+
+.error-notice {
+margin-bottom: 12px;
+}
+
+/* RETRY BUTTON */
+
+.retry-btn {
+width: 100%;
+height: 38px;
+background-color: #087f8c;
+color: #ffffff;
+border: none;
+border-radius: 9px;
+font-size: 12px;
+cursor: pointer;
+transition: background-color 0.2s ease;
+}
+
+.retry-btn:hover {
+background-color: #0d6f74;
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 768px) {
+.navbar {
+    gap: 20px;
+}
+
+.feedback-grid {
+    grid-template-columns: 1fr;
+}
+
+.main-container {
+    padding: 25px 20px;
+}
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+.navbar {
+    min-height: 60px;
+    justify-content: space-between;
+    padding: 0 18px;
+}
+
+.desktop-nav,
+.account {
+    display: none;
+}
+
+.menu-toggle {
+    display: block;
+}
+
+.main-container {
+    padding: 15px 12px 30px;
+}
+
+.feedback-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.feedback-card {
+    padding: 17px;
+    border-radius: 15px;
+}
+
+.card-heading {
+    font-size: 10px;
+}
+
+.form-group label {
+    font-size: 11px;
+}
+
+.form-group input {
+    height: 39px;
+    font-size: 12px;
+}
+
+.error-message {
+    font-size: 10px;
+}
+
+.notice {
+    font-size: 11px;
+}
+}
+
+/* DESKTOP DROPDOWN */
+
+.account-dropdown:not([hidden]) {
+    display: block;
+}
+
+/* MOBILE MENU */
+
+.mobile-menu:not([hidden]) {
+    display: flex;
+}
+
+/* MOBILE ACCOUNT DETAILS */
+
+.mobile-account-details:not([hidden]) {
+    display: block;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .desktop-nav,
+    .account {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .navbar {
+        gap: 15px;
+    }
+}

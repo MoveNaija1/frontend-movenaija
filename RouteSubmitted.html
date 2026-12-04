@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoveNaija | Route Submitted</title>
+
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="RouteSubmitted.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+
+    <a href="#" class="logo">
+        <img src="assets/New logo teal 1.svg" alt="MoveNaija logo">
+    </a>
+
+    <!-- DESKTOP NAVIGATION -->
+    <nav class="desktop-nav">
+        <a href="#">Find a route</a>
+        <a href="#">Add a route</a>
+        <a href="SavedRoutes.html">Saved routes</a>
+    </nav>
+
+    <!-- DESKTOP ACCOUNT -->
+    <div class="account">
+
+        <span class="avatar">C</span>
+
+        <button class="account-btn" id="accountBtn">
+            My account ▾
+        </button>
+
+        <!-- ACCOUNT DROPDOWN -->
+        <div class="account-dropdown" id="accountDropdown" hidden>
+
+            <div class="user-details">
+                <strong class="user-name">Your Name</strong>
+                <span class="user-email">you@example.com</span>
+            </div>
+
+            <a href="screen35.html">My Routes</a>
+
+            <button class="logout-btn" id="desktopLogout">
+                Log Out
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MOBILE HAMBURGER -->
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false">
+        ☰
+    </button>
+
+    <!-- MOBILE MENU -->
+    <nav class="mobile-menu" id="mobileMenu"
+        aria-label="Mobile navigation" hidden>
+
+        <a href="#">Find a route</a>
+        <a href="#">Add a route</a>
+        <a href="SavedRoutes.html">Saved routes</a>
+
+        <!-- MOBILE ACCOUNT -->
+        <div class="mobile-account">
+
+            <button class="mobile-account-btn" id="mobileAccountBtn"
+                aria-expanded="false">
+                My Account ▾
+            </button>
+
+            <div class="mobile-account-details" id="mobileAccountDetails" hidden>
+
+                <div class="user-details">
+                    <strong class="user-name">Your Name</strong>
+                    <span class="user-email">you@example.com</span>
+                </div>
+
+                <a href="screen35.html">My Routes</a>
+
+                <button class="logout-btn" id="mobileLogout">
+                    Log Out
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+   </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="page-container">
+
+        <section class="success-card">
+
+            <!-- SUCCESS ICON -->
+            <div class="success-icon">
+                ✓
+            </div>
+
+
+            <!-- SUCCESS MESSAGE -->
+            <h1>Route submitted</h1>
+
+            <p class="success-description">
+                Thank you. Your route is pending admin review.
+                We will let you know once it is published.
+            </p>
+
+
+            <!-- PRIMARY ACTION -->
+            <a href="screen35.html" class="primary-btn">
+                View My Submitted Routes
+            </a>
+
+
+            <!-- SECONDARY ACTION -->
+            <a href="#" class="secondary-link">
+                Add another route
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <script src="RouteSubmitted.js"></script>
+
+</body>
+
+</html>
