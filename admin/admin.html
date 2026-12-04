@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Move Naija Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <svg class="brand-logo" viewBox="0 0 180 60" xmlns="http://www.w3.org/2000/svg">
+                <g fill="#078C98">
+                    <path d="M27 4C14 4 4 14 4 27c0 17 23 29 23 29s23-12 23-29C50 14 40 4 27 4z"/>
+                    <rect x="14" y="17" width="26" height="20" rx="4" fill="white"/>
+                    <rect x="17" y="20" width="8" height="6" rx="1" fill="#078C98"/>
+                    <rect x="29" y="20" width="8" height="6" rx="1" fill="#078C98"/>
+                    <circle cx="20" cy="39" r="2.5" fill="white"/>
+                    <circle cx="34" cy="39" r="2.5" fill="white"/>
+                </g>
+                <text x="58" y="27" font-family="Arial, sans-serif"
+                      font-size="23" font-weight="700" fill="#078C98">Move</text>
+                <text x="58" y="49" font-family="Arial, sans-serif"
+                      font-size="23" font-weight="700" fill="#078C98">Naija</text>
+                <path d="M58 33h30M58 55h20"
+                      stroke="#078C98" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#" class="nav-item">
+                <span>▦</span>
+                <span>Review</span>
+            </a>
+
+            <a href="review-routes.html" class="nav-item">
+                <span>⌘</span>
+                <span>Review Added<br>Routes</span>
+                <span class="badge">12</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>⚠</span>
+                <span>Problem Reports</span>
+                <span class="badge">7</span>
+            </a>
+
+            <a href="recent-fares.html" class="nav-item">
+                <span>▣</span>
+                <span>Recent Rider Fares</span>
+                <span class="badge">4</span>
+            </a>
+
+            <a href="admin.html" class="nav-item active-page">
+                <span>⌖</span>
+                <span>Add a Bus Stop</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>▥</span>
+                <span>Analytics</span>
+            </a>
+
+        </nav>
+
+        <div class="admin-profile">
+            <div class="avatar">AD</div>
+
+            <div>
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+
+            <span class="logout-icon">⇥</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Review</span>
+                <span>›</span>
+                <strong>Add a Bus Stop</strong>
+            </div>
+
+            <div class="topbar-actions">
+                <button type="button" class="notification">♧</button>
+                <div class="top-avatar">AD</div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <div>
+                    <h1>Add a Bus Stop</h1>
+                    <p>
+                        Add a new bus stop to the MoveNaija system so commuters
+                        can find it in search.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="addBusStopButton">
+                    + Add bus stop
+                </button>
+
+            </div>
+
+
+            <!-- TABS AND SEARCH -->
+            <div class="toolbar">
+
+                <div class="tabs">
+
+                    <button type="button" class="tab active">
+                        All stops (248)
+                    </button>
+
+                    <button type="button" class="tab">
+                        Added by me (12)
+                    </button>
+
+                </div>
+
+                <div class="search-box">
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="searchBusStops"
+                        placeholder="Search bus stops">
+                </div>
+
+            </div>
+
+
+            <!-- BUS STOPS TABLE -->
+            <div class="table-card">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Bus stop</th>
+                            <th>Area (LGA)</th>
+                            <th>Nearby landmark</th>
+                            <th>Added by</th>
+                            <th>Added</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="busStopsTable">
+
+                        <tr>
+                            <td>
+                                <strong>Oshodi Under Bridge</strong>
+                                <small>BS-0411</small>
+                            </td>
+                            <td>Oshodi-Isolo</td>
+                            <td>Under Bridge Market</td>
+                            <td>Admin</td>
+                            <td>18 Nov 2026</td>
+                            <td><button type="button" class="edit-button">✎ Edit</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <strong>Mile 12 Terminal</strong>
+                                <small>BS-0398</small>
+                            </td>
+                            <td>Kosofe</td>
+                            <td>Mile 12 Market</td>
+                            <td>Admin</td>
+                            <td>14 Nov 2026</td>
+                            <td><button type="button" class="edit-button">✎ Edit</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <strong>Ojota Interchange</strong>
+                                <small>BS-0377</small>
+                            </td>
+                            <td>Kosofe</td>
+                            <td>Ojota Bridge</td>
+                            <td>Commuter-suggested</td>
+                            <td>09 Nov 2026</td>
+                            <td><button type="button" class="edit-button">✎ Edit</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <strong>Maryland Bus Stop</strong>
+                                <small>BS-0352</small>
+                            </td>
+                            <td>Ikeja</td>
+                            <td>Maryland Mall</td>
+                            <td>Admin</td>
+                            <td>02 Nov 2026</td>
+                            <td><button type="button" class="edit-button">✎ Edit</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <strong>CMS Bus Stop</strong>
+                                <small>BS-0310</small>
+                            </td>
+                            <td>Lagos Island</td>
+                            <td>CMS Bus Terminal</td>
+                            <td>Admin</td>
+                            <td>27 Oct 2026</td>
+                            <td><button type="button" class="edit-button">✎ Edit</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <strong>Obalende Terminal</strong>
+                                <small>BS-0294</small>
+                            </td>
+                            <td>Lagos Island</td>
+                            <td>Obalende Car Park</td>
+                            <td>Admin</td>
+                            <td>21 Oct 2026</td>
+                            <td><button type="button" class="edit-button">✎ Edit</button></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+                <!-- TABLE FOOTER -->
+                <div class="table-footer">
+
+                    <span>Showing 1–6 of 248 bus stops</span>
+
+                    <div class="pagination">
+                        <button type="button">‹</button>
+                        <button type="button" class="current">1</button>
+                        <button type="button">2</button>
+                        <button type="button">3</button>
+                        <button type="button">...</button>
+                        <button type="button">42</button>
+                        <button type="button">›</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD BUS STOP MODAL -->
+<div class="modal-overlay" id="busStopModal">
+
+    <div class="bus-stop-modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Add a New Bus Stop</h2>
+                <p>Add a bus stop to the Move Naija system.</p>
+            </div>
+
+            <button type="button" class="close-modal" id="closeBusStopModal">
+                ×
+            </button>
+        </div>
+
+        <form id="busStopForm">
+
+            <div class="form-group">
+                <label for="busStopName">Bus stop name</label>
+                <input
+                    type="text"
+                    id="busStopName"
+                    placeholder="Enter bus stop name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="busStopArea">Area (LGA)</label>
+                <input
+                    type="text"
+                    id="busStopArea"
+                    placeholder="Enter area or LGA"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="busStopLandmark">Nearby landmark</label>
+                <input
+                    type="text"
+                    id="busStopLandmark"
+                    placeholder="Enter nearby landmark"
+                    required>
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="cancel-button" id="cancelBusStop">
+                    Cancel
+                </button>
+
+                <button type="button" class="primary-button" id="saveBusStopButton">
+                    Add bus stop
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- EDIT BUS STOP MODAL -->
+<div class="modal-overlay" id="editBusStopModal">
+
+    <div class="bus-stop-modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Edit Bus Stop</h2>
+                <p>Update the information for this bus stop.</p>
+            </div>
+
+            <button
+                type="button"
+                class="close-modal"
+                id="closeEditBusStopModal">
+                ×
+            </button>
+        </div>
+
+        <div id="editBusStopForm">
+
+            <div class="form-group">
+                <label for="editBusStopName">Bus stop name</label>
+                <input
+                    type="text"
+                    id="editBusStopName"
+                    placeholder="Enter bus stop name">
+            </div>
+
+            <div class="form-group">
+                <label for="editBusStopArea">Area (LGA)</label>
+                <input
+                    type="text"
+                    id="editBusStopArea"
+                    placeholder="Enter area or LGA">
+            </div>
+
+            <div class="form-group">
+                <label for="editBusStopLandmark">Nearby landmark</label>
+                <input
+                    type="text"
+                    id="editBusStopLandmark"
+                    placeholder="Enter nearby landmark">
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button" class="cancel-button" id="cancelEditBusStop">
+                    Cancel
+                </button>
+
+                <button type="button" class="primary-button" id="saveEditBusStop">
+                    Save changes
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="admin.js"></script>
+
+</body>
+</html>

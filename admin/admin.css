@@ -1,0 +1,636 @@
+/* ================================
+   MOVE NAIJA ADMIN DASHBOARD
+   ================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f9f9;
+    color: #20282b;
+    font-size: 16px;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ================================
+   SIDEBAR
+   ================================ */
+
+.sidebar {
+    width: 282px;
+    min-width: 282px;
+    height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e1e7e8;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+}
+
+.logo {
+    height: 105px;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+}
+
+.brand-logo {
+    width: 145px;
+    height: 65px;
+    display: block;
+}
+
+/* Sidebar navigation */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 16px;
+}
+
+.nav-item {
+    min-height: 48px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    color: #526166;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    border-radius: 12px;
+    transition: 0.2s ease;
+}
+
+.nav-item > span:first-child {
+    width: 19px;
+    min-width: 19px;
+    text-align: center;
+    font-size: 21px;
+    color: #64757a;
+}
+
+.nav-item:hover {
+    background: #f0f7f8;
+    color: #078c98;
+}
+
+.nav-item.active-page {
+    background: #e6f3f5;
+    color: #087f8c;
+}
+
+.nav-item.active-page > span:first-child {
+    color: #078c98;
+}
+
+.badge {
+    margin-left: auto;
+    min-width: 28px;
+    height: 25px;
+    padding: 3px 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf0f1;
+    border-radius: 20px;
+    color: #647278;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* Admin profile */
+
+.admin-profile {
+    margin-top: auto;
+    padding: 16px;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar,
+.top-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ccebed;
+    color: #087f8c;
+    font-size: 14px;
+}
+
+.admin-profile strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.admin-profile small {
+    display: block;
+    color: #839196;
+    font-size: 13px;
+}
+
+.logout-icon {
+    margin-left: auto;
+    color: #708087;
+    font-size: 22px;
+}
+
+/* ================================
+   MAIN CONTENT
+   ================================ */
+
+.main-content {
+    width: calc(100% - 282px);
+    min-height: 100vh;
+    margin-left: 282px;
+    background: #f7f9f9;
+}
+
+/* Top navigation bar */
+
+.topbar {
+    height: 72px;
+    padding: 0 32px;
+    background: #ffffff;
+    border-bottom: 1px solid #e1e7e8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #849196;
+    font-size: 16px;
+}
+
+.breadcrumb strong {
+    color: #20282b;
+    font-weight: 500;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.notification {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #f0f3f4;
+    color: #647278;
+    font-size: 22px;
+}
+
+.top-avatar {
+    width: 40px;
+    height: 40px;
+}
+
+/* ================================
+   PAGE CONTENT
+   ================================ */
+
+.page-content {
+    padding: 30px 32px 36px;
+    width: 100%;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.page-heading h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #202729;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: #58686d;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Main teal button */
+
+.primary-button {
+    min-height: 45px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 30px;
+    background: #078c98;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.primary-button:hover {
+    background: #067681;
+}
+
+/* ================================
+   TABS AND SEARCH
+   ================================ */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab {
+    min-height: 44px;
+    padding: 0 17px;
+    border: 1px solid #dce3e5;
+    border-radius: 25px;
+    background: #ffffff;
+    color: #526166;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.tab.active {
+    background: #078c98;
+    border-color: #078c98;
+    color: #ffffff;
+}
+
+.search-box {
+    width: 323px;
+    height: 45px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #d9e0e2;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.search-box span {
+    font-size: 23px;
+    color: #718187;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #273438;
+    font-size: 16px;
+}
+
+.search-box input::placeholder {
+    color: #879499;
+}
+
+/* ================================
+   BUS STOP TABLE
+   ================================ */
+
+.table-card {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #dce3e5;
+    border-radius: 17px;
+}
+
+table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #f0f2f2;
+}
+
+th {
+    height: 46px;
+    padding: 0 20px;
+    color: #77858a;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+td {
+    height: 75px;
+    padding: 12px 20px;
+    border-bottom: 1px solid #edf0f1;
+    color: #20282b;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #fafcfc;
+}
+
+td strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+td small {
+    display: block;
+    color: #829096;
+    font-size: 14px;
+}
+
+/* Edit button */
+
+.edit-button {
+    min-height: 37px;
+    padding: 0 14px;
+    border: 1px solid #62c3cd;
+    border-radius: 25px;
+    background: #ffffff;
+    color: #087f8c;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.edit-button:hover {
+    background: #e9f6f7;
+}
+
+/* ================================
+   TABLE FOOTER AND PAGINATION
+   ================================ */
+
+.table-footer {
+    min-height: 62px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid #edf0f1;
+}
+
+.table-footer > span {
+    color: #829096;
+    font-size: 14px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.pagination button {
+    min-width: 35px;
+    height: 35px;
+    padding: 0 9px;
+    border: 1px solid #dce3e5;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #53636a;
+    font-size: 15px;
+}
+
+.pagination button.current {
+    background: #078c98;
+    border-color: #078c98;
+    color: #ffffff;
+}
+
+.pagination button:hover:not(.current) {
+    background: #eaf5f6;
+}
+
+/* ================================
+   ADD BUS STOP MODAL
+   ================================ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 35, 39, 0.45);
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.bus-stop-modal {
+    width: 100%;
+    max-width: 520px;
+    padding: 28px;
+    background: #ffffff;
+    border-radius: 17px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    margin-bottom: 8px;
+    color: #20282b;
+    font-size: 22px;
+}
+
+.modal-header p {
+    color: #718187;
+    font-size: 14px;
+}
+
+.close-modal {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #f0f3f4;
+    color: #53636a;
+    font-size: 23px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #344348;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #d9e1e3;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #078c98;
+    box-shadow: 0 0 0 3px rgba(7, 140, 152, 0.1);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancel-button {
+    min-height: 43px;
+    padding: 0 20px;
+    border: 1px solid #d9e1e3;
+    border-radius: 25px;
+    background: #ffffff;
+    color: #526166;
+    font-size: 14px;
+}
+
+/* ================================
+   RESPONSIVE SUPPORT
+   Desktop remains the main design
+   ================================ */
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 240px;
+        min-width: 240px;
+    }
+
+    .main-content {
+        width: calc(100% - 240px);
+        margin-left: 240px;
+    }
+
+    .page-content {
+        padding: 25px 22px;
+    }
+
+    .page-heading p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 750px) {
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+    }
+
+    .logo {
+        padding: 10px;
+        justify-content: center;
+    }
+
+    .brand-logo {
+        width: 55px;
+    }
+
+    .nav-item {
+        justify-content: center;
+        padding: 12px 5px;
+    }
+
+    .nav-item > span:not(:first-child),
+    .admin-profile > div:not(.avatar),
+    .logout-icon {
+        display: none;
+    }
+
+    .main-content {
+        width: calc(100% - 75px);
+        margin-left: 75px;
+    }
+
+    .page-heading,
+    .toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .table-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

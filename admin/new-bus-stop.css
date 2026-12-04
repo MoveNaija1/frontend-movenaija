@@ -1,0 +1,578 @@
+/* ==============================
+   GENERAL STYLING
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f9f9;
+    color: #202729;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* ==============================
+   MAIN LAYOUT
+============================== */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ==============================
+   SIDEBAR
+============================== */
+
+.sidebar {
+    width: 282px;
+    min-width: 282px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #ffffff;
+    border-right: 1px solid #e5e9e9;
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.brand {
+    padding: 0 5px;
+    margin-bottom: 42px;
+}
+
+.brand a {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 150px;
+    height: auto;
+    display: block;
+}
+
+
+/* ==============================
+   SIDEBAR NAVIGATION
+============================== */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    min-height: 48px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-radius: 12px;
+    color: #536268;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-icon {
+    width: 20px;
+    min-width: 20px;
+    text-align: center;
+    font-size: 19px;
+}
+
+.nav-item:hover {
+    background: #f1f7f7;
+    color: #078c98;
+}
+
+.nav-item.active-page {
+    background: #e6f4f5;
+    color: #078c98;
+}
+
+.badge {
+    margin-left: auto;
+    min-width: 27px;
+    height: 27px;
+    padding: 0 7px;
+    border-radius: 50px;
+    background: #f0f2f2;
+    color: #637176;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* ==============================
+   ADMIN PROFILE
+============================== */
+
+.admin-profile {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0 5px;
+}
+
+.avatar,
+.top-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    background: #ccebed;
+    color: #087b86;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-info strong {
+    font-size: 14px;
+}
+
+.profile-info small {
+    color: #829095;
+    font-size: 12px;
+}
+
+.logout-icon {
+    margin-left: auto;
+    color: #68777c;
+    font-size: 21px;
+}
+
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+.main-content {
+    margin-left: 282px;
+    width: calc(100% - 282px);
+    min-height: 100vh;
+}
+
+
+/* ==============================
+   TOP BAR
+============================== */
+
+.topbar {
+    height: 72px;
+    padding: 0 32px;
+    background: #ffffff;
+    border-bottom: 1px solid #e1e6e6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 14px;
+    color: #77858a;
+}
+
+.breadcrumb a {
+    color: #77858a;
+    text-decoration: none;
+}
+
+.breadcrumb strong {
+    color: #202729;
+    font-weight: 500;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.notification {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #f0f3f3;
+    color: #59686d;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.top-avatar {
+    width: 40px;
+    height: 40px;
+}
+
+
+/* ==============================
+   PAGE CONTENT
+============================== */
+
+.page-content {
+    padding: 32px;
+}
+
+.page-heading {
+    margin-bottom: 56px;
+}
+
+.page-heading h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #1d2528;
+}
+
+.page-heading p {
+    color: #627176;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+
+/* ==============================
+   SUMMARY AND DETAILS LAYOUT
+============================== */
+
+.form-layout {
+    display: grid;
+    grid-template-columns: 404px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+
+/* ==============================
+   STOP SUMMARY CARD
+============================== */
+
+.summary-card {
+    background: #ffffff;
+    border: 1px solid #dce3e3;
+    border-radius: 16px;
+    padding: 25px 24px;
+}
+
+.summary-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    color: #202729;
+}
+
+.summary-item {
+    display: grid;
+    grid-template-columns: 135px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.summary-item:last-child {
+    margin-bottom: 0;
+}
+
+.summary-item span {
+    color: #7b898d;
+    font-size: 14px;
+}
+
+.summary-item strong {
+    color: #202729;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.summary-status {
+    color: #202729 !important;
+}
+
+
+/* ==============================
+   BUS STOP DETAILS CARD
+============================== */
+
+.details-card {
+    background: #ffffff;
+    border: 1px solid #dce3e3;
+    border-radius: 16px;
+    padding: 25px 24px;
+}
+
+.details-card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #202729;
+}
+
+
+/* ==============================
+   FORM GRID
+============================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: #202729;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 15px;
+    border: 1px solid #dce3e3;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #263235;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #929da0;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #078c98;
+    box-shadow: 0 0 0 3px rgba(7, 140, 152, 0.10);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group small {
+    margin-top: 10px;
+    color: #819094;
+    font-size: 12px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.5;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* ==============================
+   FORM BUTTONS
+============================== */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.form-actions button {
+    min-height: 45px;
+    padding: 0 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+#cancelButton {
+    background: #ffffff;
+    color: #087f8a;
+    border: 1px solid #078c98;
+}
+
+#cancelButton:hover {
+    background: #eaf6f6;
+}
+
+.form-actions button[type="submit"] {
+    background: #078c98;
+    color: #ffffff;
+    border: 1px solid #078c98;
+}
+
+.form-actions button[type="submit"]:hover {
+    background: #066f79;
+}
+
+
+/* ==============================
+   LARGE LAPTOP SCREENS
+============================== */
+
+@media (max-width: 1200px) {
+    .form-layout {
+        grid-template-columns: 340px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .summary-item {
+        grid-template-columns: 115px minmax(0, 1fr);
+    }
+
+    .page-content {
+        padding: 25px;
+    }
+}
+
+
+/* ==============================
+   SMALLER SCREENS
+============================== */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+    }
+
+    .form-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-card {
+        max-width: none;
+    }
+}
+
+
+/* ==============================
+   MOBILE VIEW
+============================== */
+
+@media (max-width: 650px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+    }
+
+    .admin-layout {
+        display: block;
+    }
+
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-profile {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .topbar {
+        padding: 0 16px;
+    }
+
+    .page-content {
+        padding: 20px 15px;
+    }
+
+    .page-heading {
+        margin-bottom: 30px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .summary-item {
+        grid-template-columns: 120px minmax(0, 1fr);
+    }
+
+    .details-card,
+    .summary-card {
+        padding: 20px 16px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}

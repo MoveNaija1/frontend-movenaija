@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recent Rider Fares | Move Naija</title>
+    <link rel="stylesheet" href="recent-fares.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="admin.html" class="brand-logo">
+            <svg viewBox="0 0 190 65" xmlns="http://www.w3.org/2000/svg">
+                <g fill="#078C98">
+                    <path d="M30 3C15 3 3 15 3 30c0 19 27 32 27 32s27-13 27-32C57 15 45 3 30 3Z"/>
+                    <rect x="17" y="14" width="26" height="25" rx="6" fill="white"/>
+                    <rect x="21" y="18" width="18" height="12" rx="2" fill="#078C98"/>
+                    <circle cx="22" cy="34" r="3" fill="#078C98"/>
+                    <circle cx="38" cy="34" r="3" fill="#078C98"/>
+                    <path d="M24 41h12v3H24z" fill="white"/>
+                </g>
+                <text x="64" y="29" font-size="24" font-weight="900"
+                      font-style="italic" fill="#078C98">Move</text>
+                <text x="64" y="51" font-size="24" font-weight="900"
+                      font-style="italic" fill="#078C98">Naija</text>
+            </svg>
+        </a>
+
+        <nav class="sidebar-nav">
+
+            <a href="admin.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Review</span>
+            </a>
+
+            <a href="review-routes.html" class="nav-link">
+                <span class="nav-icon">☷</span>
+                <span>Review Added Routes</span>
+                <span class="nav-count">12</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">⚠</span>
+                <span>Problem Reports</span>
+                <span class="nav-count">7</span>
+            </a>
+
+            <a href="recent-fares.html" class="nav-link active">
+                <span class="nav-icon">▣</span>
+                <span>Recent Rider Fares</span>
+                <span class="nav-count active-count" id="sidebarFareCount">3</span>
+            </a>
+
+            <a href="admin.html" class="nav-link">
+                <span class="nav-icon">♧</span>
+                <span>Add a Bus Stop</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Analytics</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-admin">
+            <div class="admin-avatar">AD</div>
+            <div class="admin-information">
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+            <span class="logout-icon">⇥</span>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Review</span>
+                <span class="breadcrumb-arrow">›</span>
+                <strong>Recent Rider Fares</strong>
+            </div>
+
+            <div class="topbar-right">
+                <button type="button" class="notification-bell" aria-label="Notifications">
+                    ♧
+                </button>
+                <div class="topbar-avatar">AD</div>
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <h1>Recent Rider Fares</h1>
+                <p>Fares flagged by recent rider submissions that need your attention.</p>
+            </div>
+
+            <!-- NOTIFICATION -->
+            <div class="fare-notification info" id="fareNotification">
+
+                <span class="notification-symbol" id="notificationSymbol">ⓘ</span>
+
+                <div class="notification-text">
+                    <strong id="notificationTitle">Fare signal cleared</strong>
+                    <p id="notificationMessage">
+                        The flagged fare for Maryland to Ikeja was cleared.
+                        The official fare stays at ₦250.
+                    </p>
+                </div>
+
+                <button type="button" id="closeNotification"
+                        class="close-notification" aria-label="Close notification">
+                    ×
+                </button>
+
+            </div>
+
+            <!-- TABS AND SEARCH -->
+            <div class="fare-controls">
+
+                <div class="fare-tabs">
+
+                    <button type="button" class="fare-tab active" data-tab="flagged">
+                        Flagged (<span id="flaggedTabCount">3</span>)
+                    </button>
+
+                    <button type="button" class="fare-tab" data-tab="official">
+                        Made official
+                    </button>
+
+                    <button type="button" class="fare-tab" data-tab="cleared">
+                        Cleared
+                    </button>
+
+                </div>
+
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input type="search" id="fareSearch" placeholder="Search routes">
+                </div>
+
+            </div>
+
+            <!-- FARES TABLE -->
+            <div class="fares-card">
+
+                <div class="table-scroll">
+
+                    <table class="fares-table">
+
+                        <thead>
+                            <tr>
+                                <th>Route</th>
+                                <th>Vehicle</th>
+                                <th>Official fare</th>
+                                <th>Reported fare</th>
+                                <th>Confirmations</th>
+                                <th>Flagged</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="faresTableBody">
+
+                            <tr data-status="flagged">
+                                <td class="route-cell">
+                                    <strong>Oshodi to CMS (Marina)</strong>
+                                    <small>BRT · 1 ride segment</small>
+                                </td>
+                                <td>
+                                    <span class="vehicle-tag brt">● BRT</span>
+                                </td>
+                                <td class="official-fare">₦400</td>
+                                <td class="reported-fare">₦450</td>
+                                <td>3 commuters</td>
+                                <td>5 hrs ago</td>
+                                <td>
+                                    <button type="button" class="review-button">
+                                        Review
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="flagged">
+                                <td class="route-cell">
+                                    <strong>Ikorodu to Mile 12</strong>
+                                    <small>Danfo · 1 ride segment</small>
+                                </td>
+                                <td>
+                                    <span class="vehicle-tag danfo">● Danfo</span>
+                                </td>
+                                <td class="official-fare">₦600</td>
+                                <td class="reported-fare">₦700</td>
+                                <td>4 commuters</td>
+                                <td>Yesterday</td>
+                                <td>
+                                    <button type="button" class="review-button">
+                                        Review
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr data-status="flagged">
+                                <td class="route-cell">
+                                    <strong>Mile 12 to Ketu</strong>
+                                    <small>Keke · 1 ride segment</small>
+                                </td>
+                                <td>
+                                    <span class="vehicle-tag keke">● Keke</span>
+                                </td>
+                                <td class="official-fare">₦200</td>
+                                <td class="reported-fare">₦300</td>
+                                <td>3 commuters</td>
+                                <td>2 days ago</td>
+                                <td>
+                                    <button type="button" class="review-button">
+                                        Review
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="empty-message" id="emptyFaresMessage">
+                    No fares found.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- REVIEW FARE MODAL -->
+<div class="modal-overlay" id="fareReviewModal">
+
+    <div class="review-modal">
+
+        <button type="button" class="modal-close" id="closeFareModal">
+            ×
+        </button>
+
+        <h2>Review Reported Fare</h2>
+        <p class="modal-description">
+            Check the commuter's reported fare before making a decision.
+        </p>
+
+        <div class="fare-details" id="fareModalDetails"></div>
+
+        <label for="officialFareInput">Official fare (₦)</label>
+
+        <input type="number" id="officialFareInput"
+               min="1" placeholder="Enter official fare">
+
+        <div class="modal-actions">
+
+            <button type="button" class="clear-button" id="clearFareButton">
+                Clear report
+            </button>
+
+            <button type="button" class="official-button" id="makeOfficialButton">
+                Make official
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="recent-fares.js"></script>
+
+</body>
+</html>

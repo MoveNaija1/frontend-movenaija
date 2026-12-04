@@ -1,0 +1,724 @@
+/* =================================
+   MOVE NAIJA - RECENT RIDER FARES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f9f9;
+    color: #202829;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+/* MAIN LAYOUT */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 282px;
+    min-width: 282px;
+    background: #ffffff;
+    border-right: 1px solid #e1e7e7;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+}
+
+.brand-logo {
+    display: block;
+    width: 175px;
+    margin: 22px 16px 27px;
+    text-decoration: none;
+}
+
+.brand-logo svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* SIDEBAR LINKS */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 8px 16px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    color: #58696d;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: 0.2s ease;
+}
+
+.nav-link:hover {
+    background: #f0f7f8;
+    color: #078c98;
+}
+
+.nav-link.active {
+    background: #e5f3f4;
+    color: #007e8a;
+}
+
+.nav-icon {
+    width: 20px;
+    flex-shrink: 0;
+    font-size: 20px;
+    text-align: center;
+    font-weight: normal;
+}
+
+.nav-count {
+    margin-left: auto;
+    background: #eff2f2;
+    color: #607075;
+    min-width: 25px;
+    height: 25px;
+    padding: 0 7px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.active-count {
+    background: #078c98;
+    color: #ffffff;
+}
+
+/* SIDEBAR ADMIN PROFILE */
+
+.sidebar-admin {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 15px 16px;
+    margin-top: auto;
+    min-height: 85px;
+}
+
+.admin-avatar,
+.topbar-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ccebed;
+    color: #006d77;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.admin-information strong {
+    display: block;
+    font-size: 14px;
+}
+
+.admin-information small {
+    display: block;
+    color: #7b8a8e;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.logout-icon {
+    margin-left: auto;
+    color: #718083;
+    font-size: 22px;
+}
+
+/* MAIN CONTENT */
+
+.admin-main {
+    margin-left: 282px;
+    width: calc(100% - 282px);
+    min-width: 0;
+}
+
+/* TOP BAR */
+
+.topbar {
+    height: 72px;
+    background: #ffffff;
+    border-bottom: 1px solid #e1e7e7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 15px;
+}
+
+.breadcrumb span {
+    color: #78888b;
+}
+
+.breadcrumb-arrow {
+    font-size: 23px;
+}
+
+.breadcrumb strong {
+    color: #202829;
+    font-weight: 500;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.notification-bell {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #f0f3f3;
+    color: #59696d;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.topbar-avatar {
+    width: 40px;
+    height: 40px;
+}
+
+/* PAGE CONTENT */
+
+.page-content {
+    padding: 28px 32px;
+    min-height: calc(100vh - 72px);
+}
+
+.page-heading h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #202829;
+}
+
+.page-heading p {
+    font-size: 16px;
+    color: #647477;
+    line-height: 1.5;
+}
+
+/* NOTIFICATION */
+
+.fare-notification {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 13px 16px;
+    border: 1px solid;
+    border-radius: 12px;
+    margin-top: 60px;
+    margin-bottom: 24px;
+    min-height: 70px;
+}
+
+.fare-notification.info {
+    background: #f0f6ff;
+    border-color: #bfd5ff;
+    color: #1555d4;
+}
+
+.fare-notification.success {
+    background: #effcf3;
+    border-color: #a8edc0;
+    color: #087a38;
+}
+
+.notification-symbol {
+    font-size: 22px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.notification-text {
+    flex: 1;
+}
+
+.notification-text strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+.notification-text p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.close-notification {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* TABS AND SEARCH */
+
+.fare-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.fare-tabs {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.fare-tab {
+    background: #ffffff;
+    color: #56666a;
+    border: 1px solid #dce3e4;
+    border-radius: 25px;
+    padding: 10px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.fare-tab:hover {
+    border-color: #078c98;
+}
+
+.fare-tab.active {
+    background: #078c98;
+    border-color: #078c98;
+    color: #ffffff;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 323px;
+    height: 45px;
+    padding: 0 13px;
+    background: #ffffff;
+    border: 1px solid #dce3e4;
+    border-radius: 11px;
+}
+
+.search-icon {
+    color: #758589;
+    font-size: 25px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #344448;
+}
+
+.search-box input::placeholder {
+    color: #839195;
+}
+
+/* TABLE */
+
+.fares-card {
+    background: #ffffff;
+    border: 1px solid #dce3e4;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.fares-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.fares-table thead {
+    background: #f0f2f2;
+}
+
+.fares-table th {
+    color: #718083;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 13px 16px;
+    white-space: nowrap;
+}
+
+.fares-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #edf0f0;
+    color: #202829;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.fares-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.route-cell {
+    min-width: 260px;
+}
+
+.route-cell strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.route-cell small {
+    display: block;
+    color: #78888b;
+    font-size: 12px;
+}
+
+.vehicle-tag {
+    display: inline-block;
+    background: #f0f2f2;
+    border-radius: 20px;
+    padding: 5px 9px;
+    font-size: 12px;
+}
+
+.vehicle-tag.brt {
+    color: #245cba;
+}
+
+.vehicle-tag.danfo {
+    color: #b76a08;
+}
+
+.vehicle-tag.keke {
+    color: #8538c5;
+}
+
+.reported-fare {
+    color: #007b8a !important;
+}
+
+.review-button {
+    background: #ffffff;
+    border: 1px solid #078c98;
+    color: #007b8a;
+    border-radius: 22px;
+    padding: 8px 17px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.review-button:hover {
+    background: #e8f6f7;
+}
+
+.empty-message {
+    display: none;
+    padding: 25px;
+    text-align: center;
+    color: #78888b;
+    font-size: 14px;
+}
+
+/* REVIEW MODAL */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(20, 35, 35, 0.5);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.review-modal {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.review-modal h2 {
+    color: #202829;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.modal-description {
+    color: #718083;
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.modal-close {
+    position: absolute;
+    top: 13px;
+    right: 17px;
+    border: none;
+    background: transparent;
+    color: #718083;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.fare-details {
+    background: #f5f8f8;
+    border-radius: 9px;
+    padding: 15px;
+    margin-bottom: 20px;
+    color: #465658;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.review-modal label {
+    display: block;
+    font-size: 14px;
+    color: #344448;
+    margin-bottom: 8px;
+}
+
+.review-modal input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce3e4;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.review-modal input:focus {
+    border-color: #078c98;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.clear-button,
+.official-button {
+    padding: 11px 17px;
+    border-radius: 22px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.clear-button {
+    background: #ffffff;
+    border: 1px solid #078c98;
+    color: #078c98;
+}
+
+.official-button {
+    background: #078c98;
+    border: 1px solid #078c98;
+    color: #ffffff;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 240px;
+        min-width: 240px;
+    }
+
+    .admin-main {
+        margin-left: 240px;
+        width: calc(100% - 240px);
+    }
+
+    .page-content {
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 750px) {
+    .sidebar {
+        width: 200px;
+        min-width: 200px;
+    }
+
+    .admin-main {
+        margin-left: 200px;
+        width: calc(100% - 200px);
+    }
+
+    .nav-link {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+    .brand-logo {
+        width: 150px;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .page-content {
+        padding: 20px 15px;
+    }
+
+    .fare-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .fare-notification {
+        margin-top: 35px;
+    }
+}
+
+@media (max-width: 520px) {
+    .sidebar {
+        width: 70px;
+        min-width: 70px;
+    }
+
+    .brand-logo {
+        width: 55px;
+        margin: 18px auto 25px;
+        overflow: hidden;
+    }
+
+    .brand-logo svg {
+        width: 175px;
+        max-width: none;
+    }
+
+    .sidebar-nav {
+        padding: 8px;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 12px 5px;
+    }
+
+    .nav-link > span:not(.nav-icon) {
+        display: none;
+    }
+
+    .nav-icon {
+        font-size: 21px;
+    }
+
+    .sidebar-admin {
+        justify-content: center;
+        padding: 10px 5px;
+    }
+
+    .admin-information,
+    .logout-icon {
+        display: none;
+    }
+
+    .admin-main {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+    }
+
+    .breadcrumb {
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    .page-heading h1 {
+        font-size: 22px;
+    }
+
+    .page-heading p {
+        font-size: 13px;
+    }
+
+    .fare-tabs {
+        gap: 6px;
+    }
+
+    .fare-tab {
+        font-size: 11px;
+        padding: 9px 10px;
+    }
+
+    .review-modal {
+        padding: 22px;
+    }
+}
