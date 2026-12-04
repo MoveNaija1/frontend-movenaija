@@ -1,0 +1,422 @@
+/* ROUTE REVIEW DETAILS PAGE */
+
+.route-details-content {
+    padding: 22px 25px 28px;
+}
+
+/* PAGE HEADING */
+
+.route-details-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.route-details-heading h1 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #202729;
+    margin-bottom: 6px;
+}
+
+.route-details-heading p {
+    color: #788487;
+    font-size: 11px;
+}
+
+.pending-review-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background-color: #fff7e6;
+    color: #9c7a32;
+    font-size: 9px;
+    white-space: nowrap;
+    margin-top: 1px;
+}
+
+
+/* BREADCRUMBS */
+
+.route-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    font-size: 10px;
+    color: #3c484b;
+}
+
+.route-breadcrumbs a {
+    color: #899396;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.route-breadcrumbs a:hover {
+    color: #08717a;
+}
+
+.route-breadcrumbs > span:not(.current-breadcrumb) {
+    color: #b0b9bb;
+    font-size: 15px;
+}
+
+.current-breadcrumb {
+    color: #303a3d;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* MAIN TWO-COLUMN GRID */
+
+.route-details-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(220px, 0.8fr);
+    gap: 12px;
+    align-items: start;
+}
+
+.route-details-left,
+.route-details-right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* SHARED DETAILS CARDS */
+
+.details-card {
+    background-color: #ffffff;
+    border: 1px solid #e5eaea;
+    border-radius: 11px;
+    padding: 15px 16px;
+}
+
+.details-card h2 {
+    font-size: 13px;
+    font-weight: 650;
+    color: #252e31;
+    margin-bottom: 13px;
+}
+
+
+/* JOURNEY SUMMARY */
+
+.journey-card {
+    min-height: 154px;
+}
+
+.summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.summary-row {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    font-size: 11px;
+}
+
+.summary-label {
+    color: #899396;
+}
+
+.summary-value {
+    color: #303a3d;
+    font-weight: 500;
+}
+
+
+/* RIDE SEGMENTS */
+
+.ride-segments-card {
+    padding-bottom: 13px;
+}
+
+.ride-segment {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.segment-number {
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #c9e2e2;
+    border-radius: 50%;
+    background-color: #edf7f7;
+    color: #287c82;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.segment-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.segment-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+}
+
+.segment-route {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+
+.segment-route strong {
+    color: #303a3d;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.segment-fare {
+    color: #303a3d;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* VEHICLE TAGS */
+
+.vehicle-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 6px;
+    border-radius: 12px;
+    background-color: #f0f2f2;
+    color: #596367;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.vehicle-tag::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+}
+
+.vehicle-tag.danfo::before {
+    background-color: #d1a15e;
+}
+
+.vehicle-tag.brt::before {
+    background-color: #347eb1;
+}
+
+.segment-description {
+    color: #7d898c;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+.segment-stops {
+    color: #9aa3a5;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.segment-divider {
+    height: 1px;
+    background-color: #edf0f0;
+    margin: 12px 0;
+}
+
+
+/* REVIEW STATUS CARD */
+
+.review-status-card {
+    padding: 15px 14px 13px;
+}
+
+.status-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.status-row {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    gap: 7px;
+    font-size: 11px;
+}
+
+.status-label {
+    color: #899396;
+}
+
+.status-value {
+    color: #303a3d;
+}
+
+
+/* START VERIFICATION BUTTON */
+
+.start-verification-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    border: none;
+    border-radius: 20px;
+    background-color: #087f87;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+.start-verification-button:hover {
+    background-color: #066c73;
+}
+
+
+/* BACK TO LIST BUTTON */
+
+.back-to-list-button {
+    width: 100%;
+    min-height: 30px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid #b9d5d6;
+    border-radius: 20px;
+    background-color: #ffffff;
+    color: #39777c;
+    text-decoration: none;
+    font-size: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.back-to-list-button:hover {
+    background-color: #eff7f7;
+}
+
+.back-to-list-button span {
+    font-size: 13px;
+}
+
+
+/* COMMUTER NOTE */
+
+.commuter-note-card {
+    padding: 14px;
+}
+
+.commuter-note-card h2 {
+    margin-bottom: 10px;
+}
+
+.commuter-note-card p {
+    color: #818d90;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .route-details-content {
+        padding: 22px 18px;
+    }
+
+    .route-details-grid {
+        grid-template-columns: minmax(0, 1.5fr) minmax(190px, 0.8fr);
+    }
+
+    .summary-row {
+        grid-template-columns: 90px minmax(0, 1fr);
+    }
+
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .route-details-content {
+        padding: 20px 14px;
+    }
+
+    .route-details-heading {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .route-details-heading h1 {
+        font-size: 18px;
+    }
+
+    .route-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .route-details-left,
+    .route-details-right {
+        gap: 12px;
+    }
+
+    .summary-row {
+        grid-template-columns: 100px minmax(0, 1fr);
+    }
+
+    .route-breadcrumbs {
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .route-breadcrumbs a {
+        max-width: 95px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .current-breadcrumb {
+        max-width: 110px;
+    }
+
+    .details-card {
+        padding: 14px;
+    }
+
+    .segment-heading {
+        align-items: flex-start;
+    }
+
+}

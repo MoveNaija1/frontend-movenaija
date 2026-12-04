@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoveNaija | Review Added Routes</title>
+
+    <link rel="stylesheet" href="ReviewAddedRoutes.css">
+</head>
+
+<body>
+
+    <div class="admin-dashboard">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-top">
+
+                <div class="sidebar-brand">
+                    <img src="assets/New logo teal 1.svg"
+                         alt="MoveNaija logo"
+                         class="sidebar-logo">
+                </div>
+
+                <button class="sidebar-toggle" type="button"
+                        aria-label="Collapse sidebar">
+                    <span class="toggle-icon">✕</span>
+                </button>
+
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-navigation">
+
+                <a href="AdminDashboard.html" class="sidebar-link">
+                    <img src="assets/dash.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Review</span>
+                </a>
+
+                <a href="ReviewAddedRoutes.html" class="sidebar-link active">
+                    <img src="assets/route.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Review Added Routes</span>
+                    <span class="sidebar-count">12</span>
+                </a>
+
+                <a href="ProblemReports.html" class="sidebar-link">
+                    <img src="assets/alert.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Problem Reports</span>
+                    <span class="sidebar-count">7</span>
+                </a>
+
+                <a href="RecentRiderFares.html" class="sidebar-link">
+                    <img src="assets/cash (1).svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Recent Rider Fares</span>
+                    <span class="sidebar-count">4</span>
+                </a>
+
+                <a href="AddBusStop.html" class="sidebar-link">
+                    <img src="assets/pin.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Add a Bus Stop</span>
+                </a>
+
+                <a href="AdminAnalytics.html" class="sidebar-link">
+                    <img src="assets/chart (1).svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Analytics</span>
+                </a>
+
+            </nav>
+
+            <!-- Admin profile -->
+            <div class="sidebar-profile">
+
+                <div class="admin-avatar">AD</div>
+
+                <div class="admin-profile-details">
+                    <span class="admin-name">Admin</span>
+                    <span class="admin-role">Administrator</span>
+                </div>
+
+                <button class="logout-button" type="button"
+                        aria-label="Log out">
+                    ⇥
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main area -->
+        <main class="dashboard-main">
+
+            <!-- Top bar -->
+            <header class="dashboard-topbar">
+
+                <div class="topbar-breadcrumbs">
+                    <a href="AdminDashboard.html">Review</a>
+                    <span>›</span>
+                    <span>Review Added Routes</span>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="notification-button" type="button"
+                            aria-label="Notifications">
+                        <img src="assets/bell.svg"
+                             alt=""
+                             class="notification-icon">
+                        <!-- <span class="notification-dot"></span> -->
+                    </button>
+
+                    <button class="topbar-avatar" type="button"
+                            aria-label="Admin profile">
+                        AD
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- Page content -->
+            <section class="dashboard-content">
+
+                <div class="dashboard-heading">
+                    <h1>Review Added Routes</h1>
+                    <p>Routes submitted by commuters that are waiting for review.</p>
+                </div>
+
+
+                <!-- Route controls -->
+                <div class="routes-toolbar">
+
+                    <div class="route-tabs">
+
+                        <button class="route-tab active"
+                                type="button"
+                                data-status="Pending">
+                            Pending <span class="tab-count">12</span>
+                        </button>
+
+                        <button class="route-tab"
+                                type="button"
+                                data-status="Published">
+                            Published
+                        </button>
+
+                        <button class="route-tab"
+                                type="button"
+                                data-status="Rejected">
+                            Rejected
+                        </button>
+
+                    </div>
+
+                    <div class="route-search">
+                        <img src="assets/search (1).svg" alt="">
+
+                        <input type="search"
+                               class="route-search-input"
+                               placeholder="Search routes">
+                    </div>
+
+                </div>
+
+
+                <!-- Routes table -->
+                <div class="routes-table-container">
+
+                    <table class="routes-table">
+
+                        <thead>
+                            <tr>
+                                <th>Route</th>
+                                <th>Submitted by</th>
+                                <th>Vehicles</th>
+                                <th>Fare</th>
+                                <th>Submitted</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody class="routes-table-body">
+
+                            <!-- Route 1 -->
+                            <tr data-status="Pending"
+                                data-search="yaba ikeja city mall commuter 4821 danfo brt">
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="route-name-link">
+                                        <span class="route-name">Yaba to Ikeja City Mall</span>
+                                        <small>2 ride segments</small>
+                                    </a>
+                                </td>
+
+                                <td>Commuter #4821</td>
+
+                                <td>
+                                    <span class="vehicle-tag danfo">Danfo</span>
+                                    <span class="vehicle-tag brt">BRT</span>
+                                </td>
+
+                                <td>₦650</td>
+                                <td>2 hrs ago</td>
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="review-button">
+                                        Review
+                                    </a>
+                                </td>
+
+                            </tr>
+
+
+                            <!-- Route 2 -->
+                            <tr data-status="Pending"
+                                data-search="oshodi cms marina commuter 3377 brt">
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="route-name-link">
+                                        <span class="route-name">Oshodi to CMS (Marina)</span>
+                                        <small>1 ride segment</small>
+                                    </a>
+                                </td>
+
+                                <td>Commuter #3377</td>
+
+                                <td>
+                                    <span class="vehicle-tag brt">BRT</span>
+                                </td>
+
+                                <td>₦500</td>
+                                <td>4 hrs ago</td>
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="review-button">
+                                        Review
+                                    </a>
+                                </td>
+
+                            </tr>
+
+
+                            <!-- Route 3 -->
+                            <tr data-status="Pending"
+                                data-search="ajah obalende commuter 5109 danfo keke">
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="route-name-link">
+                                        <span class="route-name">Ajah to Obalende</span>
+                                        <small>2 ride segments</small>
+                                    </a>
+                                </td>
+
+                                <td>Commuter #5109</td>
+
+                                <td>
+                                    <span class="vehicle-tag danfo">Danfo</span>
+                                    <span class="vehicle-tag keke">Keke</span>
+                                </td>
+
+                                <td>₦900</td>
+                                <td>6 hrs ago</td>
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="review-button">
+                                        Review
+                                    </a>
+                                </td>
+
+                            </tr>
+
+
+                            <!-- Route 4 -->
+                            <tr data-status="Pending"
+                                data-search="ikorodu mile 12 commuter 2290 danfo">
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="route-name-link">
+                                        <span class="route-name">Ikorodu to Mile 12</span>
+                                        <small>1 ride segment</small>
+                                    </a>
+                                </td>
+
+                                <td>Commuter #2290</td>
+
+                                <td>
+                                    <span class="vehicle-tag danfo">Danfo</span>
+                                </td>
+
+                                <td>₦700</td>
+                                <td>Yesterday</td>
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="review-button">
+                                        Review
+                                    </a>
+                                </td>
+
+                            </tr>
+
+
+                            <!-- Route 5 -->
+                            <tr data-status="Pending"
+                                data-search="surulere lekki phase 1 commuter 4086 danfo brt keke">
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="route-name-link">
+                                        <span class="route-name">Surulere to Lekki Phase 1</span>
+                                        <small>3 ride segments</small>
+                                    </a>
+                                </td>
+
+                                <td>Commuter #4086</td>
+
+                                <td>
+                                    <span class="vehicle-tag danfo">Danfo</span>
+                                    <span class="vehicle-tag brt">BRT</span>
+                                    <span class="vehicle-tag keke">Keke</span>
+                                </td>
+
+                                <td>₦1,200</td>
+                                <td>Yesterday</td>
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="review-button">
+                                        Review
+                                    </a>
+                                </td>
+
+                            </tr>
+
+
+                            <!-- Route 6 -->
+                            <tr data-status="Pending"
+                                data-search="maryland ojota commuter 1832 okada">
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="route-name-link">
+                                        <span class="route-name">Maryland to Ojota</span>
+                                        <small>1 ride segment</small>
+                                    </a>
+                                </td>
+
+                                <td>Commuter #1832</td>
+
+                                <td>
+                                    <span class="vehicle-tag okada">Okada</span>
+                                </td>
+
+                                <td>₦400</td>
+                                <td>2 days ago</td>
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="review-button">
+                                        Review
+                                    </a>
+                                </td>
+
+                            </tr>
+
+
+                            <!-- Sample published route -->
+                            <tr data-status="Published"
+                                data-search="ikeja computer village commuter 2901 danfo">
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="route-name-link">
+                                        <span class="route-name">Ikeja to Computer Village</span>
+                                        <small>1 ride segment</small>
+                                    </a>
+                                </td>
+
+                                <td>Commuter #2901</td>
+
+                                <td>
+                                    <span class="vehicle-tag danfo">Danfo</span>
+                                </td>
+
+                                <td>₦350</td>
+                                <td>Today</td>
+
+                                <td>
+                                    <span class="route-status published">Published</span>
+                                </td>
+
+                            </tr>
+
+
+                            <!-- Sample rejected route -->
+                            <tr data-status="Rejected"
+                                data-search="iyana ipaja egbeda commuter 6002 danfo">
+
+                                <td>
+                                    <a href="RouteReviewDetails.html" class="route-name-link">
+                                        <span class="route-name">Iyana Ipaja to Egbeda</span>
+                                        <small>1 ride segment</small>
+                                    </a>
+                                </td>
+
+                                <td>Commuter #6002</td>
+
+                                <td>
+                                    <span class="vehicle-tag danfo">Danfo</span>
+                                </td>
+
+                                <td>₦500</td>
+                                <td>Yesterday</td>
+
+                                <td>
+                                    <span class="route-status rejected">Rejected</span>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <div class="empty-state" hidden>
+                        No routes found.
+                    </div>
+
+                </div>
+
+                <!-- ROUTE PUBLISHED FEEDBACK -->
+               <div class="route-published-feedback" hidden>
+                 <div class="feedback-message">
+               <span class="feedback-icon">✓</span>
+
+              <div>
+               <h4>Route published</h4>
+                <p class="feedback-description"></p>
+              </div>
+              </div>
+
+            <button class="dismiss-feedback-button" type="button" aria-label="Dismiss notification">
+              &times;
+           </button>
+           </div>
+
+               <!-- ROUTE REJECTED FEEDBACK -->
+        <div class="route-rejected-feedback" hidden>
+        <div class="feedback-message">
+        <span class="rejected-feedback-icon">×</span>
+
+        <div>
+            <h4>Route rejected</h4>
+            <p class="rejected-feedback-description"></p>
+        </div>
+    </div>
+
+    <button class="dismiss-rejected-feedback-button"
+        type="button"
+        aria-label="Dismiss notification">
+        &times;
+    </button>
+    </div>
+                <!-- Table footer -->
+                <div class="routes-footer">
+
+                    <span class="results-count">
+                        Showing 6 pending routes
+                    </span>
+
+                    <div class="pagination">
+                        <button type="button" disabled>‹</button>
+                        <button type="button" class="current-page">1</button>
+                        <button type="button">2</button>
+                        <button type="button">3</button>
+                        <button type="button">›</button>
+                    </div>
+                </div>
+            </section>
+         </main>
+        </div>
+    <script src="ReviewAddedRoutes.js" defer></script>
+
+</body>
+</html>
