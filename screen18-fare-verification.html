@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Move Naija — Verify Fare</title>
+  <!-- Load Google Font: Inter & Plus Jakarta Sans for clean UI and italic wordmark styling -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:ital,wght@1,800;1,900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            logo: ['Montserrat', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#0B7A75',
+              dark: '#09635F',
+              light: '#E6F4F3',
+              mint: '#CCFBF1',
+            },
+            surface: {
+              bg: '#F8FAFC',
+              card: '#FFFFFF',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased selection:bg-[#0B7A75]/15 selection:text-[#0B7A75]">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="fixed inset-0 z-30 bg-slate-900/40 backdrop-blur-[1px] hidden lg:hidden transition-opacity" onclick="toggleSidebar(false)"></div>
+
+  <div class="min-h-screen flex">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-[240px] bg-white border-r border-[#E2E8F0] flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out">
+      
+      <!-- Top Section: Exact Move Naija Logo + Navigation -->
+      <div>
+        <!-- Brand Logo Header -->
+        <div class="px-5 pt-5 pb-4 flex items-center justify-between">
+          <a href="#" class="inline-flex items-center focus:outline-none group" aria-label="Move Naija Home">
+            <!-- Exact SVG recreation of movenaija.png in Brand Teal (#0B7A75) -->
+            <svg viewBox="0 0 360 152" class="h-11 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Move Naija Logo">
+              <!-- Teardrop Map Pin Shape -->
+              <path d="M55 2C24.624 2 0 26.624 0 57C0 81.2 18.6 105.5 34.4 123.6C24.5 113.8 18 106.5 18 106.5C37.5 93.8 66.5 86.2 92.8 84.8C103.5 72.1 110 58.6 110 57C110 26.624 85.376 2 55 2Z" fill="#0B7A75"/>
+              <!-- Lower Pin Tip below the Road Swoosh -->
+              <path d="M38.8 128.4C46.8 137.3 53.2 143.8 54.1 144.7C54.6 145.2 55.4 145.2 55.9 144.7C57.5 143.1 73.6 126.7 88.2 108.5C68.6 111.2 50.6 118.4 38.8 128.4Z" fill="#0B7A75"/>
+
+              <!-- Front-Facing Bus Silhouette (Cutout / White) -->
+              <!-- Bus Main Body -->
+              <path d="M36 25C43 22.8 67 22.8 74 25C79.5 26.7 82 30.5 82 36.5V77.5C82 81.2 79.4 83.8 75.8 83.8H75V88.5C75 91.5 72.6 93.8 69.6 93.8H66.4C63.4 93.8 61 91.5 61 88.5V83.8H49V88.5C49 91.5 46.6 93.8 43.6 93.8H40.4C37.4 93.8 35 91.5 35 88.5V83.8H34.2C30.6 83.8 28 81.2 28 77.5V36.5C28 30.5 30.5 26.7 36 25Z" fill="#FFFFFF"/>
+              <!-- Left Side Mirror -->
+              <rect x="20" y="39" width="6" height="14" rx="2.5" fill="#FFFFFF"/>
+              <!-- Right Side Mirror -->
+              <rect x="84" y="39" width="6" height="14" rx="2.5" fill="#FFFFFF"/>
+              <!-- Top Destination Slot Bar (Teal cutout) -->
+              <rect x="44.5" y="28.5" width="21" height="3.5" rx="1.75" fill="#0B7A75"/>
+              <!-- Large Front Windshield (Teal cutout) -->
+              <rect x="33.5" y="35.5" width="43" height="25.5" rx="4.5" fill="#0B7A75"/>
+              <!-- Left Headlight (Teal cutout) -->
+              <circle cx="37.5" cy="72" r="4.5" fill="#0B7A75"/>
+              <!-- Right Headlight (Teal cutout) -->
+              <circle cx="72.5" cy="72" r="4.5" fill="#0B7A75"/>
+
+              <!-- Wordmark: "Move" (Top Row, Bold Italic) -->
+              <text x="124" y="74" fill="#0B7A75" font-family="'Montserrat', 'Inter', sans-serif" font-weight="900" font-style="italic" font-size="68" letter-spacing="-2.5">Move</text>
+
+              <!-- Three Speed Lines to the left of "Naija" -->
+              <rect x="132" y="92" width="38" height="7" rx="3.5" fill="#0B7A75"/>
+              <rect x="110" y="105" width="58" height="7" rx="3.5" fill="#0B7A75"/>
+              <rect x="125" y="118" width="39" height="7" rx="3.5" fill="#0B7A75"/>
+
+              <!-- Wordmark: "Naija" (Bottom Row, Bold Italic) -->
+              <text x="171" y="133" fill="#0B7A75" font-family="'Montserrat', 'Inter', sans-serif" font-weight="900" font-style="italic" font-size="68" letter-spacing="-2.2">Naija</text>
+              <!-- Decorative Double-Dot Accent over 'i' and 'j' matching logo signature -->
+              <circle cx="292" cy="83" r="4.6" fill="#0B7A75"/>
+              <circle cx="315" cy="83" r="4.6" fill="#0B7A75"/>
+            </svg>
+          </a>
+
+          <!-- Close Button (Mobile/Tablet only) -->
+          <button type="button" onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label="Close sidebar">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Sidebar Navigation Links -->
+        <nav class="mt-3 px-3 space-y-1" aria-label="Sidebar Navigation">
+          <!-- Review -->
+          <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium text-[#1E293B] hover:bg-slate-100/80 transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              <span>Review</span>
+            </span>
+          </a>
+
+          <!-- Review Added Routes -->
+          <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium text-[#1E293B] hover:bg-slate-100/80 transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="6" cy="6" r="2.5"/>
+                <circle cx="18" cy="18" r="2.5"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 6h5a3.5 3.5 0 0 1 0 7h-3a3.5 3.5 0 0 0 0 7h5"/>
+              </svg>
+              <span class="leading-tight">Review Added<br/>Routes</span>
+            </span>
+            <span class="inline-flex items-center justify-center px-2 py-0.5 text-[11px] font-semibold text-[#64748B] bg-[#F1F5F9] rounded-full">
+              12
+            </span>
+          </a>
+
+          <!-- Problem Reports -->
+          <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium text-[#1E293B] hover:bg-slate-100/80 transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <span>Problem Reports</span>
+            </span>
+            <span class="inline-flex items-center justify-center px-2 py-0.5 text-[11px] font-semibold text-[#64748B] bg-[#F1F5F9] rounded-full">
+              7
+            </span>
+          </a>
+
+          <!-- Recent Rider Fares (ACTIVE) -->
+          <a href="#" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-semibold text-[#0B7A75] bg-[#E6F4F3] transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#0B7A75] shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <rect x="2" y="6" width="20" height="12" rx="2"/>
+                <circle cx="12" cy="12" r="2.5"/>
+                <path stroke-linecap="round" d="M6 12h.01M18 12h.01"/>
+              </svg>
+              <span>Recent Rider Fares</span>
+            </span>
+            <span id="sidebarFareCount" class="inline-flex items-center justify-center w-5 h-5 text-[11px] font-bold text-white bg-[#0B7A75] rounded-full">
+              4
+            </span>
+          </a>
+
+          <!-- Add a Bus Stop -->
+          <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium text-[#1E293B] hover:bg-slate-100/80 transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
+                <circle cx="12" cy="11" r="2.2"/>
+              </svg>
+              <span>Add a Bus Stop</span>
+            </span>
+          </a>
+
+          <!-- Analytics -->
+          <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-[13.5px] font-medium text-[#1E293B] hover:bg-slate-100/80 transition-colors">
+            <span class="flex items-center gap-3">
+              <svg class="w-[18px] h-[18px] text-[#64748B] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/>
+              </svg>
+              <span>Analytics</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Admin Profile & Logout -->
+      <div class="p-4 border-t border-[#E2E8F0]/70 flex items-center justify-between">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-[#CCFBF1] text-[#0B7A75] flex items-center justify-center text-xs font-bold shrink-0">
+            AD
+          </div>
+          <div class="truncate">
+            <p class="text-[13px] font-semibold text-[#0F172A] leading-tight">Admin</p>
+            <p class="text-[11.5px] text-[#64748B] leading-tight mt-0.5">Administrator</p>
+          </div>
+        </div>
+        <button type="button" onclick="showToast('Signed out of Admin session', 'neutral')" class="p-2 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 transition-colors" title="Sign out" aria-label="Sign out">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN SHELL ==================== -->
+    <div class="flex-1 lg:pl-[240px] flex flex-col min-w-0">
+      
+      <!-- Top Header Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-white border-b border-[#E2E8F0] px-4 sm:px-7 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Hamburger Button (Mobile & Tablet) -->
+          <button type="button" onclick="toggleSidebar(true)" class="lg:hidden p-2 -ml-2 rounded-lg text-[#1E293B] hover:bg-slate-100 focus:outline-none" aria-label="Open navigation menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+
+          <!-- Breadcrumbs -->
+          <nav aria-label="Breadcrumb" class="flex items-center flex-wrap gap-1.5 sm:gap-2 text-[12.5px] sm:text-[13px] text-[#64748B] truncate">
+            <a href="#" class="hover:text-[#0F172A] transition-colors">Review</a>
+            <span class="text-slate-400 select-none">&gt;</span>
+            <a href="#" class="hover:text-[#0F172A] transition-colors">Recent Rider Fares</a>
+            <span class="text-slate-400 select-none">&gt;</span>
+            <a href="#" class="hover:text-[#0F172A] transition-colors truncate">Maryland to Ikeja</a>
+            <span class="text-slate-400 select-none">&gt;</span>
+            <span class="font-semibold text-[#0F172A]">Verify</span>
+          </nav>
+        </div>
+
+        <!-- Right Header Actions -->
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- Notification Bell -->
+          <button type="button" onclick="showToast('No new system alerts right now.', 'neutral')" class="relative w-9 h-9 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-slate-100 flex items-center justify-center text-[#475569] transition-colors" aria-label="Notifications">
+            <svg class="w-[17px] h-[17px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.73 21a2 2 0 01-3.46 0"/>
+            </svg>
+          </button>
+
+          <!-- User Avatar Badge -->
+          <button type="button" class="w-9 h-9 rounded-full bg-[#CCFBF1] text-[#0B7A75] font-bold text-xs flex items-center justify-center hover:ring-2 hover:ring-[#0B7A75]/20 transition-all" aria-label="Admin Profile">
+            AD
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 px-4 sm:px-7 py-6 sm:py-8 max-w-[1280px] w-full">
+        
+        <!-- Page Title & Subtitle -->
+        <div class="mb-6">
+          <h1 class="text-[22px] sm:text-[24px] font-bold text-[#0F172A] tracking-tight">Verify fare</h1>
+          <p class="text-[13.5px] sm:text-[14px] text-[#64748B] mt-1">Check this fare signal before making it official.</p>
+        </div>
+
+        <!-- Status Banner (Shown after action is taken) -->
+        <div id="actionStatusBanner" class="hidden mb-6 rounded-[12px] border px-4 py-3.5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span id="statusBannerIcon" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0"></span>
+            <div>
+              <p id="statusBannerTitle" class="text-sm font-semibold"></p>
+              <p id="statusBannerDesc" class="text-xs opacity-90"></p>
+            </div>
+          </div>
+          <button type="button" onclick="resetSignalState()" class="text-xs font-semibold underline underline-offset-2 shrink-0 hover:opacity-80">
+            Undo
+          </button>
+        </div>
+
+        <!-- Two-Column Responsive Grid (2fr / 1fr on desktop, stacked on mobile/tablet) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          
+          <!-- LEFT COLUMN (2/3 width on desktop) -->
+          <div class="lg:col-span-2 space-y-6">
+            
+            <!-- Card 1: Fare checking guide -->
+            <section class="bg-white border border-[#E2E8F0] rounded-[12px] p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-5">
+                <h2 class="text-[15.5px] sm:text-[16px] font-bold text-[#0F172A]">Fare checking guide</h2>
+                <span id="checklistProgress" class="text-xs font-medium text-[#64748B]">5 of 5 verified</span>
+              </div>
+
+              <div class="space-y-4" id="checklistContainer">
+                <!-- Item 1 -->
+                <label class="flex items-start gap-3.5 cursor-pointer group select-none">
+                  <input type="checkbox" checked class="sr-only peer" onchange="updateChecklistCount()" />
+                  <span class="mt-0.5 w-[18px] h-[18px] rounded-[5px] bg-[#0B7A75] border border-[#0B7A75] peer-focus-visible:ring-2 peer-focus-visible:ring-[#0B7A75]/30 flex items-center justify-center text-white transition-colors shrink-0 check-box">
+                    <svg class="w-3 h-3 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-[13.5px] font-semibold text-[#0F172A] leading-snug group-hover:text-[#0B7A75] transition-colors">Enough confirmations</p>
+                    <p class="text-[13px] text-[#64748B] mt-0.5">At least 3 different commuters reported the same fare.</p>
+                  </div>
+                </label>
+
+                <!-- Item 2 -->
+                <label class="flex items-start gap-3.5 cursor-pointer group select-none">
+                  <input type="checkbox" checked class="sr-only peer" onchange="updateChecklistCount()" />
+                  <span class="mt-0.5 w-[18px] h-[18px] rounded-[5px] bg-[#0B7A75] border border-[#0B7A75] peer-focus-visible:ring-2 peer-focus-visible:ring-[#0B7A75]/30 flex items-center justify-center text-white transition-colors shrink-0 check-box">
+                    <svg class="w-3 h-3 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-[13.5px] font-semibold text-[#0F172A] leading-snug group-hover:text-[#0B7A75] transition-colors">Same fare reported</p>
+                    <p class="text-[13px] text-[#64748B] mt-0.5">All confirmations agree on the amount.</p>
+                  </div>
+                </label>
+
+                <!-- Item 3 -->
+                <label class="flex items-start gap-3.5 cursor-pointer group select-none">
+                  <input type="checkbox" checked class="sr-only peer" onchange="updateChecklistCount()" />
+                  <span class="mt-0.5 w-[18px] h-[18px] rounded-[5px] bg-[#0B7A75] border border-[#0B7A75] peer-focus-visible:ring-2 peer-focus-visible:ring-[#0B7A75]/30 flex items-center justify-center text-white transition-colors shrink-0 check-box">
+                    <svg class="w-3 h-3 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-[13.5px] font-semibold text-[#0F172A] leading-snug group-hover:text-[#0B7A75] transition-colors">Recent submissions</p>
+                    <p class="text-[13px] text-[#64748B] mt-0.5">Reports were made within the last 7 days.</p>
+                  </div>
+                </label>
+
+                <!-- Item 4 -->
+                <label class="flex items-start gap-3.5 cursor-pointer group select-none">
+                  <input type="checkbox" checked class="sr-only peer" onchange="updateChecklistCount()" />
+                  <span class="mt-0.5 w-[18px] h-[18px] rounded-[5px] bg-[#0B7A75] border border-[#0B7A75] peer-focus-visible:ring-2 peer-focus-visible:ring-[#0B7A75]/30 flex items-center justify-center text-white transition-colors shrink-0 check-box">
+                    <svg class="w-3 h-3 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-[13.5px] font-semibold text-[#0F172A] leading-snug group-hover:text-[#0B7A75] transition-colors">Fare looks reasonable</p>
+                    <p class="text-[13px] text-[#64748B] mt-0.5">The new fare fits the distance and vehicle type.</p>
+                  </div>
+                </label>
+
+                <!-- Item 5 -->
+                <label class="flex items-start gap-3.5 cursor-pointer group select-none">
+                  <input type="checkbox" checked class="sr-only peer" onchange="updateChecklistCount()" />
+                  <span class="mt-0.5 w-[18px] h-[18px] rounded-[5px] bg-[#0B7A75] border border-[#0B7A75] peer-focus-visible:ring-2 peer-focus-visible:ring-[#0B7A75]/30 flex items-center justify-center text-white transition-colors shrink-0 check-box">
+                    <svg class="w-3 h-3 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="text-[13.5px] font-semibold text-[#0F172A] leading-snug group-hover:text-[#0B7A75] transition-colors">No newer official fare</p>
+                    <p class="text-[13px] text-[#64748B] mt-0.5">The official fare has not changed since the first report.</p>
+                  </div>
+                </label>
+              </div>
+            </section>
+
+            <!-- Card 2: Notes (optional) -->
+            <section class="bg-white border border-[#E2E8F0] rounded-[12px] p-5 sm:p-6">
+              <label for="adminNotes" class="block text-[15.5px] sm:text-[16px] font-bold text-[#0F172A] mb-3.5">
+                Notes (optional)
+              </label>
+              <textarea
+                id="adminNotes"
+                rows="3"
+                placeholder="Add a note about this fare check"
+                class="w-full rounded-[10px] border border-[#E2E8F0] bg-white px-4 py-3 text-[13.5px] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0B7A75] focus:ring-2 focus:ring-[#0B7A75]/15 transition-all resize-y"
+              ></textarea>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN (1/3 width on desktop): Fare summary -->
+          <aside class="lg:col-span-1 bg-white border border-[#E2E8F0] rounded-[12px] p-5 sm:p-6">
+            <h2 class="text-[15.5px] sm:text-[16px] font-bold text-[#0F172A] mb-5">Fare summary</h2>
+
+            <dl class="space-y-4 text-[13.5px]">
+              <!-- Route -->
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-[#64748B]">Route</dt>
+                <dd class="font-semibold text-[#0F172A] text-right">Maryland to Ikeja</dd>
+              </div>
+
+              <!-- Vehicle -->
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-[#64748B]">Vehicle</dt>
+                <dd>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] text-[12px] font-semibold text-[#1E293B]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#F59E0B]"></span>
+                    Danfo
+                  </span>
+                </dd>
+              </div>
+
+              <!-- Official fare -->
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-[#64748B]">Official fare</dt>
+                <dd class="font-semibold text-[#0F172A]">₦250</dd>
+              </div>
+
+              <!-- Reported fare -->
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-[#64748B]">Reported fare</dt>
+                <dd class="font-bold text-[#0B7A75]">₦350</dd>
+              </div>
+
+              <!-- Difference -->
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-[#64748B]">Difference</dt>
+                <dd class="font-semibold text-[#0F172A]">+₦100</dd>
+              </div>
+
+              <!-- Confirmations -->
+              <div class="flex items-center justify-between gap-4">
+                <dt class="text-[#64748B]">Confirmations</dt>
+                <dd class="font-semibold text-[#0F172A]">5 commuters</dd>
+              </div>
+            </dl>
+
+            <!-- Action Buttons -->
+            <div class="mt-6 space-y-2.5">
+              <button
+                id="makeOfficialBtn"
+                type="button"
+                onclick="handleMakeOfficial()"
+                class="w-full py-2.5 px-4 rounded-full bg-[#0B7A75] hover:bg-[#09635F] active:scale-[0.99] text-white text-[13.5px] font-semibold flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer"
+              >
+                <svg class="w-4 h-4 stroke-[2.4]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span>Make official</span>
+              </button>
+
+              <button
+                id="clearSignalBtn"
+                type="button"
+                onclick="handleClearSignal()"
+                class="w-full py-2.5 px-4 rounded-full bg-white hover:bg-slate-50 active:scale-[0.99] text-[#1E293B] border border-[#CBD5E1] text-[13.5px] font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
+              >
+                <svg class="w-4 h-4 text-[#475569] stroke-[2.2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+                <span>Clear signal</span>
+              </button>
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // Mobile/Tablet Sidebar Toggle
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    // Interactive Checklist Visual Sync & Progress Counter
+    function updateChecklistCount() {
+      const container = document.getElementById('checklistContainer');
+      const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+      let checkedCount = 0;
+
+      checkboxes.forEach((cb) => {
+        const box = cb.nextElementSibling;
+        const icon = box.querySelector('svg');
+        if (cb.checked) {
+          checkedCount++;
+          box.classList.remove('bg-white', 'border-[#CBD5E1]');
+          box.classList.add('bg-[#0B7A75]', 'border-[#0B7A75]');
+          icon.classList.remove('opacity-0');
+        } else {
+          box.classList.remove('bg-[#0B7A75]', 'border-[#0B7A75]');
+          box.classList.add('bg-white', 'border-[#CBD5E1]');
+          icon.classList.add('opacity-0');
+        }
+      });
+
+      document.getElementById('checklistProgress').textContent = `${checkedCount} of ${checkboxes.length} verified`;
+    }
+
+    // Handle "Make official" action
+    function handleMakeOfficial() {
+      const notes = document.getElementById('adminNotes').value.trim();
+      const banner = document.getElementById('actionStatusBanner');
+      const iconWrap = document.getElementById('statusBannerIcon');
+      const title = document.getElementById('statusBannerTitle');
+      const desc = document.getElementById('statusBannerDesc');
+
+      banner.className = 'mb-6 rounded-[12px] border border-[#0B7A75]/30 bg-[#E6F4F3] text-[#0B7A75] px-4 py-3.5 flex items-center justify-between gap-4';
+      iconWrap.className = 'w-7 h-7 rounded-full bg-[#0B7A75] text-white flex items-center justify-center shrink-0';
+      iconWrap.innerHTML = `<svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+      title.textContent = 'Official fare updated to ₦350 for Maryland to Ikeja (Danfo)';
+      desc.textContent = notes ? `Admin note saved: "${notes}"` : 'Commuters will now see ₦350 as the verified official fare.';
+
+      document.getElementById('sidebarFareCount').textContent = '3';
+      setButtonsDisabled(true);
+      showToast('Fare verified and published as official (₦350).', 'success');
+    }
+
+    // Handle "Clear signal" action
+    function handleClearSignal() {
+      const notes = document.getElementById('adminNotes').value.trim();
+      const banner = document.getElementById('actionStatusBanner');
+      const iconWrap = document.getElementById('statusBannerIcon');
+      const title = document.getElementById('statusBannerTitle');
+      const desc = document.getElementById('statusBannerDesc');
+
+      banner.className = 'mb-6 rounded-[12px] border border-slate-300 bg-slate-100 text-slate-800 px-4 py-3.5 flex items-center justify-between gap-4';
+      iconWrap.className = 'w-7 h-7 rounded-full bg-slate-700 text-white flex items-center justify-center shrink-0';
+      iconWrap.innerHTML = `<svg class="w-4 h-4 stroke-[2.2]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+      title.textContent = 'Fare signal dismissed for Maryland to Ikeja (Danfo)';
+      desc.textContent = notes ? `Dismissal note: "${notes}"` : 'Official fare remains ₦250. Signal has been cleared from the queue.';
+
+      document.getElementById('sidebarFareCount').textContent = '3';
+      setButtonsDisabled(true);
+      showToast('Fare signal cleared from review queue.', 'neutral');
+    }
+
+    // Undo / Reset state
+    function resetSignalState() {
+      document.getElementById('actionStatusBanner').classList.add('hidden');
+      document.getElementById('sidebarFareCount').textContent = '4';
+      setButtonsDisabled(false);
+      showToast('Signal restored to pending verification.', 'neutral');
+    }
+
+    function setButtonsDisabled(disabled) {
+      const makeBtn = document.getElementById('makeOfficialBtn');
+      const clearBtn = document.getElementById('clearSignalBtn');
+      makeBtn.disabled = disabled;
+      clearBtn.disabled = disabled;
+      if (disabled) {
+        makeBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        clearBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        makeBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        clearBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    // Non-blocking Toast Message Helper
+    function showToast(message, type = 'neutral') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const accent = type === 'success'
+        ? 'bg-[#0F172A] text-white border-[#0B7A75]'
+        : 'bg-[#0F172A] text-white border-slate-700';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border ${accent} shadow-lg text-[13px] font-medium transition-all duration-200 translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-[#14B8A6]' : 'bg-slate-400'} shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 220);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>

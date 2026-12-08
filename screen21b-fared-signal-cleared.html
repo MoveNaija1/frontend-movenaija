@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Move Naija Admin — Recent Rider Fares (21b Cleared State)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================= */
+    :root {
+      --bg-page: #F6F8F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-hover: #F1F5F9;
+
+      --brand-teal: #0B7A75;
+      --brand-teal-hover: #09635F;
+      --brand-teal-soft: #E6F4F3;
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+
+      --border-light: #E2E8F0;
+      --border-subtle: #EDF2F7;
+
+      --success-bg: #ECFDF5;
+      --success-border: #A7F3D0;
+      --success-text: #065F46;
+
+      --info-bg: #F0F9FF;
+      --info-border: #BAE6FD;
+      --info-text: #0369A1;
+
+      --warning-bg: #FEF6EC;
+      --warning-text: #D97706;
+
+      --sidebar-width: 240px;
+      --radius-card: 14px;
+      --radius-modal: 20px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       2. APP SHELL & SIDEBAR
+       ========================================================= */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px 20px;
+      text-decoration: none;
+    }
+
+    .brand-logo svg {
+      width: 112px;
+      height: auto;
+      display: block;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--brand-teal-soft);
+      color: var(--brand-teal);
+      font-weight: 600;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-left svg {
+      flex-shrink: 0;
+    }
+
+    .nav-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-hover);
+      color: var(--text-secondary);
+    }
+
+    .nav-badge.active {
+      background: var(--brand-teal);
+      color: #FFFFFF;
+    }
+
+    .sidebar-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--brand-teal-soft);
+      color: var(--brand-teal);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .user-role {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       3. MAIN WORKSPACE & TOPBAR
+       ========================================================= */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 58px;
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-left,
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 6px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb .crumb-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .breadcrumb .crumb-link:hover {
+      color: var(--brand-teal);
+    }
+
+    .breadcrumb .crumb-current {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    /* =========================================================
+       4. PAGE CONTENT & SHARED CARDS
+       ========================================================= */
+    .page-content {
+      max-width: 1120px;
+      width: 100%;
+      padding: 28px 32px 84px;
+    }
+
+    .page-header {
+      margin-bottom: 22px;
+    }
+
+    .page-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .page-header p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+    }
+
+    .card-padded {
+      padding: 22px 24px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .block {
+      display: block;
+    }
+
+    /* =========================================================
+       5. SCREEN 18: VERIFY FARE DETAIL GRID
+       ========================================================= */
+    .verify-grid {
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .verify-left {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .guide-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .guide-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .check-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: var(--brand-teal);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease;
+    }
+
+    .guide-item:not(.checked) .check-badge {
+      background: var(--border-light);
+      color: transparent;
+    }
+
+    .guide-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .guide-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .notes-input {
+      width: 100%;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text-primary);
+      resize: vertical;
+      outline: none;
+    }
+
+    .notes-input:focus {
+      border-color: var(--brand-teal);
+      background: var(--bg-surface);
+    }
+
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+    }
+
+    .summary-row dt {
+      color: var(--text-muted);
+    }
+
+    .summary-row dd {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* =========================================================
+       6. SCREENS 21a & 21b: BANNERS, FILTERS & FARES TABLE
+       ========================================================= */
+    .feedback-banner {
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .feedback-banner.official {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback-banner.cleared {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+    }
+
+    .banner-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .banner-icon {
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .banner-title {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .banner-desc {
+      font-size: 13px;
+      margin-top: 1px;
+    }
+
+    .banner-close {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      opacity: 0.75;
+    }
+
+    .banner-close:hover {
+      opacity: 1;
+    }
+
+    .table-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-tab:hover {
+      background: var(--bg-hover);
+    }
+
+    .pill-tab.active {
+      background: var(--brand-teal);
+      border-color: var(--brand-teal);
+      color: #FFFFFF;
+    }
+
+    .search-box {
+      position: relative;
+      width: 240px;
+      max-width: 100%;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--brand-teal);
+    }
+
+    .table-card {
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .fares-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    .fares-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: #FAFBFB;
+    }
+
+    .fares-table td {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    .fares-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .fares-table tbody tr:hover {
+      background: #FAFBFB;
+    }
+
+    .route-main {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .route-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .text-teal {
+      color: var(--brand-teal);
+      font-weight: 600;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .vehicle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .vehicle-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+    }
+
+    .vehicle-pill.brt {
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+    .vehicle-pill.brt .dot {
+      background: #2563EB;
+    }
+
+    .vehicle-pill.danfo {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+    .vehicle-pill.danfo .dot {
+      background: #F59E0B;
+    }
+
+    .vehicle-pill.keke {
+      background: #F3E8FF;
+      color: #7E22CE;
+    }
+    .vehicle-pill.keke .dot {
+      background: #9333EA;
+    }
+
+    .btn-review {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-review:hover {
+      border-color: var(--brand-teal);
+      color: var(--brand-teal);
+      background: var(--brand-teal-soft);
+    }
+
+    /* =========================================================
+       7. BUTTONS & MODALS (SCREENS 19 & 20)
+       ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--brand-teal);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-teal-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border-color: var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-hover);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-modal);
+      width: 100%;
+      max-width: 420px;
+      padding: 26px;
+      box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-icon.teal {
+      background: var(--brand-teal-soft);
+      color: var(--brand-teal);
+    }
+
+    .modal-icon.amber {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* =========================================================
+       8. SCREEN SWITCHER BAR & RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    .screen-switcher {
+      position: fixed;
+      bottom: 14px;
+      right: 16px;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      padding: 5px;
+      border-radius: 999px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      z-index: 70;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+    }
+
+    .switch-btn {
+      background: transparent;
+      border: none;
+      color: #CBD5E1;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .switch-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .switch-btn.active {
+      background: var(--brand-teal);
+      color: #FFFFFF;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      z-index: 35;
+    }
+
+    @media (max-width: 960px) {
+      .verify-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .sidebar-backdrop.open {
+        display: block;
+      }
+
+      .main-area {
+        margin-left: 0;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .topbar,
+      .page-content {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .screen-switcher {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: 95vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-top">
+        <!-- Exact Move Naija Vector Logo -->
+        <a href="#recent-rider-fares" id="brandLogoLink" class="brand-logo" aria-label="Move Naija Home">
+          <svg viewBox="0 0 1000 415" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Move Naija Logo">
+            <defs>
+              <mask id="moveNaijaPinMask">
+                <rect width="1000" height="415" fill="black" />
+                <path d="M 152 2 C 68 2 2 69 2 151 C 2 216 42 276 86 326 L 152 396 L 218 326 C 262 276 302 216 302 151 C 302 69 236 2 152 2 Z" fill="white" />
+                <rect x="74" y="61" width="156" height="166" rx="34" fill="black" />
+                <rect x="74" y="61" width="156" height="32" rx="16" fill="black" />
+                <rect x="52" y="106" width="17" height="34" rx="5" fill="black" />
+                <rect x="235" y="106" width="17" height="34" rx="5" fill="black" />
+                <rect x="87" y="218" width="25" height="26" rx="8" fill="black" />
+                <rect x="192" y="218" width="25" height="26" rx="8" fill="black" />
+                <rect x="86" y="93" width="132" height="72" rx="11" fill="white" />
+                <rect x="118" y="74" width="68" height="8" rx="4" fill="white" />
+                <circle cx="101" cy="197" r="12.5" fill="white" />
+                <circle cx="203" cy="197" r="12.5" fill="white" />
+                <path d="M 76 318 C 122 276 184 252 268 246 L 258 260 C 186 268 134 292 94 334 Z" fill="black" />
+              </mask>
+            </defs>
+
+            <!-- Teardrop Pin with Cutouts -->
+            <rect x="0" y="0" width="305" height="400" fill="#0B7A75" mask="url(#moveNaijaPinMask)" />
+
+            <!-- Speed Lines -->
+            <rect x="362" y="253" width="108" height="20" rx="10" fill="#0B7A75" />
+            <rect x="303" y="289" width="159" height="20" rx="10" fill="#0B7A75" />
+            <rect x="339" y="325" width="114" height="20" rx="10" fill="#0B7A75" />
+
+            <!-- Stacked Bold Italic Wordmark -->
+            <g fill="#0B7A75">
+              <path d="M 383 61 L 424 61 L 460 131 L 521 61 L 562 61 L 534 199 L 496 199 L 514 111 L 461 172 L 443 172 L 415 111 L 397 199 L 359 199 Z" />
+              <path fill-rule="evenodd" d="M 628 89 C 665 89 685 113 681 146 C 677 181 651 203 614 203 C 577 203 557 179 561 146 C 565 111 591 89 628 89 Z M 623 120 C 607 120 598 131 596 146 C 594 161 602 172 618 172 C 634 172 643 161 645 146 C 647 131 639 120 623 120 Z" />
+              <path d="M 687 92 L 725 92 L 739 156 L 777 92 L 814 92 L 748 199 L 714 199 Z" />
+              <path fill-rule="evenodd" d="M 865 89 C 901 89 920 112 916 146 C 915 151 914 155 913 158 L 838 158 C 839 170 848 176 862 176 C 872 176 881 173 889 167 L 903 189 C 890 198 874 203 856 203 C 818 203 799 180 803 146 C 807 111 831 89 865 89 Z M 863 116 C 850 116 842 124 839 136 L 882 136 C 883 124 876 116 863 116 Z" />
+
+              <path d="M 500 223 L 539 223 L 585 299 L 601 223 L 642 223 L 614 361 L 575 361 L 529 285 L 513 361 L 472 361 Z" />
+              <path fill-rule="evenodd" d="M 702 251 C 739 251 757 268 752 299 L 740 361 L 704 361 L 707 348 C 697 358 684 364 669 364 C 644 364 631 350 634 329 C 637 306 657 294 691 294 L 715 294 L 716 290 C 718 281 711 276 697 276 C 685 276 673 280 662 287 L 649 264 C 665 255 683 251 702 251 Z M 692 316 C 676 316 669 321 668 329 C 667 336 673 341 683 341 C 696 341 707 333 710 321 L 711 316 Z" />
+              <circle cx="808" cy="231" r="19" />
+              <path d="M 784 254 L 821 254 L 800 361 L 763 361 Z" />
+              <circle cx="863" cy="231" r="19" />
+              <path d="M 839 254 L 876 254 L 852 372 C 845 404 824 415 794 415 C 786 415 780 414 775 413 L 781 385 C 784 386 788 386 792 386 C 806 386 813 380 816 365 Z" />
+              <path fill-rule="evenodd" d="M 942 251 C 979 251 997 268 992 299 L 980 361 L 944 361 L 947 348 C 937 358 924 364 909 364 C 884 364 871 350 874 329 C 877 306 897 294 931 294 L 955 294 L 956 290 C 958 281 951 276 937 276 C 925 276 913 280 902 287 L 889 264 C 905 255 923 251 942 251 Z M 932 316 C 916 316 909 321 908 329 C 907 336 913 341 923 341 C 936 341 947 333 950 321 L 951 316 Z" />
+            </g>
+          </svg>
+        </a>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-list">
+          <a href="#" class="nav-item">
+            <span class="nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              <span>Review</span>
+            </span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="19" r="2.5" />
+                <circle cx="18" cy="5" r="2.5" />
+                <path d="M6 16.5V14a4 4 0 0 1 4-4h4a4 4 0 0 0 4-4V7.5" />
+              </svg>
+              <span>Review Added Routes</span>
+            </span>
+            <span class="nav-badge">12</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span>Problem Reports</span>
+            </span>
+            <span class="nav-badge">7</span>
+          </a>
+
+          <a href="#recent-rider-fares" id="navRecentFares" class="nav-item active">
+            <span class="nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2" />
+                <circle cx="12" cy="12" r="2.5" />
+                <path d="M6 12h.01M18 12h.01" />
+              </svg>
+              <span>Recent Rider Fares</span>
+            </span>
+            <span id="sidebarFlaggedCount" class="nav-badge active">3</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Add a Bus Stop</span>
+            </span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+              <span>Analytics</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Profile Footer -->
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="avatar">AD</div>
+          <div>
+            <div class="user-name">Admin</div>
+            <div class="user-role">Administrator</div>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" title="Sign out" aria-label="Sign out">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+
+          <!-- Dynamic Breadcrumb -->
+          <nav id="breadcrumbNav" class="breadcrumb" aria-label="Breadcrumb"></nav>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="icon-btn" title="Notifications" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+          </button>
+          <div class="avatar">AD</div>
+        </div>
+      </header>
+
+      <!-- =========================================================
+           SCREEN 21b: Recent Rider Fares — Fare Signal Cleared State
+           ========================================================= -->
+      <main id="screenListView" class="page-content">
+        <div class="page-header">
+          <h1>Recent Rider Fares</h1>
+          <p>Fares flagged by recent rider submissions that need your attention.</p>
+        </div>
+
+        <!-- Feedback Banner (Defaults to 21b Cleared State) -->
+        <div id="feedbackBanner" class="feedback-banner cleared" role="status">
+          <div class="banner-body">
+            <span id="feedbackBannerIcon" class="banner-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </span>
+            <div>
+              <div id="feedbackBannerTitle" class="banner-title">Fare signal cleared</div>
+              <div id="feedbackBannerDesc" class="banner-desc">The flagged fare for Maryland to Ikeja was cleared. The official fare stays at ₦250.</div>
+            </div>
+          </div>
+          <button type="button" id="closeBannerBtn" class="banner-close" aria-label="Dismiss notification">&times;</button>
+        </div>
+
+        <!-- Filter Pills & Search -->
+        <div class="table-controls">
+          <div class="filter-pills" role="tablist">
+            <button type="button" class="pill-tab active" data-tab="flagged">Flagged (<span id="tabFlaggedCount">3</span>)</button>
+            <button type="button" class="pill-tab" data-tab="official">Made official</button>
+            <button type="button" class="pill-tab" data-tab="cleared">Cleared</button>
+          </div>
+
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="routeSearchInput" placeholder="Search routes" aria-label="Search routes" />
+          </div>
+        </div>
+
+        <!-- Fares Table -->
+        <div class="card table-card">
+          <div class="table-scroll">
+            <table class="fares-table">
+              <thead>
+                <tr>
+                  <th>Route</th>
+                  <th>Vehicle</th>
+                  <th>Official fare</th>
+                  <th>Reported fare</th>
+                  <th>Confirmations</th>
+                  <th>Flagged</th>
+                  <th class="text-right"></th>
+                </tr>
+              </thead>
+              <tbody id="faresTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- =========================================================
+           SCREEN 18: Verify Fare Detail View
+           ========================================================= -->
+      <main id="screenVerifyView" class="page-content hidden">
+        <div class="page-header">
+          <h1>Verify fare</h1>
+          <p>Check this fare signal before making it official.</p>
+        </div>
+
+        <div class="verify-grid">
+          <!-- Left Column: Guide + Notes -->
+          <div class="verify-left">
+            <section class="card card-padded">
+              <h2 class="card-title">Fare checking guide</h2>
+              <ul class="guide-list" id="checklistItems">
+                <li class="guide-item checked" data-check>
+                  <span class="check-badge">&#10003;</span>
+                  <div>
+                    <div class="guide-title">Enough confirmations</div>
+                    <div class="guide-desc">At least 3 different commuters reported the same fare.</div>
+                  </div>
+                </li>
+                <li class="guide-item checked" data-check>
+                  <span class="check-badge">&#10003;</span>
+                  <div>
+                    <div class="guide-title">Same fare reported</div>
+                    <div class="guide-desc">All confirmations agree on the amount.</div>
+                  </div>
+                </li>
+                <li class="guide-item checked" data-check>
+                  <span class="check-badge">&#10003;</span>
+                  <div>
+                    <div class="guide-title">Recent submissions</div>
+                    <div class="guide-desc">Reports were made within the last 7 days.</div>
+                  </div>
+                </li>
+                <li class="guide-item checked" data-check>
+                  <span class="check-badge">&#10003;</span>
+                  <div>
+                    <div class="guide-title">Fare looks reasonable</div>
+                    <div class="guide-desc">The new fare fits the distance and vehicle type.</div>
+                  </div>
+                </li>
+                <li class="guide-item checked" data-check>
+                  <span class="check-badge">&#10003;</span>
+                  <div>
+                    <div class="guide-title">No newer official fare</div>
+                    <div class="guide-desc">The official fare has not changed since the first report.</div>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <section class="card card-padded">
+              <label for="adminNotes" class="card-title block">Notes (optional)</label>
+              <textarea id="adminNotes" class="notes-input" rows="3" placeholder="Add a note about this fare check"></textarea>
+            </section>
+          </div>
+
+          <!-- Right Column: Fare Summary -->
+          <aside class="card card-padded summary-card">
+            <h2 class="card-title">Fare summary</h2>
+
+            <dl class="summary-list">
+              <div class="summary-row">
+                <dt>Route</dt>
+                <dd id="summaryRoute">Maryland to Ikeja</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Vehicle</dt>
+                <dd><span id="summaryVehicleBadge" class="vehicle-pill danfo"><span class="dot"></span>Danfo</span></dd>
+              </div>
+              <div class="summary-row">
+                <dt>Official fare</dt>
+                <dd id="summaryOfficial">₦250</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Reported fare</dt>
+                <dd id="summaryReported" class="text-teal">₦350</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Difference</dt>
+                <dd id="summaryDiff">+₦100</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Confirmations</dt>
+                <dd id="summaryConfirmations">5 commuters</dd>
+              </div>
+            </dl>
+
+            <div class="summary-actions">
+              <button type="button" id="openOfficialModalBtn" class="btn btn-primary">&#10003; Make official</button>
+              <button type="button" id="openClearModalBtn" class="btn btn-outline">&times; Clear signal</button>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 19: Make This Fare Official Confirmation Modal
+       ========================================================= -->
+  <div id="officialModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="officialModalTitle">
+    <div class="modal-card">
+      <div class="modal-icon teal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      </div>
+      <h2 id="officialModalTitle" class="modal-title">Make this fare official?</h2>
+      <p id="officialModalDesc" class="modal-desc">
+        The danfo fare for Maryland to Ikeja will change from ₦250 to ₦350 and commuters will see the updated fare on this route.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline modal-cancel">Cancel</button>
+        <button type="button" id="confirmOfficialBtn" class="btn btn-primary">Make official</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 20: Clear This Fare Signal Confirmation Modal
+       ========================================================= -->
+  <div id="clearModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+    <div class="modal-card">
+      <div class="modal-icon amber">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+      </div>
+      <h2 id="clearModalTitle" class="modal-title">Clear this fare signal?</h2>
+      <p id="clearModalDesc" class="modal-desc">
+        The flagged fare of ₦350 for Maryland to Ikeja will be cleared. The official fare will stay at ₦250.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline modal-cancel">Cancel</button>
+        <button type="button" id="confirmClearBtn" class="btn btn-primary">Clear signal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connected Flow Switcher (18 / 19 / 20 / 21a / 21b) -->
+  <div class="screen-switcher" aria-label="Screen Flow Switcher">
+    <button type="button" class="switch-btn" data-screen="18">18 · Verify</button>
+    <button type="button" class="switch-btn" data-screen="19">19 · Official Modal</button>
+    <button type="button" class="switch-btn" data-screen="20">20 · Clear Modal</button>
+    <button type="button" class="switch-btn" data-screen="21a">21a · Official</button>
+    <button type="button" class="switch-btn active" data-screen="21b">21b · Cleared</button>
+  </div>
+
+  <script>
+    (() => {
+      // 1. INITIAL ROUTE DATA (Maryland to Ikeja starts cleared in Screen 21b)
+      const routesData = [
+        {
+          id: 'maryland-ikeja',
+          route: 'Maryland to Ikeja',
+          vehicle: 'Danfo',
+          vehicleKey: 'danfo',
+          segments: '1 ride segment',
+          officialFare: 250,
+          reportedFare: 350,
+          confirmations: 5,
+          flaggedAgo: '2 hrs ago',
+          status: 'cleared',
+        },
+        {
+          id: 'oshodi-cms',
+          route: 'Oshodi to CMS (Marina)',
+          vehicle: 'BRT',
+          vehicleKey: 'brt',
+          segments: '1 ride segment',
+          officialFare: 400,
+          reportedFare: 450,
+          confirmations: 3,
+          flaggedAgo: '5 hrs ago',
+          status: 'flagged',
+        },
+        {
+          id: 'ikorodu-mile12',
+          route: 'Ikorodu to Mile 12',
+          vehicle: 'Danfo',
+          vehicleKey: 'danfo',
+          segments: '1 ride segment',
+          officialFare: 600,
+          reportedFare: 700,
+          confirmations: 4,
+          flaggedAgo: 'Yesterday',
+          status: 'flagged',
+        },
+        {
+          id: 'mile12-ketu',
+          route: 'Mile 12 to Ketu',
+          vehicle: 'Keke',
+          vehicleKey: 'keke',
+          segments: '1 ride segment',
+          officialFare: 200,
+          reportedFare: 300,
+          confirmations: 3,
+          flaggedAgo: '2 days ago',
+          status: 'flagged',
+        },
+      ];
+
+      let activeTab = 'flagged';
+      let searchQuery = '';
+      let selectedRouteId = 'maryland-ikeja';
+
+      // 2. DOM REFERENCES
+      const screenListView = document.getElementById('screenListView');
+      const screenVerifyView = document.getElementById('screenVerifyView');
+      const officialModal = document.getElementById('officialModal');
+      const clearModal = document.getElementById('clearModal');
+      const breadcrumbNav = document.getElementById('breadcrumbNav');
+      const faresTableBody = document.getElementById('faresTableBody');
+      const feedbackBanner = document.getElementById('feedbackBanner');
+      const feedbackBannerIcon = document.getElementById('feedbackBannerIcon');
+      const feedbackBannerTitle = document.getElementById('feedbackBannerTitle');
+      const feedbackBannerDesc = document.getElementById('feedbackBannerDesc');
+
+      // 3. HELPERS
+      function formatNaira(amount) {
+        return `₦${amount.toLocaleString()}`;
+      }
+
+      function setBannerState(type, title, description) {
+        feedbackBanner.classList.remove('hidden', 'official', 'cleared');
+        feedbackBanner.classList.add(type);
+        feedbackBannerTitle.textContent = title;
+        feedbackBannerDesc.textContent = description;
+
+        if (type === 'official') {
+          feedbackBannerIcon.innerHTML = `
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>`;
+        } else {
+          feedbackBannerIcon.innerHTML = `
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>`;
+        }
+      }
+
+      function updateCounts() {
+        const flaggedCount = routesData.filter((r) => r.status === 'flagged').length;
+        document.getElementById('sidebarFlaggedCount').textContent = flaggedCount;
+        document.getElementById('tabFlaggedCount').textContent = flaggedCount;
+      }
+
+      function renderTable() {
+        const filtered = routesData.filter((item) => {
+          const matchesTab = item.status === activeTab;
+          const matchesSearch =
+            item.route.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            item.vehicle.toLowerCase().includes(searchQuery.toLowerCase());
+          return matchesTab && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          faresTableBody.innerHTML = `
+            <tr>
+              <td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">
+                No routes found in this category.
+              </td>
+            </tr>`;
+          return;
+        }
+
+        faresTableBody.innerHTML = filtered
+          .map(
+            (item) => `
+            <tr>
+              <td>
+                <div class="route-main">${item.route}</div>
+                <div class="route-sub">${item.vehicle} · ${item.segments}</div>
+              </td>
+              <td>
+                <span class="vehicle-pill ${item.vehicleKey}">
+                  <span class="dot"></span>${item.vehicle}
+                </span>
+              </td>
+              <td>${formatNaira(item.officialFare)}</td>
+              <td class="text-teal">${formatNaira(item.reportedFare)}</td>
+              <td>${item.confirmations} commuters</td>
+              <td>${item.flaggedAgo}</td>
+              <td class="text-right">
+                <button type="button" class="btn-review" data-review-id="${item.id}">Review</button>
+              </td>
+            </tr>`
+          )
+          .join('');
+      }
+
+      function populateVerifyScreen(routeObj) {
+        selectedRouteId = routeObj.id;
+        const diff = routeObj.reportedFare - routeObj.officialFare;
+
+        document.getElementById('summaryRoute').textContent = routeObj.route;
+        document.getElementById('summaryVehicleBadge').className = `vehicle-pill ${routeObj.vehicleKey}`;
+        document.getElementById('summaryVehicleBadge').innerHTML = `<span class="dot"></span>${routeObj.vehicle}`;
+        document.getElementById('summaryOfficial').textContent = formatNaira(routeObj.officialFare);
+        document.getElementById('summaryReported').textContent = formatNaira(routeObj.reportedFare);
+        document.getElementById('summaryDiff').textContent = `${diff >= 0 ? '+' : '-'}${formatNaira(Math.abs(diff))}`;
+        document.getElementById('summaryConfirmations').textContent = `${routeObj.confirmations} commuters`;
+
+        document.getElementById('officialModalDesc').textContent =
+          `The ${routeObj.vehicle.toLowerCase()} fare for ${routeObj.route} will change from ${formatNaira(routeObj.officialFare)} to ${formatNaira(routeObj.reportedFare)} and commuters will see the updated fare on this route.`;
+
+        document.getElementById('clearModalDesc').textContent =
+          `The flagged fare of ${formatNaira(routeObj.reportedFare)} for ${routeObj.route} will be cleared. The official fare will stay at ${formatNaira(routeObj.officialFare)}.`;
+      }
+
+      // 4. SCREEN FLOW CONTROLLER (18 / 19 / 20 / 21a / 21b)
+      function switchScreen(screenKey) {
+        document.querySelectorAll('.switch-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.screen === screenKey);
+        });
+
+        officialModal.classList.add('hidden');
+        clearModal.classList.add('hidden');
+
+        if (screenKey === '21a' || screenKey === '21b') {
+          screenVerifyView.classList.add('hidden');
+          screenListView.classList.remove('hidden');
+
+          if (screenKey === '21a') {
+            setBannerState(
+              'official',
+              'Fare made official',
+              'Maryland to Ikeja danfo fare is now ₦350 and commuters will see the updated fare.'
+            );
+          } else if (screenKey === '21b') {
+            setBannerState(
+              'cleared',
+              'Fare signal cleared',
+              'The flagged fare for Maryland to Ikeja was cleared. The official fare stays at ₦250.'
+            );
+          }
+
+          breadcrumbNav.innerHTML = `
+            <span>Review</span>
+            <span class="crumb-sep">&rsaquo;</span>
+            <span class="crumb-current">Recent Rider Fares</span>`;
+          updateCounts();
+          renderTable();
+          return;
+        }
+
+        const currentRoute = routesData.find((r) => r.id === selectedRouteId) || routesData[0];
+        populateVerifyScreen(currentRoute);
+        updateCounts();
+
+        screenListView.classList.add('hidden');
+        screenVerifyView.classList.remove('hidden');
+        breadcrumbNav.innerHTML = `
+          <span>Review</span>
+          <span class="crumb-sep">&rsaquo;</span>
+          <a href="#recent-rider-fares" class="crumb-link" id="crumbBackToList">Recent Rider Fares</a>
+          <span class="crumb-sep">&rsaquo;</span>
+          <span>${currentRoute.route}</span>
+          <span class="crumb-sep">&rsaquo;</span>
+          <span class="crumb-current">Verify</span>`;
+
+        document.getElementById('crumbBackToList')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchScreen('21b');
+        });
+
+        if (screenKey === '19') officialModal.classList.remove('hidden');
+        if (screenKey === '20') clearModal.classList.remove('hidden');
+      }
+
+      // 5. EVENT BINDINGS
+      document.getElementById('openOfficialModalBtn').addEventListener('click', () => switchScreen('19'));
+      document.getElementById('openClearModalBtn').addEventListener('click', () => switchScreen('20'));
+
+      document.querySelectorAll('.modal-cancel').forEach((btn) => {
+        btn.addEventListener('click', () => switchScreen('18'));
+      });
+
+      document.getElementById('confirmOfficialBtn').addEventListener('click', () => {
+        const routeObj = routesData.find((r) => r.id === selectedRouteId);
+        if (routeObj) {
+          routeObj.officialFare = routeObj.reportedFare;
+          routeObj.status = 'official';
+        }
+        switchScreen('21a');
+        if (routeObj) {
+          setBannerState(
+            'official',
+            'Fare made official',
+            `${routeObj.route} ${routeObj.vehicle.toLowerCase()} fare is now ${formatNaira(routeObj.officialFare)} and commuters will see the updated fare.`
+          );
+        }
+      });
+
+      document.getElementById('confirmClearBtn').addEventListener('click', () => {
+        const routeObj = routesData.find((r) => r.id === selectedRouteId);
+        if (routeObj) {
+          routeObj.status = 'cleared';
+        }
+        switchScreen('21b');
+        if (routeObj) {
+          setBannerState(
+            'cleared',
+            'Fare signal cleared',
+            `The flagged fare for ${routeObj.route} was cleared. The official fare stays at ${formatNaira(routeObj.officialFare)}.`
+          );
+        }
+      });
+
+      faresTableBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-review-id]');
+        if (!btn) return;
+        selectedRouteId = btn.dataset.reviewId;
+        switchScreen('18');
+      });
+
+      document.querySelectorAll('.pill-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.pill-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeTab = tab.dataset.tab;
+          renderTable();
+        });
+      });
+
+      document.getElementById('routeSearchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderTable();
+      });
+
+      document.getElementById('closeBannerBtn').addEventListener('click', () => {
+        feedbackBanner.classList.add('hidden');
+      });
+
+      document.getElementById('checklistItems').addEventListener('click', (e) => {
+        const item = e.target.closest('[data-check]');
+        if (item) item.classList.toggle('checked');
+      });
+
+      const sidebar = document.getElementById('sidebar');
+      const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        sidebar.classList.add('open');
+        sidebarBackdrop.classList.add('open');
+      });
+
+      sidebarBackdrop.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        sidebarBackdrop.classList.remove('open');
+      });
+
+      document.getElementById('navRecentFares').addEventListener('click', (e) => {
+        e.preventDefault();
+        sidebar.classList.remove('open');
+        sidebarBackdrop.classList.remove('open');
+        switchScreen('21b');
+      });
+
+      document.querySelectorAll('.switch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchScreen(btn.dataset.screen));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && (!officialModal.classList.contains('hidden') || !clearModal.classList.contains('hidden'))) {
+          switchScreen('18');
+        }
+      });
+
+      // Default to Screen 21b (Fare Signal Cleared Feedback State)
+      switchScreen('21b');
+    })();
+  </script>
+</body>
+</html>

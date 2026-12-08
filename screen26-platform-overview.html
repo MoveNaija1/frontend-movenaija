@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Move Naija — Platform Overview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              200: '#99F6E4',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+              800: '#115E59',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for ultra-clean minimalist look */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Hide scrollbar utility for narrow breadcrumb strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth card highlight state when switching sub-tabs */
+    .analytics-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
+    }
+    .analytics-card.card-focused {
+      border-color: #0d8a7a;
+      box-shadow: 0 0 0 3px rgba(13, 138, 122, 0.14), 0 8px 20px -6px rgba(15, 118, 110, 0.12);
+    }
+    .analytics-card.card-dimmed {
+      opacity: 0.58;
+    }
+
+    /* Progress bar smooth fill */
+    .area-progress-fill {
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 font-sans antialiased selection:bg-brand-100 selection:text-brand-800">
+  <!-- Toast / Status Notification Banner (non-blocking) -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 flex items-center gap-2.5 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-800"
+  >
+    <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+    <span id="toast-message">Report exported</span>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop (only active below lg when drawer is opened) -->
+  <div
+    id="sidebar-backdrop"
+    class="fixed inset-0 z-30 bg-slate-900/35 backdrop-blur-[1px] hidden lg:hidden transition-opacity"
+    aria-hidden="true"
+  ></div>
+
+  <div class="min-h-screen w-full overflow-x-clip flex flex-col lg:flex-row">
+    <!-- Left Sidebar (off-canvas below lg, docked 220px column on lg+) -->
+    <aside
+      id="sidebar"
+      class="fixed inset-y-0 left-0 z-40 w-[228px] lg:static lg:w-[220px] shrink-0 bg-white border-r border-slate-200/80 flex flex-col justify-between overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out"
+      aria-label="Primary Navigation"
+    >
+      <div>
+        <!-- Top Brand Logo: Bus-Pin Icon + Move = Naija -->
+        <div class="h-14 px-4 flex items-center justify-between border-b border-slate-100">
+          <a href="#overview" id="brand-home-link" class="flex items-center gap-2.5 group focus:outline-none">
+            <!-- Custom Move Naija Bus-Pin & Stylized Wordmark SVG -->
+            <svg
+              class="h-9 w-auto select-none"
+              viewBox="0 0 156 44"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-label="Move Naija Logo"
+            >
+              <!-- Bus Pin Marker -->
+              <path
+                d="M17 2C9.268 2 3 8.268 3 16C3 26.2 14.4 38.4 16.35 40.38C16.71 40.75 17.29 40.75 17.65 40.38C19.6 38.4 31 26.2 31 16C31 8.268 24.732 2 17 2Z"
+                fill="#0F766E"
+              />
+              <!-- Bus Front inside Pin -->
+              <rect x="11.2" y="8.8" width="11.6" height="11.5" rx="2.3" fill="#FFFFFF" />
+              <rect x="12.7" y="10.5" width="8.6" height="4.4" rx="1" fill="#0F766E" />
+              <rect x="15.2" y="8.1" width="3.6" height="1.1" rx="0.55" fill="#0F766E" />
+              <circle cx="13.5" cy="17.8" r="1.15" fill="#0F766E" />
+              <circle cx="20.5" cy="17.8" r="1.15" fill="#0F766E" />
+              <rect x="12.2" y="20.3" width="1.8" height="1.5" rx="0.6" fill="#FFFFFF" />
+              <rect x="20" y="20.3" width="1.8" height="1.5" rx="0.6" fill="#FFFFFF" />
+              <!-- Road curve inside lower pin -->
+              <path
+                d="M9.2 26.8C13.5 24.2 19.5 23.6 24.8 24.6"
+                stroke="#0F766E"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+
+              <!-- Stylized "Move" Wordmark -->
+              <text
+                x="38"
+                y="19.5"
+                fill="#0F766E"
+                font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+                font-size="16.5"
+                font-weight="800"
+                font-style="italic"
+                letter-spacing="-0.03em"
+              >Move</text>
+
+              <!-- Speed / Equals Accent Lines -->
+              <line x1="39.5" y1="26.5" x2="52" y2="26.5" stroke="#0D9488" stroke-width="2.1" stroke-linecap="round" />
+              <line x1="36.5" y1="30.5" x2="52" y2="30.5" stroke="#14B8A6" stroke-width="2.1" stroke-linecap="round" />
+              <line x1="40.5" y1="34.5" x2="52" y2="34.5" stroke="#0F766E" stroke-width="2.1" stroke-linecap="round" />
+
+              <!-- Stylized "Naija" Wordmark -->
+              <text
+                x="55"
+                y="35.5"
+                fill="#115E59"
+                font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+                font-size="17"
+                font-weight="800"
+                font-style="italic"
+                letter-spacing="-0.03em"
+              >Naija</text>
+            </svg>
+          </a>
+
+          <!-- Close button on mobile -->
+          <button
+            id="close-sidebar-btn"
+            type="button"
+            class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
+            aria-label="Close navigation menu"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Navigation Items -->
+        <nav id="sidebar-nav" class="px-3 py-4 space-y-1" aria-label="Sidebar Menu">
+          <button
+            type="button"
+            data-nav="review"
+            class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors text-left"
+          >
+            <span class="flex items-center gap-2.5 min-w-0">
+              <!-- Grid / Review icon -->
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2" />
+                <rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2" />
+                <rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2" />
+                <rect x="14" y="14" width="6.5" height="6.5" rx="1.2" />
+              </svg>
+              <span class="truncate">Review</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            data-nav="routes"
+            class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors text-left"
+          >
+            <span class="flex items-center gap-2.5 min-w-0">
+              <!-- Route sliders icon -->
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <circle cx="7" cy="7" r="2.2" />
+                <path stroke-linecap="round" d="M9.2 7H20M4 17h10.8" />
+                <circle cx="17" cy="17" r="2.2" />
+              </svg>
+              <span class="truncate">Review Added Routes</span>
+            </span>
+            <span class="ml-2 px-1.5 py-0.5 text-[11px] font-medium rounded-full bg-slate-100 text-slate-600 tabular-nums">12</span>
+          </button>
+
+          <button
+            type="button"
+            data-nav="reports"
+            class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors text-left"
+          >
+            <span class="flex items-center gap-2.5 min-w-0">
+              <!-- Warning triangle icon -->
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5L3.5 19.5h17L12 4.5z" />
+                <path stroke-linecap="round" d="M12 10v4.5M12 17.2h.01" />
+              </svg>
+              <span class="truncate">Problem Reports</span>
+            </span>
+            <span class="ml-2 px-1.5 py-0.5 text-[11px] font-medium rounded-full bg-slate-100 text-slate-600 tabular-nums">7</span>
+          </button>
+
+          <button
+            type="button"
+            data-nav="fares"
+            class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors text-left"
+          >
+            <span class="flex items-center gap-2.5 min-w-0">
+              <!-- Banknote / Fares icon -->
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="6.5" width="18" height="11" rx="2" />
+                <circle cx="12" cy="12" r="2.2" />
+                <path stroke-linecap="round" d="M6.5 12h.01M17.5 12h.01" />
+              </svg>
+              <span class="truncate">Recent Rider Fares</span>
+            </span>
+            <span class="ml-2 px-1.5 py-0.5 text-[11px] font-medium rounded-full bg-slate-100 text-slate-600 tabular-nums">4</span>
+          </button>
+
+          <button
+            type="button"
+            data-nav="bus-stop"
+            class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors text-left"
+          >
+            <span class="flex items-center gap-2.5 min-w-0">
+              <!-- Map pin icon -->
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.2" />
+              </svg>
+              <span class="truncate">Add a Bus Stop</span>
+            </span>
+          </button>
+
+          <!-- Active default item: Analytics -->
+          <button
+            type="button"
+            data-nav="analytics"
+            aria-current="page"
+            class="nav-item active w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] font-semibold bg-brand-50 text-brand-700 transition-colors text-left"
+          >
+            <span class="flex items-center gap-2.5 min-w-0">
+              <!-- Bar chart icon -->
+              <svg class="w-4 h-4 text-brand-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" d="M6 20V11M12 20V5M18 20v-6" />
+              </svg>
+              <span class="truncate">Analytics</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Profile Section -->
+      <div class="p-3 border-t border-slate-100">
+        <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl hover:bg-slate-50 transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 font-semibold text-xs flex items-center justify-center shrink-0">
+              AD
+            </div>
+            <div class="min-w-0 leading-tight">
+              <p class="text-[13px] font-semibold text-slate-900 truncate">Admin</p>
+              <p class="text-[11px] text-slate-400 truncate">Administrator</p>
+            </div>
+          </div>
+          <button
+            id="sign-out-btn"
+            type="button"
+            title="Sign out"
+            aria-label="Sign out"
+            class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 w-full flex flex-col overflow-x-clip">
+      <!-- Top Breadcrumb & Utility Bar -->
+      <header class="h-14 shrink-0 bg-white border-b border-slate-200/80 px-4 sm:px-7 flex items-center justify-between gap-2 sticky top-0 z-20">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <!-- Mobile / Compact Drawer Toggle Button -->
+          <button
+            id="open-sidebar-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="sidebar"
+            class="lg:hidden inline-flex items-center justify-center p-2 -ml-1 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
+            aria-label="Toggle navigation menu"
+          >
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <!-- Breadcrumb -->
+          <nav class="flex items-center gap-1.5 text-[13px] min-w-0 overflow-x-auto no-scrollbar" aria-label="Breadcrumb">
+            <span class="text-slate-400 hover:text-slate-600 cursor-pointer transition-colors shrink-0" data-breadcrumb="Review">Review</span>
+            <svg class="w-3.5 h-3.5 text-slate-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+            <span class="text-slate-400 hover:text-slate-600 cursor-pointer transition-colors shrink-0" data-breadcrumb="Analytics">Analytics</span>
+            <svg class="w-3.5 h-3.5 text-slate-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+            <span id="breadcrumb-active" class="font-medium text-slate-800 shrink-0">Overview</span>
+          </nav>
+        </div>
+
+        <!-- Right Notification Bell & AD Badge -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button
+            id="notifications-btn"
+            type="button"
+            aria-label="Notifications"
+            class="relative w-8 h-8 rounded-full bg-slate-100/80 hover:bg-slate-200/70 text-slate-600 flex items-center justify-center transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0h6z" />
+            </svg>
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-600 absolute top-1.5 right-2"></span>
+          </button>
+          <div
+            class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 font-semibold text-xs flex items-center justify-center select-none"
+            title="Admin (Administrator)"
+          >
+            AD
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 px-4 sm:px-7 py-6 w-full max-w-[1380px] mx-auto overflow-x-clip">
+        <!-- Page Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="min-w-0">
+            <h1 class="text-2xl sm:text-[26px] font-bold tracking-tight text-slate-900">
+              Platform overview
+            </h1>
+            <p class="mt-1 text-[13.5px] text-slate-500">
+              See how commuters search, contribute and report over the last 30 days.
+            </p>
+          </div>
+          <div class="flex items-center shrink-0">
+            <button
+              id="export-report-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-brand-700 hover:bg-brand-800 active:scale-[0.99] text-white text-[13px] font-medium shadow-sm transition-all cursor-pointer whitespace-nowrap"
+            >
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+              </svg>
+              <span>Export report</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Sub-Bar: Pill Tabs & Date Range Pill -->
+        <div class="mt-5 mb-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3 w-full">
+          <div id="filter-tabs" role="tablist" aria-label="Analytics Filter Views" class="flex items-center gap-1.5 flex-wrap max-w-full">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-tab="overview"
+              class="filter-tab px-4 py-1.5 rounded-full text-[13px] font-medium bg-brand-700 text-white shadow-xs transition-all cursor-pointer shrink-0"
+            >
+              Overview
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab="searches"
+              class="filter-tab px-4 py-1.5 rounded-full text-[13px] font-medium bg-white text-slate-600 border border-slate-200/80 hover:border-slate-300 hover:text-slate-900 transition-all cursor-pointer shrink-0"
+            >
+              Searches
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab="contributions"
+              class="filter-tab px-4 py-1.5 rounded-full text-[13px] font-medium bg-white text-slate-600 border border-slate-200/80 hover:border-slate-300 hover:text-slate-900 transition-all cursor-pointer shrink-0"
+            >
+              Contributions
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab="reports"
+              class="filter-tab px-4 py-1.5 rounded-full text-[13px] font-medium bg-white text-slate-600 border border-slate-200/80 hover:border-slate-300 hover:text-slate-900 transition-all cursor-pointer shrink-0"
+            >
+              Reports
+            </button>
+          </div>
+
+          <!-- Date Range Pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 text-[12.5px] self-start md:self-auto shrink-0">
+            <span class="font-medium text-slate-800 whitespace-nowrap">Last 30 days</span>
+            <span class="text-slate-400 whitespace-nowrap">26 Oct – 24 Nov</span>
+          </div>
+        </div>
+
+        <!-- Contextual Sub-Summary Strip (appears when a specific tab other than Overview is chosen) -->
+        <div
+          id="tab-summary-banner"
+          class="hidden mb-5 px-4 py-3 rounded-xl bg-brand-50/80 border border-brand-200/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[13px]"
+        >
+          <div id="tab-summary-text" class="text-brand-800 font-medium"></div>
+          <button
+            id="reset-tab-btn"
+            type="button"
+            class="text-xs font-semibold text-brand-700 hover:text-brand-900 underline underline-offset-2 self-start sm:self-auto shrink-0"
+          >
+            Show full overview
+          </button>
+        </div>
+
+        <!-- 2x2 Analytics Grid -->
+        <section aria-label="Analytics Charts Grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 w-full">
+          <!-- 1. Search activity card (Top-Left, 7 cols on lg for balanced proportions) -->
+          <article
+            id="card-searches"
+            class="analytics-card min-w-0 lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between overflow-visible"
+          >
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h2 class="text-[15px] font-semibold text-slate-900">Search activity</h2>
+              <span class="text-xs text-slate-400 font-normal shrink-0">Searches per day</span>
+            </div>
+
+            <!-- Line Chart Container -->
+            <div id="search-chart-wrapper" class="relative w-full min-w-0 h-[215px] select-none overflow-visible">
+              <canvas id="search-activity-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+
+              <!-- Floating Dark Tooltip -->
+              <div
+                id="search-tooltip"
+                class="pointer-events-none absolute z-10 px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-[11.5px] font-medium shadow-md whitespace-nowrap transition-all duration-150 ease-out"
+                style="left: 72%; top: 44%;"
+              >
+                <span id="search-tooltip-date">24 Nov</span>
+                <span class="text-slate-400 mx-1">·</span>
+                <span id="search-tooltip-value" class="font-semibold tabular-nums">732 searches</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Reports by type card (Top-Right, 5 cols on lg) -->
+          <article
+            id="card-reports"
+            class="analytics-card min-w-0 lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between"
+          >
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-[15px] font-semibold text-slate-900">Reports by type</h2>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-6 my-auto py-1 min-w-0">
+              <!-- Donut Ring Chart -->
+              <div class="relative w-[136px] h-[136px] shrink-0 flex items-center justify-center">
+                <svg id="donut-svg" viewBox="0 0 140 140" class="w-full h-full -rotate-90" aria-label="Reports by type donut chart">
+                  <!-- Segments rendered via JS -->
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
+                  <span id="donut-center-value" class="text-[22px] font-bold text-slate-900 leading-none tabular-nums">29</span>
+                  <span id="donut-center-label" class="text-[11.5px] text-slate-400 mt-1">reports</span>
+                </div>
+              </div>
+
+              <!-- Legend List -->
+              <ul id="reports-legend" class="flex-1 min-w-0 w-full space-y-2.5 text-[13px]">
+                <!-- Populated dynamically via JS -->
+              </ul>
+            </div>
+
+            <p class="mt-4 pt-2 text-[12px] text-slate-400">
+              Most common issue: wrong fare listed (38% of 29 reports).
+            </p>
+          </article>
+
+          <!-- 3. Contributions per week card (Bottom-Left, 7 cols on lg) -->
+          <article
+            id="card-contributions"
+            class="analytics-card min-w-0 lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between overflow-visible"
+          >
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <h2 class="text-[15px] font-semibold text-slate-900">Contributions per week</h2>
+
+              <!-- Inline Legend -->
+              <div class="flex items-center gap-4 text-[12px] text-slate-500 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span class="w-2 h-2 rounded-full bg-brand-700 shrink-0"></span>
+                  <span>Routes</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span class="w-2 h-2 rounded-full bg-[#7CCFD0] shrink-0"></span>
+                  <span>Fare confirmations</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span class="w-2 h-2 rounded-full bg-[#DCEEF0] shrink-0"></span>
+                  <span>Bus stops</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Stacked Bar Chart -->
+            <div id="contributions-chart-wrapper" class="relative w-full min-w-0 h-[215px] select-none overflow-visible">
+              <canvas id="contributions-canvas" class="w-full h-full block cursor-pointer"></canvas>
+
+              <!-- Floating Tooltip for Stacked Bars -->
+              <div
+                id="contributions-tooltip"
+                class="pointer-events-none hidden z-10 px-3 py-2 rounded-lg bg-slate-900 text-white text-[11.5px] shadow-md whitespace-nowrap transition-all duration-150"
+              ></div>
+            </div>
+          </article>
+
+          <!-- 4. Top search areas card (Bottom-Right, 5 cols on lg) -->
+          <article
+            id="card-areas"
+            class="analytics-card min-w-0 lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between"
+          >
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h2 class="text-[15px] font-semibold text-slate-900">Top search areas</h2>
+            </div>
+
+            <div id="top-areas-list" class="space-y-3.5 my-auto">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </article>
+        </section>
+
+        <!-- Clean Compact Footer Bar with Admin Profile Summary -->
+        <footer class="mt-6 pt-4 border-t border-slate-200/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[12px] text-slate-400">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-100 text-brand-700 font-semibold text-[10px] shrink-0">
+              AD
+            </span>
+            <span class="truncate">
+              Signed in as <strong class="font-medium text-slate-600">Admin</strong> (Administrator)
+            </span>
+          </div>
+          <span class="shrink-0">Move Naija · Last 30 days (26 Oct – 24 Nov)</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // Dataset Configuration (Last 30 days: 26 Oct – 24 Nov)
+      // =========================================================================
+      const SEARCH_SERIES = [
+        { label: '26 Oct', searches: 530 },
+        { label: '27 Oct', searches: 575 },
+        { label: '28 Oct', searches: 615 },
+        { label: '29 Oct', searches: 590 },
+        { label: '30 Oct', searches: 520 },
+        { label: '31 Oct', searches: 465 },
+        { label: '1 Nov', searches: 450 },
+        { label: '2 Nov', searches: 585 },
+        { label: '3 Nov', searches: 630 },
+        { label: '4 Nov', searches: 675 },
+        { label: '5 Nov', searches: 655 },
+        { label: '6 Nov', searches: 610 },
+        { label: '7 Nov', searches: 495 },
+        { label: '8 Nov', searches: 485 },
+        { label: '9 Nov', searches: 635 },
+        { label: '10 Nov', searches: 695 },
+        { label: '11 Nov', searches: 745 },
+        { label: '12 Nov', searches: 725 },
+        { label: '13 Nov', searches: 660 },
+        { label: '14 Nov', searches: 535 },
+        { label: '15 Nov', searches: 515 },
+        { label: '16 Nov', searches: 675 },
+        { label: '17 Nov', searches: 720 },
+        { label: '18 Nov', searches: 765 },
+        { label: '19 Nov', searches: 800 },
+        { label: '20 Nov', searches: 730 },
+        { label: '21 Nov', searches: 575 },
+        { label: '22 Nov', searches: 550 },
+        { label: '23 Nov', searches: 715 },
+        { label: '24 Nov', searches: 732 } // Highlighted default index (last index)
+      ];
+
+      // X-axis tick labels matching the dashboard layout
+      const X_AXIS_LABELS = new Set([
+        '26 Oct', '30 Oct', '3 Nov', '7 Nov', '11 Nov', '15 Nov', '19 Nov', '24 Nov'
+      ]);
+
+      const REPORT_TYPES = [
+        { id: 'fare', label: 'Wrong fare listed', percent: 38, count: 11, color: '#0F766E' },
+        { id: 'stop', label: 'Missing stop', percent: 24, count: 7, color: '#2BA6A4' },
+        { id: 'route', label: 'Route no longer runs', percent: 20, count: 6, color: '#84D2D2' },
+        { id: 'other', label: 'Other', percent: 18, count: 5, color: '#DCECEE' }
+      ];
+
+      const WEEKLY_CONTRIBUTIONS = [
+        { week: '26 Oct – 1 Nov', routes: 39, fares: 24, stops: 15, total: 78 },
+        { week: '2 – 8 Nov', routes: 43, fares: 26, stops: 15, total: 84 },
+        { week: '9 – 15 Nov', routes: 48, fares: 28, stops: 15, total: 91 },
+        { week: '16 – 24 Nov', routes: 47, fares: 27, stops: 15, total: 89 }
+      ];
+
+      const TOP_SEARCH_AREAS = [
+        { area: 'Ikeja', count: 3420 },
+        { area: 'Yaba', count: 2980 },
+        { area: 'Oshodi', count: 2615 },
+        { area: 'Ikorodu', count: 2204 },
+        { area: 'Lekki Phase 1', count: 1873 }
+      ];
+
+      const TAB_SUMMARIES = {
+        searches: 'Showing search activity and top commuter search corridors across Lagos (26 Oct – 24 Nov). Peak daily search reached 800 on 19 Nov.',
+        contributions: 'Commuters submitted 342 total contributions across 4 weekly windows, led by new & updated routes.',
+        reports: '29 issue reports logged over the last 30 days. Wrong fare listings account for 38% of all reports.'
+      };
+
+      // =========================================================================
+      // Application State
+      // =========================================================================
+      const state = {
+        activeTab: 'overview',
+        selectedSearchIndex: SEARCH_SERIES.length - 1, // Default: 24 Nov · 732 searches
+        hoveredSearchIndex: null,
+        hoveredWeekIndex: null,
+        highlightedReportId: null
+      };
+
+      // =========================================================================
+      // Toast Helper (replaces native alert)
+      // =========================================================================
+      let toastTimeout = null;
+      function showToast(message) {
+        const banner = document.getElementById('toast-banner');
+        const msgEl = document.getElementById('toast-message');
+        if (!banner || !msgEl) return;
+
+        msgEl.textContent = message;
+        banner.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        banner.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          banner.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+          banner.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      // =========================================================================
+      // Sidebar & Mobile Drawer Interactions
+      // =========================================================================
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openSidebarBtn = document.getElementById('open-sidebar-btn');
+      const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+
+      function openMobileSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+        openSidebarBtn?.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+        openSidebarBtn?.setAttribute('aria-expanded', 'false');
+      }
+
+      openSidebarBtn?.addEventListener('click', () => {
+        const isClosed = sidebar.classList.contains('-translate-x-full');
+        if (isClosed) {
+          openMobileSidebar();
+        } else {
+          closeMobileSidebar();
+        }
+      });
+      closeSidebarBtn?.addEventListener('click', closeMobileSidebar);
+      backdrop?.addEventListener('click', closeMobileSidebar);
+
+      // Sidebar nav active switching
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          navItems.forEach((item) => {
+            item.classList.remove('active', 'bg-brand-50', 'text-brand-700', 'font-semibold');
+            item.classList.add('text-slate-600', 'font-medium');
+            item.removeAttribute('aria-current');
+            const icon = item.querySelector('svg');
+            if (icon) {
+              icon.classList.remove('text-brand-600');
+              icon.classList.add('text-slate-400');
+            }
+          });
+
+          btn.classList.add('active', 'bg-brand-50', 'text-brand-700', 'font-semibold');
+          btn.classList.remove('text-slate-600', 'font-medium');
+          btn.setAttribute('aria-current', 'page');
+          const activeIcon = btn.querySelector('svg');
+          if (activeIcon) {
+            activeIcon.classList.add('text-brand-600');
+            activeIcon.classList.remove('text-slate-400');
+          }
+
+          const label = btn.querySelector('span:last-child')?.textContent?.trim() || 'Analytics';
+          const breadcrumbActive = document.getElementById('breadcrumb-active');
+          if (breadcrumbActive) breadcrumbActive.textContent = label;
+
+          closeMobileSidebar();
+          if (label !== 'Analytics') {
+            showToast(`Viewing ${label} workspace`);
+          }
+        });
+      });
+
+      document.getElementById('notifications-btn')?.addEventListener('click', () => {
+        showToast('7 open problem reports and 12 pending routes need review');
+      });
+
+      document.getElementById('sign-out-btn')?.addEventListener('click', () => {
+        showToast('Session locked for Admin');
+      });
+
+      // =========================================================================
+      // Filter Tabs ("Overview", "Searches", "Contributions", "Reports")
+      // =========================================================================
+      const tabButtons = document.querySelectorAll('.filter-tab');
+      const summaryBanner = document.getElementById('tab-summary-banner');
+      const summaryText = document.getElementById('tab-summary-text');
+      const resetTabBtn = document.getElementById('reset-tab-btn');
+
+      const cardSearches = document.getElementById('card-searches');
+      const cardReports = document.getElementById('card-reports');
+      const cardContributions = document.getElementById('card-contributions');
+      const cardAreas = document.getElementById('card-areas');
+
+      function applyFilterTab(tabName) {
+        state.activeTab = tabName;
+
+        tabButtons.forEach((btn) => {
+          const isSelected = btn.dataset.tab === tabName;
+          btn.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) {
+            btn.className =
+              'filter-tab px-4 py-1.5 rounded-full text-[13px] font-medium bg-brand-700 text-white shadow-xs transition-all cursor-pointer';
+          } else {
+            btn.className =
+              'filter-tab px-4 py-1.5 rounded-full text-[13px] font-medium bg-white text-slate-600 border border-slate-200/80 hover:border-slate-300 hover:text-slate-900 transition-all cursor-pointer';
+          }
+        });
+
+        const allCards = [cardSearches, cardReports, cardContributions, cardAreas];
+        allCards.forEach((c) => c?.classList.remove('card-focused', 'card-dimmed'));
+
+        if (tabName === 'overview') {
+          summaryBanner?.classList.add('hidden');
+        } else {
+          summaryBanner?.classList.remove('hidden');
+          if (summaryText) summaryText.textContent = TAB_SUMMARIES[tabName] || '';
+
+          if (tabName === 'searches') {
+            cardSearches?.classList.add('card-focused');
+            cardAreas?.classList.add('card-focused');
+            cardReports?.classList.add('card-dimmed');
+            cardContributions?.classList.add('card-dimmed');
+          } else if (tabName === 'contributions') {
+            cardContributions?.classList.add('card-focused');
+            cardSearches?.classList.add('card-dimmed');
+            cardReports?.classList.add('card-dimmed');
+            cardAreas?.classList.add('card-dimmed');
+          } else if (tabName === 'reports') {
+            cardReports?.classList.add('card-focused');
+            cardSearches?.classList.add('card-dimmed');
+            cardContributions?.classList.add('card-dimmed');
+            cardAreas?.classList.add('card-dimmed');
+          }
+        }
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyFilterTab(btn.dataset.tab || 'overview');
+        });
+      });
+
+      resetTabBtn?.addEventListener('click', () => applyFilterTab('overview'));
+
+      // =========================================================================
+      // CSV Export Handler
+      // =========================================================================
+      document.getElementById('export-report-btn')?.addEventListener('click', () => {
+        try {
+          const lines = [
+            'Move Naija Platform Overview Report (26 Oct - 24 Nov)',
+            '',
+            'Section,Metric / Category,Value',
+            ...SEARCH_SERIES.map((d) => `Daily Search Activity,${d.label},${d.searches}`),
+            ...REPORT_TYPES.map((r) => `Reports by Type,${r.label},${r.percent}% (${r.count} reports)`),
+            ...WEEKLY_CONTRIBUTIONS.map(
+              (w) => `Contributions per Week,${w.week},Total ${w.total} (Routes: ${w.routes} | Fares: ${w.fares} | Stops: ${w.stops})`
+            ),
+            ...TOP_SEARCH_AREAS.map((a) => `Top Search Areas,${a.area},${a.count}`)
+          ];
+
+          const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.setAttribute('href', url);
+          link.setAttribute('download', 'move-naija-overview-26oct-24nov.csv');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+
+          showToast('Exported move-naija-overview-26oct-24nov.csv');
+        } catch (err) {
+          showToast('Unable to export CSV in this browser environment');
+        }
+      });
+
+      // =========================================================================
+      // Chart 1: Interactive Search Activity Line Chart (Canvas + Floating Tooltip)
+      // =========================================================================
+      const searchCanvas = document.getElementById('search-activity-canvas');
+      const searchWrapper = document.getElementById('search-chart-wrapper');
+      const searchTooltip = document.getElementById('search-tooltip');
+      const searchTooltipDate = document.getElementById('search-tooltip-date');
+      const searchTooltipValue = document.getElementById('search-tooltip-value');
+
+      let searchPointCoords = [];
+
+      function renderSearchActivityChart() {
+        if (!searchCanvas || !searchWrapper) return;
+
+        const rect = searchWrapper.getBoundingClientRect();
+        const width = Math.max(260, rect.width);
+        const height = Math.max(180, rect.height);
+        const dpr = window.devicePixelRatio || 1;
+
+        searchCanvas.width = Math.round(width * dpr);
+        searchCanvas.height = Math.round(height * dpr);
+
+        const ctx = searchCanvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const padLeft = 36;
+        const padRight = 14;
+        const padTop = 14;
+        const padBottom = 28;
+
+        const plotW = width - padLeft - padRight;
+        const plotH = height - padTop - padBottom;
+
+        const yMin = 0;
+        const yMax = 800;
+        const yTicks = [0, 200, 400, 600, 800];
+
+        // Horizontal subtle gridlines & Y-axis labels
+        ctx.font = '11px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        yTicks.forEach((tick) => {
+          const ratio = (tick - yMin) / (yMax - yMin);
+          const y = padTop + plotH - ratio * plotH;
+
+          ctx.beginPath();
+          ctx.moveTo(padLeft, y);
+          ctx.lineTo(padLeft + plotW, y);
+          ctx.strokeStyle = tick === 0 ? '#E2E8F0' : '#F1F5F9';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.fillStyle = '#94A3B8';
+          ctx.fillText(String(tick), padLeft - 8, y);
+        });
+
+        // Compute point coordinates
+        const n = SEARCH_SERIES.length;
+        searchPointCoords = SEARCH_SERIES.map((item, idx) => {
+          const x = padLeft + (n === 1 ? plotW / 2 : (idx / (n - 1)) * plotW);
+          const clampedVal = Math.max(yMin, Math.min(yMax, item.searches));
+          const y = padTop + plotH - ((clampedVal - yMin) / (yMax - yMin)) * plotH;
+          return { x, y, index: idx, ...item };
+        });
+
+        // X-axis date ticks
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#94A3B8';
+        searchPointCoords.forEach((pt) => {
+          if (X_AXIS_LABELS.has(pt.label)) {
+            ctx.fillText(pt.label, pt.x, padTop + plotH + 8);
+          }
+        });
+
+        // Subtle gradient area fill under line
+        const areaGrad = ctx.createLinearGradient(0, padTop, 0, padTop + plotH);
+        areaGrad.addColorStop(0, 'rgba(20, 184, 166, 0.22)');
+        areaGrad.addColorStop(1, 'rgba(153, 246, 228, 0.03)');
+
+        ctx.beginPath();
+        searchPointCoords.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.lineTo(searchPointCoords[searchPointCoords.length - 1].x, padTop + plotH);
+        ctx.lineTo(searchPointCoords[0].x, padTop + plotH);
+        ctx.closePath();
+        ctx.fillStyle = areaGrad;
+        ctx.fill();
+
+        // Main Teal Line
+        ctx.beginPath();
+        searchPointCoords.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.strokeStyle = '#0D9488';
+        ctx.lineWidth = 2;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        // Active / Highlighted Point (hovered if hovering, otherwise default selected)
+        const activeIdx =
+          state.hoveredSearchIndex !== null ? state.hoveredSearchIndex : state.selectedSearchIndex;
+        const activePt = searchPointCoords[activeIdx];
+
+        if (activePt) {
+          // Subtle vertical guide line when hovering
+          if (state.hoveredSearchIndex !== null) {
+            ctx.save();
+            ctx.setLineDash([3, 3]);
+            ctx.beginPath();
+            ctx.moveTo(activePt.x, padTop);
+            ctx.lineTo(activePt.x, padTop + plotH);
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Outer halo
+          ctx.beginPath();
+          ctx.arc(activePt.x, activePt.y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(13, 148, 136, 0.18)';
+          ctx.fill();
+
+          // White ring + teal dot
+          ctx.beginPath();
+          ctx.arc(activePt.x, activePt.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = '#0F766E';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.stroke();
+
+          // Update floating dark tooltip position and text
+          if (searchTooltip && searchTooltipDate && searchTooltipValue) {
+            searchTooltipDate.textContent = activePt.label;
+            searchTooltipValue.textContent = `${activePt.searches.toLocaleString()} searches`;
+
+            const tipWidth = searchTooltip.offsetWidth || 135;
+            const tipHeight = searchTooltip.offsetHeight || 28;
+
+            // Position tooltip to the left of rightmost points, or centered above
+            let leftPx = activePt.x - tipWidth / 2;
+            if (activePt.x > width - tipWidth * 0.75) {
+              leftPx = activePt.x - tipWidth - 12;
+            }
+            leftPx = Math.max(padLeft, Math.min(width - tipWidth - 6, leftPx));
+
+            let topPx = activePt.y - tipHeight - 10;
+            if (topPx < 4) {
+              topPx = activePt.y + 10;
+            }
+
+            searchTooltip.style.left = `${Math.round(leftPx)}px`;
+            searchTooltip.style.top = `${Math.round(topPx)}px`;
+          }
+        }
+
+        ctx.restore();
+      }
+
+      function findClosestSearchPoint(clientX) {
+        if (!searchCanvas || !searchPointCoords.length) return null;
+        const rect = searchCanvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        let closest = searchPointCoords[0];
+        let minDist = Math.abs(x - closest.x);
+
+        for (let i = 1; i < searchPointCoords.length; i++) {
+          const d = Math.abs(x - searchPointCoords[i].x);
+          if (d < minDist) {
+            minDist = d;
+            closest = searchPointCoords[i];
+          }
+        }
+        return closest.index;
+      }
+
+      searchCanvas?.addEventListener('mousemove', (e) => {
+        const idx = findClosestSearchPoint(e.clientX);
+        if (idx !== null && idx !== state.hoveredSearchIndex) {
+          state.hoveredSearchIndex = idx;
+          renderSearchActivityChart();
+        }
+      });
+
+      searchCanvas?.addEventListener('mouseleave', () => {
+        if (state.hoveredSearchIndex !== null) {
+          state.hoveredSearchIndex = null;
+          renderSearchActivityChart();
+        }
+      });
+
+      searchCanvas?.addEventListener('click', (e) => {
+        const idx = findClosestSearchPoint(e.clientX);
+        if (idx !== null) {
+          state.selectedSearchIndex = idx;
+          state.hoveredSearchIndex = idx;
+          renderSearchActivityChart();
+        }
+      });
+
+      searchCanvas?.addEventListener(
+        'touchmove',
+        (e) => {
+          if (e.touches.length > 0) {
+            const idx = findClosestSearchPoint(e.touches[0].clientX);
+            if (idx !== null) {
+              state.hoveredSearchIndex = idx;
+              state.selectedSearchIndex = idx;
+              renderSearchActivityChart();
+            }
+          }
+        },
+        { passive: true }
+      );
+
+      // =========================================================================
+      // Chart 2: Donut Ring Chart ("Reports by type")
+      // =========================================================================
+      const donutSvg = document.getElementById('donut-svg');
+      const reportsLegend = document.getElementById('reports-legend');
+      const donutCenterValue = document.getElementById('donut-center-value');
+      const donutCenterLabel = document.getElementById('donut-center-label');
+
+      function renderDonutChart() {
+        if (!donutSvg || !reportsLegend) return;
+
+        const cx = 70;
+        const cy = 70;
+        const radius = 52;
+        const strokeWidth = 15;
+        const circumference = 2 * Math.PI * radius;
+
+        donutSvg.innerHTML = '';
+        reportsLegend.innerHTML = '';
+
+        let accumulatedPercent = 0;
+
+        REPORT_TYPES.forEach((item) => {
+          const segmentLength = (item.percent / 100) * circumference;
+          const dashOffset = -(accumulatedPercent / 100) * circumference;
+
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', String(cx));
+          circle.setAttribute('cy', String(cy));
+          circle.setAttribute('r', String(radius));
+          circle.setAttribute('fill', 'none');
+          circle.setAttribute('stroke', item.color);
+          circle.setAttribute('stroke-width', String(strokeWidth));
+          circle.setAttribute('stroke-dasharray', `${segmentLength} ${circumference}`);
+          circle.setAttribute('stroke-dashoffset', String(dashOffset));
+          circle.classList.add('cursor-pointer', 'transition-opacity', 'duration-150');
+          circle.dataset.reportId = item.id;
+
+          if (state.highlightedReportId && state.highlightedReportId !== item.id) {
+            circle.style.opacity = '0.35';
+          }
+
+          circle.addEventListener('mouseenter', () => {
+            state.highlightedReportId = item.id;
+            updateDonutHighlight();
+          });
+          circle.addEventListener('mouseleave', () => {
+            state.highlightedReportId = null;
+            updateDonutHighlight();
+          });
+
+          donutSvg.appendChild(circle);
+          accumulatedPercent += item.percent;
+
+          // Legend row
+          const li = document.createElement('li');
+          li.className =
+            'flex items-center justify-between gap-3 px-1.5 py-0.5 rounded-md cursor-pointer transition-colors hover:bg-slate-50';
+          li.dataset.reportId = item.id;
+
+          li.innerHTML = `
+            <span class="flex items-center gap-2 text-slate-600 leading-snug">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${item.color};"></span>
+              <span>${item.label}</span>
+            </span>
+            <span class="font-semibold text-slate-900 tabular-nums shrink-0">${item.percent}%</span>
+          `;
+
+          li.addEventListener('mouseenter', () => {
+            state.highlightedReportId = item.id;
+            updateDonutHighlight();
+          });
+          li.addEventListener('mouseleave', () => {
+            state.highlightedReportId = null;
+            updateDonutHighlight();
+          });
+
+          reportsLegend.appendChild(li);
+        });
+      }
+
+      function updateDonutHighlight() {
+        const activeItem = REPORT_TYPES.find((r) => r.id === state.highlightedReportId);
+
+        if (donutCenterValue && donutCenterLabel) {
+          if (activeItem) {
+            donutCenterValue.textContent = `${activeItem.percent}%`;
+            donutCenterLabel.textContent = `${activeItem.count} reports`;
+          } else {
+            donutCenterValue.textContent = '29';
+            donutCenterLabel.textContent = 'reports';
+          }
+        }
+
+        donutSvg?.querySelectorAll('circle').forEach((c) => {
+          if (!state.highlightedReportId) {
+            c.style.opacity = '1';
+          } else {
+            c.style.opacity = c.dataset.reportId === state.highlightedReportId ? '1' : '0.32';
+          }
+        });
+
+        reportsLegend?.querySelectorAll('li').forEach((li) => {
+          if (!state.highlightedReportId) {
+            li.classList.remove('opacity-45', 'bg-slate-50');
+          } else if (li.dataset.reportId === state.highlightedReportId) {
+            li.classList.remove('opacity-45');
+            li.classList.add('bg-slate-50');
+          } else {
+            li.classList.add('opacity-45');
+            li.classList.remove('bg-slate-50');
+          }
+        });
+      }
+
+      // =========================================================================
+      // Chart 3: Stacked Vertical Bar Chart ("Contributions per week")
+      // =========================================================================
+      const contribCanvas = document.getElementById('contributions-canvas');
+      const contribWrapper = document.getElementById('contributions-chart-wrapper');
+      const contribTooltip = document.getElementById('contributions-tooltip');
+
+      let barHitboxes = [];
+
+      function renderContributionsChart() {
+        if (!contribCanvas || !contribWrapper) return;
+
+        const rect = contribWrapper.getBoundingClientRect();
+        const width = Math.max(260, rect.width);
+        const height = Math.max(180, rect.height);
+        const dpr = window.devicePixelRatio || 1;
+
+        contribCanvas.width = Math.round(width * dpr);
+        contribCanvas.height = Math.round(height * dpr);
+
+        const ctx = contribCanvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const padLeft = 34;
+        const padRight = 14;
+        const padTop = 24;
+        const padBottom = 28;
+
+        const plotW = width - padLeft - padRight;
+        const plotH = height - padTop - padBottom;
+
+        const yMin = 0;
+        const yMax = 100;
+        const yTicks = [0, 25, 50, 75, 100];
+
+        ctx.font = '11px Inter, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        yTicks.forEach((tick) => {
+          const y = padTop + plotH - ((tick - yMin) / (yMax - yMin)) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, y);
+          ctx.lineTo(padLeft + plotW, y);
+          ctx.strokeStyle = tick === 0 ? '#E2E8F0' : '#F1F5F9';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.fillStyle = '#94A3B8';
+          ctx.fillText(String(tick), padLeft - 8, y);
+        });
+
+        const count = WEEKLY_CONTRIBUTIONS.length;
+        const slotWidth = plotW / count;
+        const barWidth = Math.min(48, Math.max(28, slotWidth * 0.34));
+        barHitboxes = [];
+
+        WEEKLY_CONTRIBUTIONS.forEach((item, idx) => {
+          const centerX = padLeft + slotWidth * idx + slotWidth / 2;
+          const barX = centerX - barWidth / 2;
+          const isHovered = state.hoveredWeekIndex === idx;
+          const dimmed = state.hoveredWeekIndex !== null && !isHovered;
+
+          const routesH = (item.routes / yMax) * plotH;
+          const faresH = (item.fares / yMax) * plotH;
+          const stopsH = (item.stops / yMax) * plotH;
+          const totalH = routesH + faresH + stopsH;
+
+          const baseY = padTop + plotH;
+
+          ctx.save();
+          if (dimmed) ctx.globalAlpha = 0.45;
+
+          // Bottom segment: Routes (#0F766E)
+          const rY = baseY - routesH;
+          ctx.fillStyle = '#0F766E';
+          ctx.beginPath();
+          ctx.roundRect(barX, rY, barWidth, routesH, [0, 0, 2, 2]);
+          ctx.fill();
+
+          // Middle segment: Fare confirmations (#7CCFD0)
+          const fY = rY - faresH;
+          ctx.fillStyle = '#7CCFD0';
+          ctx.fillRect(barX, fY, barWidth, faresH);
+
+          // Top segment: Bus stops (#DCEEF0) with subtle rounded top corners
+          const sY = fY - stopsH;
+          ctx.fillStyle = '#DCEEF0';
+          ctx.beginPath();
+          ctx.roundRect(barX, sY, barWidth, stopsH, [3, 3, 0, 0]);
+          ctx.fill();
+
+          // Total count label above bar
+          ctx.font = '600 11.5px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillStyle = isHovered ? '#0F766E' : '#1E293B';
+          ctx.fillText(String(item.total), centerX, baseY - totalH - 5);
+
+          // X-axis weekly label
+          ctx.font = '11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillStyle = isHovered ? '#0F766E' : '#94A3B8';
+          ctx.fillText(item.week, centerX, baseY + 8);
+
+          ctx.restore();
+
+          barHitboxes.push({
+            index: idx,
+            x: barX - 8,
+            y: padTop,
+            w: barWidth + 16,
+            h: plotH + 24,
+            centerX,
+            topY: baseY - totalH,
+            data: item
+          });
+        });
+
+        ctx.restore();
+      }
+
+      contribCanvas?.addEventListener('mousemove', (e) => {
+        if (!contribCanvas || !contribTooltip) return;
+        const rect = contribCanvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+
+        const hit = barHitboxes.find((b) => mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h);
+        const nextIdx = hit ? hit.index : null;
+
+        if (nextIdx !== state.hoveredWeekIndex) {
+          state.hoveredWeekIndex = nextIdx;
+          renderContributionsChart();
+        }
+
+        if (hit) {
+          const d = hit.data;
+          contribTooltip.innerHTML = `
+            <div class="font-semibold text-white mb-1">${d.week} · ${d.total} total</div>
+            <div class="flex items-center justify-between gap-4 text-slate-300">
+              <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>Routes</span>
+              <span class="font-medium text-white tabular-nums">${d.routes}</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 text-slate-300">
+              <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#7CCFD0]"></span>Fare confirmations</span>
+              <span class="font-medium text-white tabular-nums">${d.fares}</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 text-slate-300">
+              <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#DCEEF0]"></span>Bus stops</span>
+              <span class="font-medium text-white tabular-nums">${d.stops}</span>
+            </div>
+          `;
+          contribTooltip.classList.remove('hidden');
+
+          const tipW = contribTooltip.offsetWidth || 165;
+          const tipH = contribTooltip.offsetHeight || 82;
+          let left = hit.centerX - tipW / 2;
+          left = Math.max(8, Math.min(rect.width - tipW - 8, left));
+          let top = hit.topY - tipH - 8;
+          if (top < 4) top = 8;
+
+          contribTooltip.style.left = `${Math.round(left)}px`;
+          contribTooltip.style.top = `${Math.round(top)}px`;
+        } else {
+          contribTooltip.classList.add('hidden');
+        }
+      });
+
+      contribCanvas?.addEventListener('mouseleave', () => {
+        if (state.hoveredWeekIndex !== null) {
+          state.hoveredWeekIndex = null;
+          renderContributionsChart();
+        }
+        contribTooltip?.classList.add('hidden');
+      });
+
+      // =========================================================================
+      // Chart 4: Horizontal Progress Bars ("Top search areas")
+      // =========================================================================
+      const topAreasList = document.getElementById('top-areas-list');
+
+      function renderTopSearchAreas() {
+        if (!topAreasList) return;
+        const maxCount = Math.max(...TOP_SEARCH_AREAS.map((a) => a.count), 1);
+
+        topAreasList.innerHTML = TOP_SEARCH_AREAS.map((item) => {
+          const pct = Math.round((item.count / maxCount) * 100);
+          return `
+            <div class="group">
+              <div class="flex items-center justify-between text-[13px] mb-1.5">
+                <span class="font-medium text-slate-700 group-hover:text-brand-700 transition-colors">${item.area}</span>
+                <span class="text-slate-500 tabular-nums font-normal">${item.count.toLocaleString()}</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                <div
+                  class="area-progress-fill h-full rounded-full bg-[#199A96] group-hover:bg-brand-700"
+                  style="width: 0%;"
+                  data-target-width="${pct}%"
+                ></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Trigger smooth width fill on next animation frame
+        requestAnimationFrame(() => {
+          topAreasList.querySelectorAll('.area-progress-fill').forEach((bar) => {
+            bar.style.width = bar.dataset.targetWidth || '0%';
+          });
+        });
+      }
+
+      // =========================================================================
+      // Resize & Initialization
+      // =========================================================================
+      function handleResize() {
+        if (window.innerWidth >= 1024) {
+          closeMobileSidebar();
+        }
+        renderSearchActivityChart();
+        renderContributionsChart();
+      }
+
+      window.addEventListener('resize', handleResize);
+
+      // Ensure initial drawer state is closed below lg
+      if (window.innerWidth < 1024) {
+        closeMobileSidebar();
+      }
+
+      // Initial render
+      renderSearchActivityChart();
+      renderDonutChart();
+      renderContributionsChart();
+      renderTopSearchAreas();
+    })();
+  </script>
+</body>
+</html>

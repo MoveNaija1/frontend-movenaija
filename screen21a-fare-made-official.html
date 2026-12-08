@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Move Naija — Recent Rider Fares</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F7F9FA;
+      --bg-surface: #FFFFFF;
+      --border-color: #E5E7EB;
+      --border-subtle: #EDF1F3;
+      --text-primary: #111827;
+      --text-secondary: #6B7280;
+      --text-muted: #9CA3AF;
+
+      --brand-teal: #0F7678;
+      --brand-teal-hover: #0B5E60;
+      --brand-teal-light: #E6F3F3;
+
+      --alert-bg: #EEF6FD;
+      --alert-border: #C5DFF8;
+      --alert-text: #1B5E9E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 248px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      padding: 2px 10px 24px;
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #374151;
+      font-weight: 500;
+      font-size: 13.5px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: #F3F4F6;
+    }
+
+    .nav-item.active {
+      background-color: var(--brand-teal-light);
+      color: var(--brand-teal);
+      font-weight: 600;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .multiline-label {
+      line-height: 1.25;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-neutral {
+      background-color: #F3F4F6;
+      color: #6B7280;
+    }
+
+    .badge-active {
+      background-color: var(--brand-teal);
+      color: #FFFFFF;
+    }
+
+    .sidebar-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 8px 4px;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #DCEEEF;
+      color: var(--brand-teal);
+      font-weight: 600;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-name {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .user-role {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logout-btn:hover {
+      background-color: #F3F4F6;
+      color: var(--text-primary);
+    }
+
+    /* Main Wrapper */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 60px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .crumb-muted {
+      color: var(--text-muted);
+    }
+
+    .crumb-sep {
+      color: var(--text-muted);
+    }
+
+    .crumb-current {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: #4B5563;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .icon-circle-btn:hover {
+      background-color: #F9FAFB;
+    }
+
+    /* Page Content */
+    .content {
+      padding: 32px 36px;
+      max-width: 1240px;
+      width: 100%;
+    }
+
+    .page-header h1 {
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .page-header p {
+      margin-top: 4px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Alert Banner */
+    .alert-banner {
+      margin-top: 22px;
+      background-color: var(--alert-bg);
+      border: 1px solid var(--alert-border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .alert-banner.hidden {
+      display: none;
+    }
+
+    .alert-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .alert-icon {
+      width: 19px;
+      height: 19px;
+      color: var(--alert-text);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .alert-text strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--alert-text);
+    }
+
+    .alert-text p {
+      font-size: 13px;
+      color: #266BB0;
+      margin-top: 1px;
+    }
+
+    .alert-close {
+      background: none;
+      border: none;
+      color: var(--alert-text);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 4px;
+      opacity: 0.75;
+    }
+
+    .alert-close:hover {
+      opacity: 1;
+    }
+
+    /* Filter Pills & Search */
+    .controls-bar {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: #4B5563;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      background-color: #F9FAFB;
+    }
+
+    .pill.active {
+      background-color: var(--brand-teal);
+      border-color: var(--brand-teal);
+      color: #FFFFFF;
+    }
+
+    .search-box {
+      position: relative;
+      width: 280px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--bg-surface);
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-box input:focus {
+      border-color: var(--brand-teal);
+    }
+
+    /* Table Card */
+    .table-card {
+      margin-top: 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    .fares-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .fares-table thead th {
+      background-color: #F4F6F8;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .fares-table tbody td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+      font-size: 13.5px;
+    }
+
+    .fares-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .fares-table tbody tr:hover {
+      background-color: #FAFCFC;
+    }
+
+    .route-title {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .route-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Vehicle Badges */
+    .vehicle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .vehicle-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .vehicle-brt {
+      background-color: #EBF5FF;
+      color: #2563EB;
+    }
+    .vehicle-brt .vehicle-dot {
+      background-color: #3B82F6;
+    }
+
+    .vehicle-danfo {
+      background-color: #FEF7E6;
+      color: #B45309;
+    }
+    .vehicle-danfo .vehicle-dot {
+      background-color: #F59E0B;
+    }
+
+    .vehicle-keke {
+      background-color: #F3EEFE;
+      color: #6D28D9;
+    }
+    .vehicle-keke .vehicle-dot {
+      background-color: #8B5CF6;
+    }
+
+    .official-fare {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .reported-fare {
+      color: var(--brand-teal);
+      font-weight: 600;
+    }
+
+    .confirmations,
+    .flagged-time {
+      color: #374151;
+    }
+
+    .review-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .review-btn:hover {
+      border-color: var(--brand-teal);
+      color: var(--brand-teal);
+      background-color: var(--brand-teal-light);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-overlay[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 460px;
+      padding: 22px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .modal-body {
+      font-size: 13.5px;
+      color: #374151;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      background: var(--brand-teal);
+      color: #FFFFFF;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-teal-hover);
+    }
+
+    @media (max-width: 900px) {
+      .app-layout {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .content, .topbar {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-logo">
+          <!-- Inline SVG Logo for Move Naija -->
+          <svg class="brand-svg" viewBox="0 0 280 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Move Naija Logo">
+            <defs>
+              <mask id="pinCutoutMask">
+                <!-- Solid white reveals, black cuts out transparently -->
+                <rect width="280" height="112" fill="white" />
+                <!-- Bus body silhouette -->
+                <rect x="21" y="16" width="44" height="44" rx="8" fill="black" />
+                <!-- Left & right side mirrors -->
+                <rect x="14.5" y="28" width="5" height="9" rx="2" fill="black" />
+                <rect x="66.5" y="28" width="5" height="9" rx="2" fill="black" />
+                <!-- Left & right wheels -->
+                <rect x="25" y="58" width="7" height="6" rx="2.5" fill="black" />
+                <rect x="54" y="58" width="7" height="6" rx="2.5" fill="black" />
+                <!-- Curved road swoosh across lower pin -->
+                <path d="M22 85C34 73 53 67 74 66L71 70C53 72 37 78 26 89Z" fill="black" />
+              </mask>
+
+              <mask id="busDetailsMask">
+                <rect width="280" height="112" fill="white" />
+                <!-- Destination sign -->
+                <rect x="34" y="20" width="18" height="2.5" rx="1.25" fill="black" />
+                <!-- Windshield -->
+                <rect x="25" y="25" width="36" height="19" rx="3.5" fill="black" />
+                <!-- Headlights -->
+                <circle cx="29" cy="52" r="3.2" fill="black" />
+                <circle cx="57" cy="52" r="3.2" fill="black" />
+              </mask>
+            </defs>
+
+            <!-- Map Pin Shape with Bus Cutout -->
+            <g mask="url(#pinCutoutMask)">
+              <path d="M43 2C20.356 2 2 20.356 2 43C2 64.5 24.5 87.2 41.2 104.2C42.2 105.2 43.8 105.2 44.8 104.2C61.5 87.2 84 64.5 84 43C84 20.356 65.644 2 43 2Z" fill="#0F7678" />
+            </g>
+
+            <!-- Bus Front Face Details inside the Cutout -->
+            <g mask="url(#busDetailsMask)">
+              <rect x="21" y="16" width="44" height="44" rx="8" fill="#0F7678" />
+            </g>
+
+            <!-- Speed Lines -->
+            <rect x="101" y="66" width="30" height="5.5" rx="2.75" fill="#0F7678" />
+            <rect x="85" y="76" width="44" height="5.5" rx="2.75" fill="#0F7678" />
+            <rect x="103" y="86" width="24" height="5.5" rx="2.75" fill="#0F7678" />
+
+            <!-- Wordmark: Move / Naija -->
+            <g transform="skewX(-11)">
+              <text x="106" y="51" fill="#0F7678" font-family="'Inter', sans-serif" font-weight="900" font-size="47" letter-spacing="-1.5">Move</text>
+              <text x="148" y="96" fill="#0F7678" font-family="'Inter', sans-serif" font-weight="900" font-size="47" letter-spacing="-1.5">Naija</text>
+            </g>
+          </svg>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item">
+            <span class="nav-left">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+              <span>Review</span>
+            </span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-left">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="6" cy="6" r="2.5" />
+                <circle cx="18" cy="18" r="2.5" />
+                <path d="M8.5 6h5a3.5 3.5 0 0 1 0 7h-3a3.5 3.5 0 0 0 0 7h5" />
+              </svg>
+              <span class="multiline-label">Review Added<br />Routes</span>
+            </span>
+            <span class="badge badge-neutral">12</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-left">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span>Problem Reports</span>
+            </span>
+            <span class="badge badge-neutral">7</span>
+          </a>
+
+          <a href="#" class="nav-item active">
+            <span class="nav-left">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="6" width="20" height="12" rx="2" />
+                <circle cx="12" cy="12" r="2.5" />
+                <path d="M6 12h.01M18 12h.01" />
+              </svg>
+              <span>Recent Rider Fares</span>
+            </span>
+            <span class="badge badge-active" id="sidebarFareCount">3</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-left">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2" />
+              </svg>
+              <span>Add a Bus Stop</span>
+            </span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-left">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <line x1="8" y1="16" x2="8" y2="11" />
+                <line x1="12" y1="16" x2="12" y2="8" />
+                <line x1="16" y1="16" x2="16" y2="13" />
+              </svg>
+              <span>Analytics</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">AD</div>
+          <div class="user-info">
+            <div class="user-name">Admin</div>
+            <div class="user-role">Administrator</div>
+          </div>
+        </div>
+        <button class="logout-btn" title="Log out" aria-label="Log out">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="breadcrumbs">
+          <span class="crumb-muted">Review</span>
+          <span class="crumb-sep">&rsaquo;</span>
+          <span class="crumb-current">Recent Rider Fares</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-circle-btn" aria-label="Notifications">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+          </button>
+          <div class="avatar">AD</div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="content">
+        <div class="page-header">
+          <h1>Recent Rider Fares</h1>
+          <p>Fares flagged by recent rider submissions that need your attention.</p>
+        </div>
+
+        <!-- Dismissible Feedback Banner -->
+        <div class="alert-banner" id="feedbackBanner">
+          <div class="alert-left">
+            <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <div class="alert-text">
+              <strong id="alertTitle">Fare signal cleared</strong>
+              <p id="alertMessage">The flagged fare for Maryland to Ikeja was cleared. The official fare stays at &#8358;250.</p>
+            </div>
+          </div>
+          <button class="alert-close" id="closeBannerBtn" aria-label="Dismiss notification">&times;</button>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="controls-bar">
+          <div class="filter-pills" role="tablist">
+            <button class="pill active" data-filter="flagged" id="tabFlagged">Flagged (3)</button>
+            <button class="pill" data-filter="official" id="tabOfficial">Made official</button>
+            <button class="pill" data-filter="cleared" id="tabCleared">Cleared</button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search routes" />
+          </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-card">
+          <table class="fares-table">
+            <thead>
+              <tr>
+                <th>Route</th>
+                <th>Vehicle</th>
+                <th>Official fare</th>
+                <th>Reported fare</th>
+                <th>Confirmations</th>
+                <th>Flagged</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="faresTableBody"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Review Modal -->
+  <div class="modal-overlay" id="reviewModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalRouteTitle">Review Fare Signal</h2>
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="clearSignalBtn">Clear Signal (Keep Official)</button>
+        <button class="btn-primary" id="approveFareBtn">Make Reported Fare Official</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fareRecords = [
+      {
+        id: 1,
+        route: "Oshodi to CMS (Marina)",
+        subtitle: "BRT · 1 ride segment",
+        vehicle: "BRT",
+        vehicleClass: "vehicle-brt",
+        officialFare: 400,
+        reportedFare: 450,
+        confirmations: "3 commuters",
+        flagged: "5 hrs ago",
+        status: "flagged"
+      },
+      {
+        id: 2,
+        route: "Ikorodu to Mile 12",
+        subtitle: "Danfo · 1 ride segment",
+        vehicle: "Danfo",
+        vehicleClass: "vehicle-danfo",
+        officialFare: 600,
+        reportedFare: 700,
+        confirmations: "4 commuters",
+        flagged: "Yesterday",
+        status: "flagged"
+      },
+      {
+        id: 3,
+        route: "Mile 12 to Ketu",
+        subtitle: "Keke · 1 ride segment",
+        vehicle: "Keke",
+        vehicleClass: "vehicle-keke",
+        officialFare: 200,
+        reportedFare: 300,
+        confirmations: "3 commuters",
+        flagged: "2 days ago",
+        status: "flagged"
+      },
+      {
+        id: 4,
+        route: "Maryland to Ikeja",
+        subtitle: "Danfo · 1 ride segment",
+        vehicle: "Danfo",
+        vehicleClass: "vehicle-danfo",
+        officialFare: 250,
+        reportedFare: 300,
+        confirmations: "2 commuters",
+        flagged: "3 days ago",
+        status: "cleared"
+      }
+    ];
+
+    let currentFilter = "flagged";
+    let searchQuery = "";
+    let selectedRecordId = null;
+
+    const tableBody = document.getElementById("faresTableBody");
+    const searchInput = document.getElementById("searchInput");
+    const filterPills = document.querySelectorAll(".pill");
+    const feedbackBanner = document.getElementById("feedbackBanner");
+    const closeBannerBtn = document.getElementById("closeBannerBtn");
+    const alertTitle = document.getElementById("alertTitle");
+    const alertMessage = document.getElementById("alertMessage");
+    const sidebarFareCount = document.getElementById("sidebarFareCount");
+    const tabFlagged = document.getElementById("tabFlagged");
+
+    const reviewModal = document.getElementById("reviewModal");
+    const modalRouteTitle = document.getElementById("modalRouteTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const clearSignalBtn = document.getElementById("clearSignalBtn");
+    const approveFareBtn = document.getElementById("approveFareBtn");
+
+    function updateCounts() {
+      const flaggedCount = fareRecords.filter(r => r.status === "flagged").length;
+      sidebarFareCount.textContent = flaggedCount;
+      tabFlagged.textContent = `Flagged (${flaggedCount})`;
+    }
+
+    function renderTable() {
+      const filtered = fareRecords.filter(record => {
+        const matchesStatus = record.status === currentFilter;
+        const matchesSearch =
+          record.route.toLowerCase().includes(searchQuery) ||
+          record.vehicle.toLowerCase().includes(searchQuery);
+        return matchesStatus && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="empty-state">No routes found in this view.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tableBody.innerHTML = filtered
+        .map(
+          record => `
+          <tr>
+            <td>
+              <div class="route-title">${record.route}</div>
+              <div class="route-sub">${record.subtitle}</div>
+            </td>
+            <td>
+              <span class="vehicle-pill ${record.vehicleClass}">
+                <span class="vehicle-dot"></span>
+                ${record.vehicle}
+              </span>
+            </td>
+            <td class="official-fare">&#8358;${record.officialFare}</td>
+            <td class="reported-fare">&#8358;${record.reportedFare}</td>
+            <td class="confirmations">${record.confirmations}</td>
+            <td class="flagged-time">${record.flagged}</td>
+            <td style="text-align: right;">
+              <button class="review-btn" onclick="openReviewModal(${record.id})">Review</button>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function openReviewModal(id) {
+      const record = fareRecords.find(r => r.id === id);
+      if (!record) return;
+
+      selectedRecordId = id;
+      modalRouteTitle.textContent = record.route;
+      modalBody.innerHTML = `
+        <p><strong>Vehicle Type:</strong> ${record.vehicle}</p>
+        <p><strong>Current Official Fare:</strong> &#8358;${record.officialFare}</p>
+        <p><strong>Reported Commuter Fare:</strong> &#8358;${record.reportedFare} (${record.confirmations})</p>
+      `;
+      reviewModal.hidden = false;
+    }
+
+    function closeReviewModal() {
+      reviewModal.hidden = true;
+      selectedRecordId = null;
+    }
+
+    function showFeedback(title, message) {
+      alertTitle.textContent = title;
+      alertMessage.innerHTML = message;
+      feedbackBanner.classList.remove("hidden");
+    }
+
+    filterPills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        filterPills.forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentFilter = pill.dataset.filter;
+        renderTable();
+      });
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderTable();
+    });
+
+    closeBannerBtn.addEventListener("click", () => {
+      feedbackBanner.classList.add("hidden");
+    });
+
+    closeModalBtn.addEventListener("click", closeReviewModal);
+
+    reviewModal.addEventListener("click", e => {
+      if (e.target === reviewModal) closeReviewModal();
+    });
+
+    clearSignalBtn.addEventListener("click", () => {
+      const record = fareRecords.find(r => r.id === selectedRecordId);
+      if (!record) return;
+
+      record.status = "cleared";
+      updateCounts();
+      renderTable();
+      showFeedback(
+        "Fare signal cleared",
+        `The flagged fare for ${record.route} was cleared. The official fare stays at &#8358;${record.officialFare}.`
+      );
+      closeReviewModal();
+    });
+
+    approveFareBtn.addEventListener("click", () => {
+      const record = fareRecords.find(r => r.id === selectedRecordId);
+      if (!record) return;
+
+      record.officialFare = record.reportedFare;
+      record.status = "official";
+      updateCounts();
+      renderTable();
+      showFeedback(
+        "Official fare updated",
+        `The official fare for ${record.route} is now &#8358;${record.officialFare}.`
+      );
+      closeReviewModal();
+    });
+
+    updateCounts();
+    renderTable();
+  </script>
+</body>
+</html>
