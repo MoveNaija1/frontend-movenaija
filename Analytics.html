@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoveNaija | Analytics</title>
+
+    <link rel="stylesheet" href="Analytics.css">
+</head>
+
+<body>
+
+    <div class="admin-dashboard">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-top">
+
+                <div class="sidebar-brand">
+                    <img src="assets/New logo teal 1.svg"
+                         alt="MoveNaija logo"
+                         class="sidebar-logo">
+                </div>
+
+                <button class="sidebar-toggle"
+                        type="button"
+                        aria-label="Collapse sidebar">
+                    <span class="toggle-icon">☰</span>
+                </button>
+
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-navigation">
+
+                <a href="AdminDashboard.html" class="sidebar-link">
+                    <img src="assets/dash.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Review</span>
+                </a>
+
+                <a href="ReviewAddedRoutes.html" class="sidebar-link">
+                    <img src="assets/route.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Review Added Routes</span>
+                    <span class="sidebar-count pending-routes-count">0</span>
+                </a>
+
+                <a href="ProblemReports.html" class="sidebar-link">
+                    <img src="assets/alert.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Problem Reports</span>
+                    <span class="sidebar-count problem-reports-count">0</span>
+                </a>
+
+                <a href="recent-rider-fares.html" class="sidebar-link">
+                    <img src="assets/cash (1).svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Recent Rider Fares</span>
+                    <span class="sidebar-count fare-signals-count">0</span>
+                </a>
+
+                <a href="AddBusStop.html" class="sidebar-link">
+                    <img src="assets/pin.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Add a Bus Stop</span>
+                </a>
+
+                <a href="Analytics.html" class="sidebar-link active">
+                    <img src="assets/chart (1).svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Analytics</span>
+                </a>
+
+            </nav>
+
+            <!-- Admin profile -->
+            <div class="sidebar-profile">
+
+                <div class="admin-avatar">AD</div>
+
+                <div class="admin-profile-details">
+                    <span class="admin-name">Admin</span>
+                    <span class="admin-role">Administrator</span>
+                </div>
+
+                <button class="logout-button"
+                        type="button"
+                        aria-label="Log out">
+                    ⇥
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main area -->
+        <main class="dashboard-main">
+
+            <!-- Top bar -->
+            <header class="dashboard-topbar">
+
+                <div class="topbar-page-label">
+                    <span>Review</span>
+                    <span class="breadcrumb-divider">›</span>
+                    <span class="breadcrumb-current">Analytics</span>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="notification-button"
+                            type="button"
+                            aria-label="Notifications">
+                        <img src="assets/bell.svg"
+                             alt=""
+                             class="notification-icon">
+                    </button>
+
+                    <button class="topbar-avatar"
+                            type="button"
+                            aria-label="Admin profile">
+                        AD
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- Analytics content -->
+            <section class="dashboard-content analytics-content">
+
+
+                <!-- Page heading -->
+                <div class="analytics-heading-row">
+
+                    <div class="dashboard-heading">
+                        <h1>Analytics</h1>
+                        <p>
+                            Track platform activity, contributions and reports across MoveNaija.
+                        </p>
+                    </div>
+
+                    <button class="export-report-button" type="button">
+                        Export report
+                    </button>
+
+                </div>
+
+
+                <!-- Analytics toolbar -->
+                <div class="analytics-toolbar">
+
+                    <div class="date-filter-group">
+
+                        <button class="date-filter-button"
+                                type="button"
+                                data-period="7">
+                            Last 7 days
+                        </button>
+
+                        <button class="date-filter-button active"
+                                type="button"
+                                data-period="30">
+                            Last 30 days
+                        </button>
+
+                        <button class="date-filter-button"
+                                type="button"
+                                data-period="90">
+                            Last 90 days
+                        </button>
+
+                    </div>
+
+                    <span class="last-updated">
+                        Data updated today
+                    </span>
+
+                </div>
+
+
+                <!-- Overview cards -->
+                <div class="analytics-grid">
+
+
+                    <!-- Route searches -->
+                    <article class="analytics-card">
+
+                        <span class="analytics-card-label">
+                            Route searches
+                        </span>
+
+                        <h2 class="metric-value"
+                            data-metric="route-searches">
+                            --
+                        </h2>
+
+                        <div class="metric-footer">
+                            <span class="metric-change"
+                                  data-change="route-searches">
+                                --
+                            </span>
+
+                            <span class="metric-comparison">
+                                vs previous 30 days
+                            </span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Active commuters -->
+                    <article class="analytics-card">
+
+                        <span class="analytics-card-label">
+                            Active commuters
+                        </span>
+
+                        <h2 class="metric-value"
+                            data-metric="active-commuters">
+                            --
+                        </h2>
+
+                        <div class="metric-footer">
+                            <span class="metric-change"
+                                  data-change="active-commuters">
+                                --
+                            </span>
+
+                            <span class="metric-comparison">
+                                vs previous 30 days
+                            </span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Contributions -->
+                    <article class="analytics-card">
+
+                        <span class="analytics-card-label">
+                            Contributions
+                        </span>
+
+                        <h2 class="metric-value"
+                            data-metric="contributions">
+                            --
+                        </h2>
+
+                        <div class="metric-footer">
+                            <span class="metric-change"
+                                  data-change="contributions">
+                                --
+                            </span>
+
+                            <span class="metric-comparison">
+                                vs previous 30 days
+                            </span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Problem reports -->
+                    <article class="analytics-card">
+
+                        <span class="analytics-card-label">
+                            Problem reports
+                        </span>
+
+                        <h2 class="metric-value"
+                            data-metric="problem-reports">
+                            --
+                        </h2>
+
+                        <div class="metric-footer">
+                            <span class="metric-change"
+                                  data-change="problem-reports">
+                                --
+                            </span>
+
+                            <span class="metric-comparison">
+                                vs previous 30 days
+                            </span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Lower analytics section -->
+                <div class="analytics-details-grid">
+
+
+                    <!-- Most used routes -->
+                    <section class="analytics-panel most-used-routes-panel">
+
+                        <div class="panel-header">
+
+                            <h2>Most used routes</h2>
+
+                            <button class="view-charts-button"
+                                    type="button">
+                                View all charts <span>›</span>
+                            </button>
+
+                        </div>
+
+
+                        <div class="analytics-table-wrapper">
+
+                            <table class="analytics-routes-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Route</th>
+                                        <th>Vehicle</th>
+                                        <th>Searches</th>
+                                        <th>Share of searches</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody class="analytics-routes-body">
+
+                                    <tr class="analytics-empty-row">
+                                        <td colspan="4">
+                                            Analytics data will appear here.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Needs attention -->
+                    <section class="analytics-panel needs-attention-panel">
+
+                        <div class="panel-header">
+                            <h2>Needs attention</h2>
+                        </div>
+
+                        <p class="attention-description">
+                            Items waiting for an admin decision.
+                        </p>
+
+
+                        <!-- Routes awaiting review -->
+                        <a href="ReviewAddedRoutes.html"
+                           class="attention-item">
+
+                            <div class="attention-item-details">
+                                <h3>Routes awaiting review</h3>
+                                <p>Submitted by commuters</p>
+                            </div>
+
+                            <span class="attention-count pending-routes-count">
+                                0
+                            </span>
+
+                            <span class="attention-arrow">›</span>
+
+                        </a>
+
+
+                        <!-- Open problem reports -->
+                        <a href="ProblemReports.html"
+                           class="attention-item">
+
+                            <div class="attention-item-details">
+                                <h3>Open problem reports</h3>
+                                <p>Reported by commuters</p>
+                            </div>
+
+                            <span class="attention-count problem-reports-count">
+                                0
+                            </span>
+
+                            <span class="attention-arrow">›</span>
+
+                        </a>
+
+
+                        <!-- Fare signals flagged -->
+                        <a href="RecentRiderFares.html"
+                           class="attention-item">
+
+                            <div class="attention-item-details">
+                                <h3>Fare signals flagged</h3>
+                                <p>Recent rider fares</p>
+                            </div>
+
+                            <span class="attention-count fare-signals-count">
+                                0
+                            </span>
+
+                            <span class="attention-arrow">›</span>
+
+                        </a>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="Analytics.js" defer></script>
+
+</body>
+</html>
