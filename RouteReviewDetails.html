@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoveNaija | Route Review Details</title>
+
+    <!-- Shared dashboard styling -->
+    <link rel="stylesheet" href="AdminDashboard.css">
+
+    <!-- This page's styling -->
+    <link rel="stylesheet" href="RouteReviewDetails.css">
+</head>
+
+<body>
+
+    <div class="admin-dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-top">
+
+                <div class="sidebar-brand">
+                    <img src="assets/New logo teal 1.svg"
+                         alt="MoveNaija logo"
+                         class="sidebar-logo">
+                </div>
+
+                <button class="sidebar-toggle"
+                        type="button"
+                        aria-label="Collapse sidebar">
+                    <span class="toggle-icon">✕</span>
+                </button>
+
+            </div>
+
+            <!-- SIDEBAR NAVIGATION -->
+            <nav class="sidebar-navigation">
+
+                <a href="AdminDashboard.html" class="sidebar-link">
+                    <img src="assets/dash.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Review</span>
+                </a>
+
+                <a href="ReviewAddedRoutes.html" class="sidebar-link active">
+                    <img src="assets/route.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Review Added Routes</span>
+                    <span class="sidebar-count">12</span>
+                </a>
+
+                <a href="ProblemReports.html" class="sidebar-link">
+                    <img src="assets/alert.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Problem Reports</span>
+                    <span class="sidebar-count">7</span>
+                </a>
+
+                <a href="RecentRiderFares.html" class="sidebar-link">
+                    <img src="assets/cash (1).svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Recent Rider Fares</span>
+                    <span class="sidebar-count">4</span>
+                </a>
+
+                <a href="AddBusStop.html" class="sidebar-link">
+                    <img src="assets/pin.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Add a Bus Stop</span>
+                </a>
+
+                <a href="AdminAnalytics.html" class="sidebar-link">
+                    <img src="assets/chart (1).svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Analytics</span>
+                </a>
+
+            </nav>
+
+            <!-- ADMIN PROFILE -->
+            <div class="sidebar-profile">
+
+                <div class="admin-avatar">AD</div>
+
+                <div class="admin-profile-details">
+                    <span class="admin-name">Admin</span>
+                    <span class="admin-role">Administrator</span>
+                </div>
+
+                <button class="logout-button"
+                        type="button"
+                        aria-label="Log out">
+                    ⇥
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- TOPBAR -->
+            <header class="dashboard-topbar">
+
+                <div class="route-breadcrumbs">
+
+                    <a href="AdminDashboard.html">Review</a>
+
+                    <span>›</span>
+
+                    <a href="ReviewAddedRoutes.html">Review Added Routes</a>
+
+                    <span>›</span>
+
+                    <span class="current-breadcrumb">
+                        Yaba to Ikeja City Mall
+                    </span>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="notification-button"
+                            type="button"
+                            aria-label="Notifications">
+
+                        <img src="assets/bell.svg"
+                             alt=""
+                             class="notification-icon">
+
+                    </button>
+
+                    <button class="topbar-avatar"
+                            type="button"
+                            aria-label="Admin profile">
+                        AD
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+            <section class="dashboard-content route-details-content">
+
+                <!-- PAGE HEADING -->
+                <div class="route-details-heading">
+
+                    <div>
+                        <h1>Yaba to Ikeja City Mall</h1>
+
+                        <p>
+                            Submitted by Commuter #4821, 2 hours ago
+                        </p>
+                    </div>
+
+                    <span class="pending-review-badge">
+                        Pending review
+                    </span>
+
+                </div>
+
+
+                <!-- DETAILS GRID -->
+                <div class="route-details-grid">
+
+                    <!-- LEFT COLUMN -->
+                    <div class="route-details-left">
+
+                        <!-- JOURNEY SUMMARY -->
+                        <article class="details-card journey-card">
+
+                            <h2>Journey summary</h2>
+
+                            <div class="summary-list">
+
+                                <div class="summary-row">
+                                    <span class="summary-label">From</span>
+                                    <span class="summary-value">
+                                        Yaba (Tejuosho Market)
+                                    </span>
+                                </div>
+
+                                <div class="summary-row">
+                                    <span class="summary-label">To</span>
+                                    <span class="summary-value">
+                                        Ikeja City Mall (Alausa)
+                                    </span>
+                                </div>
+
+                                <div class="summary-row">
+                                    <span class="summary-label">Total fare</span>
+                                    <span class="summary-value">₦650</span>
+                                </div>
+
+                                <div class="summary-row">
+                                    <span class="summary-label">Estimated time</span>
+                                    <span class="summary-value">1 hr 20 min</span>
+                                </div>
+
+                                <div class="summary-row">
+                                    <span class="summary-label">Ride segments</span>
+                                    <span class="summary-value">2</span>
+                                </div>
+
+                                <div class="summary-row">
+                                    <span class="summary-label">Submitted</span>
+                                    <span class="summary-value">
+                                        22 Nov 2026, 9:14 AM
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <!-- RIDE SEGMENTS -->
+                        <article class="details-card ride-segments-card">
+
+                            <h2>Ride segments</h2>
+
+                            <!-- SEGMENT 1 -->
+                            <div class="ride-segment">
+
+                                <div class="segment-number">1</div>
+
+                                <div class="segment-details">
+
+                                    <div class="segment-heading">
+
+                                        <div class="segment-route">
+                                            <span class="vehicle-tag danfo">
+                                                Danfo
+                                            </span>
+
+                                            <strong>
+                                                Yaba (Tejuosho) → Oshodi
+                                            </strong>
+                                        </div>
+
+                                        <span class="segment-fare">₦350</span>
+
+                                    </div>
+
+                                    <p class="segment-description">
+                                        35 min · 6 stops · Board at Tejuosho Bus Stop,
+                                        drop at Oshodi Under Bridge
+                                    </p>
+
+                                    <p class="segment-stops">
+                                        Tejuosho · Sabo · Onipanu · Palmgrove ·
+                                        Obanikoro · Oshodi
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="segment-divider"></div>
+
+
+                            <!-- SEGMENT 2 -->
+                            <div class="ride-segment">
+
+                                <div class="segment-number">2</div>
+
+                                <div class="segment-details">
+
+                                    <div class="segment-heading">
+
+                                        <div class="segment-route">
+                                            <span class="vehicle-tag brt">
+                                                BRT
+                                            </span>
+
+                                            <strong>
+                                                Oshodi → Ikeja City Mall
+                                            </strong>
+                                        </div>
+
+                                        <span class="segment-fare">₦300</span>
+
+                                    </div>
+
+                                    <p class="segment-description">
+                                        45 min · 5 stops · Board at Oshodi BRT Terminal,
+                                        drop at Ikeja City Mall
+                                    </p>
+
+                                    <p class="segment-stops">
+                                        Oshodi · Mushin · Ladipo · Ikeja Under Bridge ·
+                                        Ikeja City Mall
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- RIGHT COLUMN -->
+                    <div class="route-details-right">
+
+                        <!-- REVIEW STATUS -->
+                        <article class="details-card review-status-card">
+
+                            <h2>Review status</h2>
+
+                            <div class="status-list">
+
+                                <div class="status-row">
+                                    <span class="status-label">Status</span>
+                                    <span class="status-value">
+                                        Pending review
+                                    </span>
+                                </div>
+
+                                <div class="status-row">
+                                    <span class="status-label">Checked by</span>
+                                    <span class="status-value">
+                                        Not checked yet
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <a href="VerifyRoute.html" class="start-verification-button">
+                                Start verification
+                            </a>
+
+                            <a href="ReviewAddedRoutes.html"
+                               class="back-to-list-button">
+                                <span>←</span> Back to list
+                            </a>
+
+                        </article>
+
+
+                        <!-- COMMUTER NOTE -->
+                        <article class="details-card commuter-note-card">
+
+                            <h2>Commuter note</h2>
+
+                            <p>
+                                The danfo from Tejuosho is quicker in the morning.
+                                Board at the stop opposite the market.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="RouteReviewDetails.js" defer></script>
+
+</body>
+</html>

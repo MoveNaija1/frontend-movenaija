@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Move Naija - Find Your Way Around Lagos</title>
+
+    <link rel="stylesheet" href="screen6.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">◉</span>
+
+            <span class="logo-text">
+                Move<br>Naija
+            </span>
+        </div>
+
+        <div class="nav-links">
+            <a href="screen5.html">Find a route</a>
+            <a href="#">Add a route</a>
+            <a href="#">Saved routes</a>
+        </div>
+
+        <div class="account-actions">
+
+    <button class="login-button" id="loginButton">
+        Log in
+    </button>
+
+    <button class="signup-button" id="signupButton">
+        Sign up
+    </button>
+
+    <button class="account-button" id="accountButton">
+        My Account ▼
+    </button>
+
+    <div class="account-dropdown" id="accountDropdown">
+
+        <div class="account-info">
+            <strong>Your Account</strong>
+            <p>Move Naija user</p>
+        </div>
+
+        <hr>
+
+        <button>My Routes</button>
+        <button>Admin Dashboard</button>
+        <button id="logoutButton">Log Out</button>
+
+    </div>
+
+</div>
+
+    </nav>
+
+
+    <!-- Main -->
+    <main class="home-container">
+
+        <!-- Login notice -->
+        <div class="login-notice" id="loginNotice">
+
+            <span class="notice-icon">✓</span>
+
+            <div>
+                <strong>You have been logged out</strong>
+
+                <p>
+                    Sign in again to save your journeys.
+                </p>
+            </div>
+
+            <button id="closeNotice" aria-label="Close">
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- Hero -->
+        <section class="hero">
+
+            <h1>
+                Find your way around Lagos by
+                <br>
+                public transport
+            </h1>
+
+            <p class="hero-text">
+                Search routes, fares and transfers confirmed by commuters like you.
+            </p>
+
+
+            <!-- Route search -->
+            <div class="route-search">
+
+                <!-- From -->
+                <button class="route-field" id="fromField">
+
+                    <span class="field-label">
+                        From
+                    </span>
+
+                    <strong>
+                        Choose starting point
+                    </strong>
+
+                </button>
+
+
+                <!-- Swap -->
+                <button
+                    class="swap-button"
+                    id="swapButton"
+                    aria-label="Swap locations"
+                >
+                    ⇄
+                </button>
+
+
+                <!-- To -->
+                <button class="route-field" id="toField">
+
+                    <span class="field-label">
+                        To
+                    </span>
+
+                    <strong>
+                        Choose destination
+                    </strong>
+
+                </button>
+
+
+                <!-- Search -->
+                <button
+                    class="search-button"
+                    id="searchRoutes"
+                >
+                    Search Routes
+                </button>
+
+            </div>
+
+
+            <!-- Information cards -->
+            <div class="info-cards">
+
+                <div class="info-card">
+
+                    <h2>Real routes</h2>
+
+                    <p>
+                        Get route details, stops and transfers
+                        shared by people who use them.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h2>Fares and transfers</h2>
+
+                    <p>
+                        See estimated fares, journey time and
+                        where to change on your route.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h2>Save your journeys</h2>
+
+                    <p>
+                        Sign in to keep the routes you use
+                        most and find them quickly.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<!-- Logout confirmation modal -->
+<div class="logout-modal" id="logoutModal">
+
+    <div class="logout-box">
+
+        <h2>Log out of MoveNaija?</h2>
+
+        <p>Are you sure you want to log out of your account?</p>
+
+        <div class="logout-actions">
+
+            <button id="cancelLogout">Cancel</button>
+
+            <button id="confirmLogout">Log Out</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <script src="screen6.js"></script>
+
+</body>
+
+</html>

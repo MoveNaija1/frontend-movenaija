@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoveNaija | Login Prompt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="SavedLoginPrompt.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+
+    <a href="#" class="logo">
+        <img src="assets/New logo teal 1.svg" alt="MoveNaija logo">
+    </a>
+
+    <!-- DESKTOP NAVIGATION -->
+    <nav class="desktop-nav">
+        <a href="#">Find a route</a>
+        <a href="#">Add a route</a>
+        <a href="SavedRoutes.html">Saved routes</a>
+    </nav>
+
+    <!-- DESKTOP ACCOUNT -->
+    <div class="account">
+
+        <span class="avatar">C</span>
+
+        <button class="account-btn" id="accountBtn">
+            My account ▾
+        </button>
+
+        <!-- ACCOUNT DROPDOWN -->
+        <div class="account-dropdown" id="accountDropdown" hidden>
+
+            <div class="user-details">
+                <strong class="user-name">Your Name</strong>
+                <span class="user-email">you@example.com</span>
+            </div>
+
+            <a href="screen35.html">My Routes</a>
+
+            <button class="logout-btn" id="desktopLogout">
+                Log Out
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MOBILE HAMBURGER -->
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false">
+        ☰
+    </button>
+
+    <!-- MOBILE MENU -->
+    <nav class="mobile-menu" id="mobileMenu"
+        aria-label="Mobile navigation" hidden>
+
+        <a href="#">Find a route</a>
+        <a href="#">Add a route</a>
+        <a href="SavedRoutes.html">Saved routes</a>
+
+        <!-- MOBILE ACCOUNT -->
+        <div class="mobile-account">
+
+            <button class="mobile-account-btn" id="mobileAccountBtn"
+                aria-expanded="false">
+                My Account ▾
+            </button>
+
+            <div class="mobile-account-details" id="mobileAccountDetails" hidden>
+
+                <div class="user-details">
+                    <strong class="user-name">Your Name</strong>
+                    <span class="user-email">you@example.com</span>
+                </div>
+
+                <a href="screen35.html">My Routes</a>
+
+                <button class="logout-btn" id="mobileLogout">
+                    Log Out
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+   </header>
+
+
+    <!-- BACKGROUND PAGE -->
+    <main class="page-container">
+
+        <section class="saved-section">
+
+            <h1>Saved routes</h1>
+
+
+            <!-- ROUTE 1 -->
+            <article class="route-card">
+
+                <div class="route-information">
+
+                    <h2>Ikorodu Garage → Lekki Phase 1 Gate</h2>
+
+                    <div class="transport-types">
+                        <span class="transport danfo">Danfo</span>
+                        <span class="transport brt">BRT</span>
+                    </div>
+
+                </div>
+
+                <div class="route-price">
+                    <strong>₦1,200</strong>
+                    <span>1h 45m</span>
+                </div>
+
+                 <button class="bookmark-btn" aria-label="Remove route from saved">
+               <svg viewBox="0 0 24 24" aria-hidden="true">
+               <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/>
+               </svg>
+               </button>
+
+            </article>
+
+
+            <!-- ROUTE 2 -->
+            <article class="route-card">
+
+                <div class="route-information">
+
+                    <h2>Ojota → Obalende</h2>
+
+                    <div class="transport-types">
+                        <span class="transport brt">BRT</span>
+                    </div>
+
+                </div>
+
+                <div class="route-price">
+                    <strong>₦900</strong>
+                    <span>1h 10m</span>
+                </div>
+
+               <button class="bookmark-btn" aria-label="Remove route from saved">
+               <svg viewBox="0 0 24 24" aria-hidden="true">
+               <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/>
+               </svg>
+               </button>
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- MODAL OVERLAY -->
+    <div class="modal-overlay" id="modalOverlay" hidden>
+
+        <section class="login-modal" role="dialog"
+            aria-modal="true" aria-labelledby="modalTitle">
+
+            <!-- LOCK ICON -->
+            <div class="lock-icon">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="5" y="10" width="14" height="11" rx="2"></rect>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                    <circle cx="12" cy="15" r="1"></circle>
+                </svg>
+
+            </div>
+
+
+            <!-- MODAL TEXT -->
+            <h2 id="modalTitle">
+                Log in to view saved routes
+            </h2>
+
+            <p>
+                Log in or create an account to save routes
+                and access them anytime.
+            </p>
+
+
+            <!-- LOGIN BUTTON -->
+            <button class="login-btn" id="loginBtn">
+                Log In
+            </button>
+
+
+            <!-- SIGN UP BUTTON -->
+            <button class="signup-btn" id="signupBtn">
+                Sign Up
+            </button>
+
+
+            <!-- NOT NOW -->
+            <button class="not-now-btn" id="notNowBtn">
+                Not now
+            </button>
+
+        </section>
+
+    </div>
+
+
+    <script src="SavedLoginPrompt.js"></script>
+
+</body>
+
+</html>

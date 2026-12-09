@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoveNaija | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="AdminDashboard.css">
+</head>
+
+<body>
+
+    <div class="admin-dashboard">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-top">
+
+                <div class="sidebar-brand">
+                    <img src="assets/New logo teal 1.svg" alt="MoveNaija logo" class="sidebar-logo">
+                </div>
+
+                <button class="sidebar-toggle" type="button" aria-label="Collapse sidebar">
+                    <span class="toggle-icon">☰</span>
+                </button>
+
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-navigation">
+
+                <a href="AdminDashboard.html" class="sidebar-link active">
+                    <img src="assets/dash.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Review</span>
+                </a>
+
+                <a href="ReviewAddedRoutes.html" class="sidebar-link">
+                    <img src="assets/route.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Review Added Routes</span>
+                    <span class="sidebar-count">0</span>
+                </a>
+
+                <a href="ProblemReports.html" class="sidebar-link">
+                    <img src="assets/alert.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Problem Reports</span>
+                    <span class="sidebar-count">7</span>
+                </a>
+
+                <a href="recent-rider-fares.html" class="sidebar-link">
+                    <img src="assets/cash (1).svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Recent Rider Fares</span>
+                    <span class="sidebar-count">4</span>
+                </a>
+
+                <a href="AddBusStop.html" class="sidebar-link">
+                    <img src="assets/pin.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Add a Bus Stop</span>
+                </a>
+
+                <a href="Analytics.html" class="sidebar-link">
+                    <img src="assets/chart (1).svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Analytics</span>
+                </a>
+
+            </nav>
+
+            <!-- Admin profile -->
+            <div class="sidebar-profile">
+
+                <div class="admin-avatar">AD</div>
+
+                <div class="admin-profile-details">
+                    <span class="admin-name">Admin</span>
+                    <span class="admin-role">Administrator</span>
+                </div>
+
+                <button class="logout-button" type="button" aria-label="Log out">
+                    ⇥
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- Main area -->
+        <main class="dashboard-main">
+
+            <!-- Top bar -->
+            <header class="dashboard-topbar">
+
+                <div class="topbar-page-label">Review</div>
+
+                <div class="topbar-actions">
+
+                    <button class="notification-button" type="button" aria-label="Notifications">
+                        <img src="assets/bell.svg" alt="" class="notification-icon">
+                    </button>
+
+                    <button class="topbar-avatar" type="button" aria-label="Admin profile">
+                        AD
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- Dashboard content -->
+            <section class="dashboard-content">
+                <div class="dashboard-heading">
+                    <h1>Review</h1>
+                    <p>Good morning, Admin. Here is what needs your attention today.</p>
+                </div>
+
+                <!-- Overview cards -->
+                <div class="dashboard-grid">
+
+                    <!-- Review Added Routes -->
+                    <article class="dashboard-card">
+                        <div class="card-top">
+                            <img src="assets/route.svg" alt="" class="card-icon">
+                            <span class="card-status pending-status pending-routes-count">
+                            Loading...</span>
+                        </div>
+
+                        <h2>Review Added Routes</h2>
+
+                        <p>
+                            Check routes submitted by commuters before they go live.
+                        </p>
+
+                        <a href="ReviewAddedRoutes.html" class="card-link">
+                            Open <span>›</span>
+                        </a>
+
+                    </article>
+
+                    <!-- Problem Reports -->
+                    <article class="dashboard-card">
+
+                        <div class="card-top">
+                            <img src="assets/alert.svg" alt="" class="card-icon">
+                            <span class="card-status open-status">7 open</span>
+                        </div>
+
+                        <h2>Problem Reports</h2>
+
+                        <p>
+                            Look into issues commuters have reported on routes.
+                        </p>
+
+                        <a href="ProblemReports.html" class="card-link">
+                            Open <span>›</span>
+                        </a>
+
+                    </article>
+
+                    <!-- Recent Rider Fares -->
+                    <article class="dashboard-card">
+
+                        <div class="card-top">
+                            <img src="assets/cash (1).svg" alt="" class="card-icon">
+                            <span class="card-status flagged-status">4 flagged</span>
+                        </div>
+
+                        <h2>Recent Rider Fares</h2>
+
+                        <p>
+                            Review fares flagged by recent rider submissions.
+                        </p>
+
+                        <a href="RecentRiderFares.html" class="card-link">
+                            Open <span>›</span>
+                        </a>
+
+                    </article>
+
+                    <!-- Add a Bus Stop -->
+                    <article class="dashboard-card">
+
+                        <div class="card-top">
+                            <img src="assets/pin.svg" alt="" class="card-icon">
+                        </div>
+
+                        <h2>Add a Bus Stop</h2>
+
+                        <p>
+                            Add a new bus stop to the MoveNaija system.
+                        </p>
+
+                        <a href="AddBusStop.html" class="card-link">
+                            Open <span>›</span>
+                        </a>
+
+                    </article>
+
+                    <!-- Analytics -->
+                    <article class="dashboard-card">
+
+                        <div class="card-top">
+                            <img src="assets/chart (1).svg" alt="" class="card-icon">
+                        </div>
+
+                        <h2>Analytics</h2>
+
+                        <p>
+                            Track searches, contributions and reports across the platform.
+                        </p>
+
+                        <a href="Analytics.html" class="card-link">
+                            Open <span>›</span>
+                        </a>
+
+                    </article>
+
+                    <!-- Recent Activity -->
+                    <article class="dashboard-card activity-card">
+
+                        <h2>Recent activity</h2>
+
+                        <ul class="activity-list">
+
+                            <li>
+                                <span class="activity-dot"></span>
+                                <div>
+                                    <p>Route approved: Ikeja to CMS</p>
+                                    <small>2 hours ago</small>
+                                </div>
+                            </li>
+
+                            <li>
+                                <span class="activity-dot"></span>
+                                <div>
+                                    <p>Report dismissed: Wrong stop name</p>
+                                    <small>Yesterday</small>
+                                </div>
+                            </li>
+
+                            <li>
+                                <span class="activity-dot"></span>
+                                <div>
+                                    <p>Fare made official: Yaba to Oshodi</p>
+                                    <small>Yesterday</small>
+                                </div>
+                            </li>
+
+                            <li>
+                                <span class="activity-dot"></span>
+                                <div>
+                                    <p>Bus stop added: Iyana-Ipaja</p>
+                                    <small>2 days ago</small>
+                                </div>
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+        <script src="AdminDashboard.js" defer></script>
+</body>
+</html>

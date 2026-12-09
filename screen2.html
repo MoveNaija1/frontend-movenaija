@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Move Naija - Bus Stops</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+
+  <link rel="stylesheet" href="screen2.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+
+    <div class="brand">
+      <span class="brand-icon">📍</span>
+
+      <span class="brand-name">
+        Move<br>Naija
+      </span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Find a route</a>
+      <a href="#">Add a route</a>
+      <a href="#">Saved routes</a>
+    </nav>
+
+    <div class="account">
+      <span class="avatar">C</span>
+      <span>My account</span>
+    </div>
+
+  </header>
+
+
+  <!-- Main content -->
+  <main class="screen">
+
+    <!-- Map section -->
+    <section class="map-section">
+
+      <div id="map"></div>
+
+      <div class="drag-message">
+        Drag the pin to adjust
+      </div>
+
+    </section>
+
+
+    <!-- Bus stop section -->
+    <section class="bus-panel">
+
+      <a href="index.html" class="back-link">
+        ← Back to search
+      </a>
+
+      <h1>Bus stops near your pin</h1>
+
+      <p class="intro">
+        Pick the stop closest to where you'll get off.
+      </p>
+
+      <p class="nearby-label">
+        NEAR YOUR PIN · WITHIN 500 M
+      </p>
+
+
+      <!-- Bus stop 1 -->
+      <button class="bus-stop selected">
+
+        <span class="stop-icon">●</span>
+
+        <span class="stop-info">
+          <strong>Lekki Phase 1 Gate</strong>
+          <small>Lekki, Lagos</small>
+        </span>
+
+        <span class="stop-distance">
+          <strong>120 m</strong>
+          <small>2 min walk</small>
+        </span>
+
+      </button>
+
+
+      <!-- Bus stop 2 -->
+      <button class="bus-stop">
+
+        <span class="stop-icon">●</span>
+
+        <span class="stop-info">
+          <strong>Admiralty Way Bus Stop</strong>
+          <small>Lekki, Lagos</small>
+        </span>
+
+        <span class="stop-distance">
+          <strong>240 m</strong>
+          <small>4 min walk</small>
+        </span>
+
+      </button>
+
+
+      <!-- Bus stop 3 -->
+      <button class="bus-stop">
+
+        <span class="stop-icon">●</span>
+
+        <span class="stop-info">
+          <strong>Fola Osibo Bus Stop</strong>
+          <small>Lekki, Lagos</small>
+        </span>
+
+        <span class="stop-distance">
+          <strong>380 m</strong>
+          <small>6 min walk</small>
+        </span>
+
+      </button>
+
+
+      <!-- Bus stop 4 -->
+      <button class="bus-stop">
+
+        <span class="stop-icon">●</span>
+
+        <span class="stop-info">
+          <strong>Lekki Phase 1 Terminal</strong>
+          <small>Lekki, Lagos</small>
+        </span>
+
+        <span class="stop-distance">
+          <strong>450 m</strong>
+          <small>7 min walk</small>
+        </span>
+
+      </button>
+
+
+      <!-- Main action -->
+      <button class="use-stop" id="useStop">
+        Use Lekki Phase 1 Gate as To
+      </button>
+
+
+      <button class="move-pin" id="movePin">
+        Move pin
+      </button>
+
+    </section>
+
+  </main>
+
+
+  <!-- Leaflet JavaScript -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+  </script>
+
+  <script src="screen2.js"></script>
+
+</body>
+</html>

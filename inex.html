@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Move Naija</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation bar -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-icon">📍</span>
+      <span class="brand-name">Move<br>Naija</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#">Find a route</a>
+      <a href="#">Add a route</a>
+      <a href="#">Saved routes</a>
+    </nav>
+
+    <div class="account">
+      <span class="avatar">C</span>
+      <span>My account</span>
+    </div>
+  </header>
+
+  <!-- Main page -->
+  <main class="page-content">
+
+    <section class="cards-grid">
+
+      <!-- Card 1: Locating -->
+      <article class="status-card">
+        <p class="card-label">LOCATING YOU</p>
+
+        <div class="icon-circle">
+          <div class="spinner"></div>
+        </div>
+
+        <h3>Finding your location...</h3>
+        <p class="card-description">
+          This usually takes a few seconds.
+        </p>
+
+        <button class="text-button" id="pinInstead">
+          Pin on map instead
+        </button>
+      </article>
+
+      <!-- Card 2: Location access off -->
+      <article class="status-card">
+        <p class="card-label">LOCATION ACCESS OFF</p>
+
+        <div class="icon-circle">
+          <span class="location-icon">⊘</span>
+        </div>
+
+        <h3>We cannot see your location</h3>
+        <p class="card-description">
+          Turn on location in your browser settings, or pin your location on the map.
+        </p>
+
+        <button class="primary-button" id="tryAgain">
+          Try Again
+        </button>
+
+        <button class="secondary-button" id="pinOnMap">
+          Pin on Map
+        </button>
+      </article>
+
+      <!-- Card 3: No nearby stops -->
+      <article class="status-card">
+        <p class="card-label">NO STOPS NEARBY</p>
+
+        <div class="icon-circle">
+          <span class="search-icon">⌕</span>
+        </div>
+
+        <h3>No bus stops near this pin</h3>
+        <p class="card-description">
+          We could not find a stop within 500m. Try moving the pin or searching by name.
+        </p>
+
+        <button class="primary-button" id="movePin">
+          Move Pin
+        </button>
+
+        <button class="secondary-button" id="searchName">
+          Search by Name
+        </button>
+      </article>
+
+      <!-- Card 4: Outside coverage -->
+      <article class="status-card">
+        <p class="card-label">OUTSIDE COVERAGE AREA</p>
+
+        <div class="icon-circle">
+          <span class="info-icon">ⓘ</span>
+        </div>
+
+        <h3>This area is not covered yet</h3>
+        <p class="card-description">
+          Move the pin closer to the Lagos region.
+        </p>
+
+        <button class="primary-button" id="movePinCoverage">
+          Move Pin
+        </button>
+      </article>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

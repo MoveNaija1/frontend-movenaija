@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MoveNaija - Route validation and feedback">
+    <title>MoveNaija | Route Validation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="RouteValidation.css">
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+   <header class="navbar">
+
+    <a href="#" class="logo">
+        <img src="assets/New logo teal 1.svg" alt="MoveNaija logo">
+    </a>
+
+    <!-- DESKTOP NAVIGATION -->
+    <nav class="desktop-nav">
+        <a href="#">Find a route</a>
+        <a href="#">Add a route</a>
+        <a href="SavedRoutes.html">Saved routes</a>
+    </nav>
+
+    <!-- DESKTOP ACCOUNT -->
+    <div class="account">
+
+        <span class="avatar">C</span>
+
+        <button class="account-btn" id="accountBtn">
+            My account ▾
+        </button>
+
+        <!-- ACCOUNT DROPDOWN -->
+        <div class="account-dropdown" id="accountDropdown" hidden>
+
+            <div class="user-details">
+                <strong class="user-name">Your Name</strong>
+                <span class="user-email">you@example.com</span>
+            </div>
+
+            <a href="screen35.html">My Routes</a>
+
+            <button class="logout-btn" id="desktopLogout">
+                Log Out
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MOBILE HAMBURGER -->
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false">
+        ☰
+    </button>
+
+    <!-- MOBILE MENU -->
+    <nav class="mobile-menu" id="mobileMenu"
+        aria-label="Mobile navigation" hidden>
+
+        <a href="#">Find a route</a>
+        <a href="#">Add a route</a>
+        <a href="SavedRoutes.css">Saved routes</a>
+
+        <!-- MOBILE ACCOUNT -->
+        <div class="mobile-account">
+
+            <button class="mobile-account-btn" id="mobileAccountBtn"
+                aria-expanded="false">
+                My Account ▾
+            </button>
+
+            <div class="mobile-account-details" id="mobileAccountDetails" hidden>
+
+                <div class="user-details">
+                    <strong class="user-name">Your Name</strong>
+                    <span class="user-email">you@example.com</span>
+                </div>
+
+                <a href="screen35.html">My Routes</a>
+
+                <button class="logout-btn" id="mobileLogout">
+                    Log Out
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+   </header>
+
+        <!-- MAIN CONTENT -->
+          <main class="main-container">
+
+          <section class="feedback-grid">
+
+        <!-- CARD 1: MISSING INFORMATION -->
+        <article class="feedback-card">
+            <h2 class="card-heading">Missing Information</h2>
+            <div class="form-group error">
+                <label for="startingPoint">Starting point</label>
+                <input
+                    type="text"
+                    id="startingPoint"
+                    placeholder="e.g. Ikorodu Garage">
+                <small class="error-message">Starting point is required</small>
+            </div>
+
+            <div class="form-group error">
+                <label for="destination">Destination</label>
+                <input
+                    type="text"
+                    id="destination"
+                    placeholder="e.g. Lekki Phase 1 Gate">
+                <small class="error-message">Destination is required</small>
+            </div>
+        </article>
+
+
+        <!-- CARD 2: INVALID ENTRY -->
+        <article class="feedback-card">
+
+            <h2 class="card-heading">Invalid Entry</h2>
+
+            <div class="form-group error">
+                <label for="fare">Fare (₦)</label>
+                <input
+                    type="text"
+                    id="fare"
+                    value="abc"
+                >
+                <small class="error-message">Enter a valid amount</small>
+            </div>
+
+            <div class="form-group error">
+                <label for="duration">Duration (min)</label>
+                <input
+                    type="number"
+                    id="duration"
+                    value="-5"
+                >
+                <small class="error-message">Enter a time greater than zero</small>
+            </div>
+
+        </article>
+
+
+        <!-- CARD 3: INCOMPLETE JOURNEY DETAILS -->
+        <article class="feedback-card">
+
+            <h2 class="card-heading">Incomplete Journey Details</h2>
+
+            <div class="notice">
+                Add the drop-off point for Ride 2 before continuing.
+            </div>
+
+            <div class="form-group error">
+                <label for="dropoffPoint">Drop-off point</label>
+                <input
+                    type="text"
+                    id="dropoffPoint"
+                    placeholder="e.g. Lekki Phase 1 Gate"
+                >
+                <small class="error-message">Drop-off point is required</small>
+            </div>
+
+        </article>
+
+
+        <!-- CARD 4: SUBMISSION FAILED -->
+        <article class="feedback-card">
+
+            <h2 class="card-heading">Submission Failed</h2>
+
+            <div class="notice error-notice" id="submissionMessage">
+                We could not submit your route. Check your connection and try again.
+            </div>
+
+            <button class="retry-btn" id="retryBtn">
+                Try Again
+            </button>
+
+        </article>
+
+    </section>
+
+</main>
+
+
+<script src="RouteValidation.js"></script>
+</body>
+</html>

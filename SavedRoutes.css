@@ -1,0 +1,445 @@
+/* GENERAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f7f9f9;
+    color: #252525;
+}
+
+
+/* HEADER */
+
+.navbar {
+  width: 100%;
+  min-height: 65px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 4%;
+  border-bottom: 1px solid #eeeeee;
+  gap: 50px;
+  position: relative;
+}
+
+.logo {
+  width: 90px;
+  height: auto;
+  display: block;
+}
+
+.desktop-nav {
+display: flex;
+gap: 30px;
+flex: 1;
+}
+
+.desktop-nav a {
+text-decoration: none;
+color: #444;
+font-size: 13px;
+}
+
+.desktop-nav a:hover {
+color: #11868b;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #d9eeee;
+  color: #167e83;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.account-btn {
+background: none;
+border: none;
+font-size: 12px;
+cursor: pointer;
+}
+
+.menu-toggle {
+display: none;
+border: none;
+background: none;
+font-size: 24px;
+cursor: pointer;
+} 
+
+.account-dropdown {
+
+  position: absolute;
+  top: calc(100% + 15px);
+  right: 0;
+  width: 230px;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  z-index: 1000;
+}
+
+.user-details {
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+   padding-bottom: 15px;
+   border-bottom: 1px solid #eeeeee;
+   margin-bottom: 12px;
+}
+
+.user-name {
+   font-size: 14px;
+}
+
+.user-email {
+  font-size: 11px;
+  color: #888888;
+}
+
+.account-dropdown a,
+.mobile-account-details a {
+  display: block;
+  text-decoration: none;
+  color: #333333;
+  font-size: 13px;
+  padding: 10px 0;
+}
+
+.logout-btn {
+
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    color: #c34b55;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+/* HAMBURGER */
+
+.menu-toggle {
+
+    display: none;
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    
+    position: absolute;
+    top: 55px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 20px;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+}
+
+.mobile-menu:not([hidden]) {
+    display: flex;
+}
+
+.mobile-menu > a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 14px;
+}
+
+
+/* MAIN CONTENT */
+
+.page-container {
+    min-height: calc(100vh - 65px);
+    padding: 25px 20px;
+}
+
+.saved-section {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    margin-top: 30px;
+}
+
+.saved-section h1 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+
+/* SAVED ROUTES CONTAINER */
+
+.saved-routes-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.saved-section h1 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 120px;
+    text-align: center;
+}
+
+/* SAVED ROUTES MESSAGE */
+
+.saved-routes-message {
+    width: 100%;
+    padding: 25px 15px;
+    text-align: center;
+    color: #888888;
+    font-size: 12px;
+    background-color: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 11px;
+}
+
+
+/* ROUTE CARDS */
+
+.route-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 11px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+
+/* ROUTE INFORMATION */
+
+.route-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.route-information h2 {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+
+/* TRANSPORT BADGES */
+
+.transport-types {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.transport {
+    font-size: 9px;
+    padding: 4px 7px;
+    border-radius: 20px;
+}
+
+.danfo {
+    background-color: #fff3df;
+    color: #b57b29;
+}
+
+.brt {
+    background-color: #eaf0fc;
+    color: #3868b6;
+}
+
+
+/* ROUTE PRICE */
+
+.route-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.route-price strong {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.route-price span {
+    font-size: 8px;
+    color: #888888;
+}
+
+.route-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 1;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+}
+
+/* BOOKMARK BUTTON */
+
+.bookmark-btn {
+    width: 22px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.bookmark-btn svg {
+    width: 17px;
+    height: 20px;
+    fill: none;
+    stroke: #087e83;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.bookmark-btn.saved svg {
+    fill: #d9eeee;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: 55px;
+        padding: 0 15px;
+        justify-content: space-between;
+    }
+
+    .logo img {
+        width: 85px;
+    }
+
+    .nav-links,
+    .account {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .page-container {
+        min-height: calc(100vh - 55px);
+        padding: 14px 10px;
+    }
+
+    .saved-section {
+        max-width: 100%;
+    }
+
+    .saved-section h1 {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .route-card {
+        padding: 11px 9px;
+        gap: 8px;
+        margin-bottom: 9px;
+        border-radius: 10px;
+    }
+
+    .route-information h2 {
+        font-size: 9px;
+        line-height: 1.5;
+        margin-bottom: 6px;
+    }
+
+    .transport {
+        font-size: 8px;
+        padding: 3px 6px;
+    }
+
+    .route-price strong {
+        font-size: 10px;
+    }
+
+    .route-price span {
+        font-size: 7px;
+    }
+
+    .bookmark-btn svg {
+        width: 15px;
+        height: 18px;
+    }
+
+}
+
+/* DESKTOP DROPDOWN */
+
+.account-dropdown:not([hidden]) {
+    display: block;
+}
+
+/* MOBILE MENU */
+
+.mobile-menu:not([hidden]) {
+    display: flex;
+}
+
+/* MOBILE ACCOUNT DETAILS */
+
+.mobile-account-details:not([hidden]) {
+    display: block;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .desktop-nav,
+    .account {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .navbar {
+        gap: 15px;
+    }
+}

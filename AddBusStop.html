@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoveNaija | Add a Bus Stop</title>
+    <link rel="stylesheet" href="AddBusStop.css">
+    <script src="AddBusStop.js" defer></script>
+</head>
+<body>
+    <div class="admin-dashboard">
+        <aside class="admin-sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-brand">
+                    <img src="assets/New logo teal 1.svg" alt="MoveNaija logo" class="sidebar-logo">
+                </div>
+                <button class="sidebar-toggle" type="button" aria-label="Collapse sidebar">
+                    <span class="toggle-icon">☰</span>
+                </button>
+            </div>
+
+            <nav class="sidebar-navigation">
+                <a href="AdminDashboard.html" class="sidebar-link">
+                    <img src="assets/dash.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Review</span>
+                </a>
+
+                <a href="ReviewAddedRoutes.html" class="sidebar-link">
+                    <img src="assets/route.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Review Added Routes</span>
+                    <span class="sidebar-count">0</span>
+                </a>
+
+                <a href="ProblemReports.html" class="sidebar-link">
+                    <img src="assets/alert.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Problem Reports</span>
+                    <span class="sidebar-count">7</span>
+                </a>
+
+                <a href="recent-rider-fares.html" class="sidebar-link">
+                    <img src="assets/cash (1).svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Recent Rider Fares</span>
+                    <span class="sidebar-count">4</span>
+                </a>
+
+                <a href="AddBusStop.html" class="sidebar-link active" aria-current="page">
+                    <img src="assets/pin.svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Add a Bus Stop</span>
+                </a>
+
+                <a href="Analytics.html" class="sidebar-link">
+                    <img src="assets/chart (1).svg" alt="" class="sidebar-icon">
+                    <span class="sidebar-label">Analytics</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-profile">
+                <div class="admin-avatar">AD</div>
+
+                <div class="admin-profile-details">
+                    <span class="admin-name">Admin</span>
+                    <span class="admin-role">Administrator</span>
+                </div>
+
+                <button class="logout-button" type="button" aria-label="Log out">
+                    ⇥
+                </button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-topbar">
+                <div class="topbar-page-label">
+                    Review&nbsp; › &nbsp;Add a Bus Stop&nbsp; › &nbsp;New bus stop
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="notification-button" type="button" aria-label="Notifications">
+                        <img src="assets/bell.svg" alt="" class="notification-icon">
+                    </button>
+
+                    <button class="topbar-avatar" type="button" aria-label="Admin profile">
+                        AD
+                    </button>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+
+                <div class="page-heading">
+                    <h1>Add a new bus stop</h1>
+                    <p>Enter the details commuters will see when they search for this stop.</p>
+                </div>
+
+                <div class="form-layout">
+
+                    <!-- STOP SUMMARY -->
+                    <aside class="stop-summary-card">
+                        <h2>Stop summary</h2>
+
+                        <dl class="summary-list">
+                            <div>
+                                <dt>Stop ID</dt>
+                                <dd id="summary-stop-id">Generated on submit</dd>
+                            </div>
+
+                            <div>
+                                <dt>Added by</dt>
+                                <dd id="summary-added-by">Admin</dd>
+                            </div>
+
+                            <div>
+                                <dt>Visibility</dt>
+                                <dd>Searchable by commuters</dd>
+                            </div>
+
+                            <div>
+                                <dt>Duplicate check</dt>
+                                <dd id="summary-duplicate">Not checked yet</dd>
+                            </div>
+
+                            <div>
+                                <dt>Date</dt>
+                                <dd id="summary-date">—</dd>
+                            </div>
+
+                            <div>
+                                <dt>Status</dt>
+                                <dd id="summary-status">Draft</dd>
+                            </div>
+                        </dl>
+
+                        <div class="duplicate-results" id="duplicate-results" hidden></div>
+
+                        <p class="summary-note">
+                            
+                        </p>
+                    </aside>
+
+                    <!-- BUS STOP FORM -->
+                    <section class="form-card">
+                        <h2>Bus stop details</h2>
+
+                        <form id="bus-stop-form" novalidate>
+
+                            <div class="form-grid">
+
+                                <div class="form-field">
+                                    <label for="stop-name">
+                                        Bus stop name <span>*</span>
+                                    </label>
+
+                                    <input
+                                        id="stop-name"
+                                        name="name"
+                                        type="text"
+                                        placeholder="e.g. Iyana-Ipaja Bus Stop"
+                                        required
+                                        maxlength="120"
+                                    >
+
+                                    <small class="field-error" id="name-error"></small>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="nearby-landmark">
+                                        Nearby landmark
+                                    </label>
+
+                                    <input
+                                        id="nearby-landmark"
+                                        name="landmark"
+                                        type="text"
+                                        placeholder="e.g. Iyana-Ipaja Roundabout"
+                                        maxlength="120"
+                                    >
+
+                                    <small class="field-hint">
+                                        
+                                    </small>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="stop-lga">
+                                        Area (LGA) <span>*</span>
+                                    </label>
+
+                                    <select id="stop-lga" name="lga" required>
+                                        <option value="">Select an LGA</option>
+                                        <option>Agege</option>
+                                        <option>Ajeromi-Ifelodun</option>
+                                        <option>Alimosho</option>
+                                        <option>Amuwo-Odofin</option>
+                                        <option>Apapa</option>
+                                        <option>Badagry</option>
+                                        <option>Epe</option>
+                                        <option>Eti-Osa</option>
+                                        <option>Ibeju-Lekki</option>
+                                        <option>Ifako-Ijaiye</option>
+                                        <option>Ikeja</option>
+                                        <option>Ikorodu</option>
+                                        <option>Kosofe</option>
+                                        <option>Lagos Island</option>
+                                        <option>Lagos Mainland</option>
+                                        <option>Mushin</option>
+                                        <option>Ojo</option>
+                                        <option>Oshodi-Isolo</option>
+                                        <option>Shomolu</option>
+                                        <option>Surulere</option>
+                                    </select>
+
+                                     <small class="field-hint">
+                                        Select a designated LGA.
+                                    </small>
+                    
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="coordinates">
+                                        Coordinates <span>*</span>
+                                    </label>
+
+                                    <input
+                                        id="coordinates"
+                                        name="coordinates"
+                                        type="text"
+                                        placeholder="e.g. 6.6118, 3.2672"
+                                        required
+                                    >
+
+                                    <small class="field-hint">
+                                        Used to place the stop on the map.
+                                    </small>
+
+                                    <small class="field-error" id="coordinates-error"></small>
+                                </div>
+
+                                <div class="form-field full-width">
+                                    <label for="stop-address">
+                                        Street or address (optional)
+                                    </label>
+
+                                    <textarea
+                                        id="stop-address"
+                                        name="address"
+                                        rows="3"
+                                        placeholder="Enter street or address"
+                                    ></textarea>
+
+                                    <small class="field-hint">
+                                        
+                                    </small>
+                                </div>
+
+                            </div>
+
+                            <div
+                                class="form-message"
+                                id="form-message"
+                                role="status"
+                                aria-live="polite"
+                            ></div>
+
+                            <div class="form-actions">
+                                <a href="AdminDashboard.html" class="cancel-button">
+                                    Cancel
+                                </a>
+
+                                <button
+                                    type="submit"
+                                    class="submit-button"
+                                    id="submit-stop-button"
+                                >
+                                    <span class="button-check">✓</span>
+                                    Add bus stop
+                                </button>
+                            </div>
+
+                        </form>
+                    </section>
+
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
